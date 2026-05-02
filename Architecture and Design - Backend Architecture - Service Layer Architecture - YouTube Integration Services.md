@@ -1,22 +1,5 @@
 # YouTube Integration Services
 
-<cite>
-**Referenced Files in This Document**
-- [python_backend/services/youtube/__init__.py](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/services/youtube/__init__.py)
-- [src/services/youtube/ytdownIoAudioService.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/services/youtube/ytdownIoAudioService.ts)
-- [src/services/youtube/ytdownIoCompatService.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/services/youtube/ytdownIoCompatService.ts)
-- [src/services/youtube/ytDlpService.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/services/youtube/ytDlpService.ts)
-- [src/services/youtube/ytMp3GoService.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/services/youtube/ytMp3GoService.ts)
-- [src/app/api/ytdown-io/extract/route.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/app/api/ytdown-io/extract/route.ts)
-- [src/app/api/ytdlp/extract/route.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/app/api/ytdlp/extract/route.ts)
-- [src/app/api/ytdlp/download/route.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/app/api/ytdlp/download/route.ts)
-- [src/services/audio/audioExtractionSimplified.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/services/audio/audioExtractionSimplified.ts)
-- [src/services/storage/localAudioStorageService.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/services/storage/localAudioStorageService.ts)
-- [src/config/publicConfig.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/config/publicConfig.ts)
-- [src/services/api/parallelPipelineService.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/services/api/parallelPipelineService.ts)
-- [src/app/api/search-youtube/route.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/app/api/search-youtube/route.ts)
-</cite>
-
 ## Table of Contents
 1. [Introduction](#introduction)
 2. [Project Structure](#project-structure)

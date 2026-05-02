@@ -1,21 +1,5 @@
 # Common Components
 
-<cite>
-**Referenced Files in This Document**
-- [AppTooltip.tsx](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/components/common/AppTooltip.tsx)
-- [Navigation.tsx](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/components/common/Navigation.tsx)
-- [Footer.tsx](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/components/common/Footer.tsx)
-- [ThemeToggle.tsx](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/components/common/ThemeToggle.tsx)
-- [SkeletonLoaders.tsx](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/components/common/SkeletonLoaders.tsx)
-- [ClientErrorBoundary.tsx](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/components/common/ClientErrorBoundary.tsx)
-- [GlobalErrorBoundary.tsx](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/components/common/GlobalErrorBoundary.tsx)
-- [UserFriendlyErrorDisplay.tsx](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/components/common/UserFriendlyErrorDisplay.tsx)
-- [ThemeContext.tsx](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/contexts/ThemeContext.tsx)
-- [globals.css](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/app/globals.css)
-- [tailwind.config.js](https://github.com/ptnghia-j/ChordMiniApp/blob/main/tailwind.config.js)
-- [postcss.config.js](https://github.com/ptnghia-j/ChordMiniApp/blob/main/postcss.config.js)
-</cite>
-
 ## Table of Contents
 1. [Introduction](#introduction)
 2. [Project Structure](#project-structure)

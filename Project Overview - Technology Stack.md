@@ -1,27 +1,5 @@
 # Technology Stack
 
-<cite>
-**Referenced Files in This Document**
-- [package.json](https://github.com/ptnghia-j/ChordMiniApp/blob/main/package.json)
-- [next.config.js](https://github.com/ptnghia-j/ChordMiniApp/blob/main/next.config.js)
-- [tsconfig.json](https://github.com/ptnghia-j/ChordMiniApp/blob/main/tsconfig.json)
-- [tailwind.config.js](https://github.com/ptnghia-j/ChordMiniApp/blob/main/tailwind.config.js)
-- [postcss.config.js](https://github.com/ptnghia-j/ChordMiniApp/blob/main/postcss.config.js)
-- [Dockerfile](https://github.com/ptnghia-j/ChordMiniApp/blob/main/Dockerfile)
-- [docker/docker-compose.yml](https://github.com/ptnghia-j/ChordMiniApp/blob/main/docker/docker-compose.yml)
-- [python_backend/requirements.txt](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/requirements.txt)
-- [python_backend/app.py](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/app.py)
-- [python_backend/config.py](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/config.py)
-- [python_backend/Dockerfile](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/Dockerfile)
-- [SongFormer/requirements.txt](https://github.com/ptnghia-j/ChordMiniApp/blob/main/SongFormer/requirements.txt)
-- [SongFormer/Dockerfile](https://github.com/ptnghia-j/ChordMiniApp/blob/main/SongFormer/Dockerfile)
-- [sheetsage/requirements.txt](https://github.com/ptnghia-j/ChordMiniApp/blob/main/sheetsage/requirements.txt)
-- [src/config/firebase.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/config/firebase.ts)
-- [src/config/api.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/config/api.ts)
-- [src/app/layout.tsx](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/app/layout.tsx)
-- [firebase/firebase.json](https://github.com/ptnghia-j/ChordMiniApp/blob/main/firebase/firebase.json)
-</cite>
-
 ## Table of Contents
 1. [Introduction](#introduction)
 2. [Project Structure](#project-structure)

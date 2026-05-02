@@ -1,24 +1,5 @@
 # Model Management
 
-<cite>
-**Referenced Files in This Document**
-- [app.py](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/app.py)
-- [config.py](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/config.py)
-- [model_utils.py](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/utils/model_utils.py)
-- [paths.py](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/utils/paths.py)
-- [chord_recognition_service.py](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/services/audio/chord_recognition_service.py)
-- [btc_sl_detector.py](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/services/detectors/btc_sl_detector.py)
-- [btc_pl_detector.py](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/services/detectors/btc_pl_detector.py)
-- [chord_cnn_lstm_detector.py](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/services/detectors/chord_cnn_lstm_detector.py)
-- [routes.py](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/blueprints/chords/routes.py)
-- [spleeter_service.py](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/services/audio/spleeter_service.py)
-- [songformer_service.py](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/services/audio/songformer_service.py)
-- [btc_config.yaml](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/config/btc_config.yaml)
-- [student_config.yaml](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/models/ChordMini/config/student_config.yaml)
-- [requirements.txt](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/requirements.txt)
-- [docker-compose.yml](https://github.com/ptnghia-j/ChordMiniApp/blob/main/docker/docker-compose.yml)
-</cite>
-
 ## Table of Contents
 1. [Introduction](#introduction)
 2. [Project Structure](#project-structure)

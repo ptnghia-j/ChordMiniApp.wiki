@@ -1,24 +1,5 @@
 # Frontend Architecture
 
-<cite>
-**Referenced Files in This Document**
-- [layout.tsx](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/app/layout.tsx)
-- [providers.tsx](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/app/providers.tsx)
-- [next.config.js](https://github.com/ptnghia-j/ChordMiniApp/blob/main/next.config.js)
-- [tsconfig.json](https://github.com/ptnghia-j/ChordMiniApp/blob/main/tsconfig.json)
-- [package.json](https://github.com/ptnghia-j/ChordMiniApp/blob/main/package.json)
-- [ThemeContext.tsx](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/contexts/ThemeContext.tsx)
-- [ProcessingContext.tsx](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/contexts/ProcessingContext.tsx)
-- [analysisStore.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/stores/analysisStore.ts)
-- [playbackStore.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/stores/playbackStore.ts)
-- [uiStore.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/stores/uiStore.ts)
-- [firebaseService.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/services/firebase/firebaseService.ts)
-- [FirebaseInitializer.tsx](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/components/layout/FirebaseInitializer.tsx)
-- [firebase.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/config/firebase.ts)
-- [ServiceWorkerRegistration.tsx](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/components/layout/ServiceWorkerRegistration.tsx)
-- [ClientErrorBoundary.tsx](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/components/common/ClientErrorBoundary.tsx)
-</cite>
-
 ## Table of Contents
 1. [Introduction](#introduction)
 2. [Project Structure](#project-structure)

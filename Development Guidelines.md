@@ -1,24 +1,5 @@
 # Development Guidelines
 
-<cite>
-**Referenced Files in This Document**
-- [CONTRIBUTING.md](https://github.com/ptnghia-j/ChordMiniApp/blob/main/CONTRIBUTING.md)
-- [README.md](https://github.com/ptnghia-j/ChordMiniApp/blob/main/README.md)
-- [package.json](https://github.com/ptnghia-j/ChordMiniApp/blob/main/package.json)
-- [tsconfig.json](https://github.com/ptnghia-j/ChordMiniApp/blob/main/tsconfig.json)
-- [.eslintrc.json](https://github.com/ptnghia-j/ChordMiniApp/blob/main/.eslintrc.json)
-- [eslint.config.mjs](https://github.com/ptnghia-j/ChordMiniApp/blob/main/eslint.config.mjs)
-- [jest.config.js](https://github.com/ptnghia-j/ChordMiniApp/blob/main/jest.config.js)
-- [python_backend/requirements.txt](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/requirements.txt)
-- [SongFormer/requirements.txt](https://github.com/ptnghia-j/ChordMiniApp/blob/main/SongFormer/requirements.txt)
-- [.github/workflows/deploy.yml](https://github.com/ptnghia-j/ChordMiniApp/blob/main/.github/workflows/deploy.yml)
-- [.github/workflows/dependency-update.yml](https://github.com/ptnghia-j/ChordMiniApp/blob/main/.github/workflows/dependency-update.yml)
-- [docker-compose.prod.yml](https://github.com/ptnghia-j/ChordMiniApp/blob/main/docker-compose.prod.yml)
-- [Dockerfile](https://github.com/ptnghia-j/ChordMiniApp/blob/main/Dockerfile)
-- [python_backend/Dockerfile](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/Dockerfile)
-- `Machine Learning Models/Adding New Models.md`
-</cite>
-
 ## Table of Contents
 1. [Introduction](#introduction)
 2. [Project Structure](#project-structure)

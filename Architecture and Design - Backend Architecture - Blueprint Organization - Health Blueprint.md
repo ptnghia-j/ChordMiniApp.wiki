@@ -1,20 +1,5 @@
 # Health Blueprint
 
-<cite>
-**Referenced Files in This Document**
-- [routes.py](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/blueprints/health/routes.py)
-- [route.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/app/api/health/route.ts)
-- [route.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/app/api/status-check/route.ts)
-- [page.tsx](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/app/status/page.tsx)
-- [useRateLimiting.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/hooks/api/useRateLimiting.ts)
-- [environmentUtils.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/utils/environmentUtils.ts)
-- [config.py](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/config.py)
-- [extensions.py](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/extensions.py)
-- [docker-compose.prod.yml](https://github.com/ptnghia-j/ChordMiniApp/blob/main/docker-compose.prod.yml)
-- [post-deployment-verification.sh](https://github.com/ptnghia-j/ChordMiniApp/blob/main/scripts/post-deployment-verification.sh)
-- [pre-deployment-checklist.sh](https://github.com/ptnghia-j/ChordMiniApp/blob/main/scripts/pre-deployment-checklist.sh)
-</cite>
-
 ## Table of Contents
 1. [Introduction](#introduction)
 2. [Project Structure](#project-structure)

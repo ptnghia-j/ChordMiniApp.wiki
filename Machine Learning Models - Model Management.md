@@ -1,20 +1,5 @@
 # Model Management
 
-<cite>
-**Referenced Files in This Document**
-- [model_utils.py](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/utils/model_utils.py)
-- [chord_recognition_service.py](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/services/audio/chord_recognition_service.py)
-- [songformer_service.py](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/services/audio/songformer_service.py)
-- [btc_config.yaml](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/config/btc_config.yaml)
-- [docker-compose.yml](https://github.com/ptnghia-j/ChordMiniApp/blob/main/docker/docker-compose.yml)
-- [Dockerfile](https://github.com/ptnghia-j/ChordMiniApp/blob/main/Dockerfile)
-- [HeroUIBeatModelSelector.tsx](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/components/analysis/HeroUIBeatModelSelector.tsx)
-- [performanceMonitor.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/services/performance/performanceMonitor.ts)
-- [SongFormer.yaml](https://github.com/ptnghia-j/ChordMiniApp/blob/main/SongFormer/src/SongFormer/configs/SongFormer.yaml)
-- [post-deployment-verification.sh](https://github.com/ptnghia-j/ChordMiniApp/blob/main/scripts/post-deployment-verification.sh)
-- `Machine Learning Models/Adding New Models.md`
-</cite>
-
 ## Table of Contents
 1. [Introduction](#introduction)
 2. [Project Structure](#project-structure)

@@ -1,23 +1,5 @@
 # Text Processing Pipeline
 
-<cite>
-**Referenced Files in This Document**
-- [translationService.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/services/lyrics/translationService.ts)
-- [route.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/app/api/translate-lyrics/route.ts)
-- [route.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/app/api/translate-lyrics-cached/route.ts)
-- [orchestrator.py](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/services/lyrics/orchestrator.py)
-- [genius_service.py](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/services/lyrics/genius_service.py)
-- [lrclib_service.py](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/services/lyrics/lrclib_service.py)
-- [lyricsService.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/services/lyrics/lyricsService.ts)
-- [lyricsTimingUtils.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/utils/lyricsTimingUtils.ts)
-- [songSegmentationService.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/services/lyrics/songSegmentationService.ts)
-- [chordSynchronization.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/utils/chordSynchronization.ts)
-- [musicAiService.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/services/lyrics/musicAiService.ts)
-- [LyricsSection.tsx](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/components/lyrics/LyricsSection.tsx)
-- [timingSyncService.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/services/audio/timingSyncService.ts)
-- [ProcessingContext.tsx](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/contexts/ProcessingContext.tsx)
-</cite>
-
 ## Table of Contents
 1. [Introduction](#introduction)
 2. [Project Structure](#project-structure)

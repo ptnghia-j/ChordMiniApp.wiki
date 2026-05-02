@@ -1,25 +1,5 @@
 # Chord Analysis Service
 
-<cite>
-**Referenced Files in This Document**
-- [chord_recognition_service.py](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/services/audio/chord_recognition_service.py)
-- [btc_sl_detector.py](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/services/detectors/btc_sl_detector.py)
-- [btc_pl_detector.py](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/services/detectors/btc_pl_detector.py)
-- [chord_cnn_lstm_detector.py](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/services/detectors/chord_cnn_lstm_detector.py)
-- [chord_utils.py](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/services/audio/chord_utils.py)
-- [chordRecognitionService.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/services/chord-analysis/chordRecognitionService.ts)
-- [chordService.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/services/chord-analysis/chordService.ts)
-- [audioAnalysisService.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/services/audio/audioAnalysisService.ts)
-- [gridAssembly.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/services/chord-analysis/gridAssembly.ts)
-- [gridConfig.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/services/chord-analysis/gridConfig.ts)
-- [gridTypes.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/services/chord-analysis/gridTypes.ts)
-- [gridShared.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/services/chord-analysis/gridShared.ts)
-- [gridShifting.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/services/chord-analysis/gridShifting.ts)
-- [gridCompaction.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/services/chord-analysis/gridCompaction.ts)
-- [chordMappingService.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/services/chord-analysis/chordMappingService.ts)
-- [chordSimplification.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/utils/chordSimplification.ts)
-</cite>
-
 ## Update Summary
 **Changes Made**
 - Updated Grid Shifting Algorithm section to document the new `normalizeCombinedLeadingOffset` function

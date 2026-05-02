@@ -1,20 +1,5 @@
 # Chord-CNN-LSTM Model
 
-<cite>
-**Referenced Files in This Document**
-- [README.MD](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/models/Chord-CNN-LSTM/README.MD)
-- [settings.py](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/models/Chord-CNN-LSTM/settings.py)
-- [chord_recognition.py](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/models/Chord-CNN-LSTM/chord_recognition.py)
-- [chordnet_ismir_naive.py](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/models/Chord-CNN-LSTM/chordnet_ismir_naive.py)
-- [complex_chord.py](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/models/Chord-CNN-LSTM/complex_chord.py)
-- [cqt.py](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/models/Chord-CNN-LSTM/extractors/cqt.py)
-- [complex_chord_preprocess.py](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/models/Chord-CNN-LSTM/extractors/complex_chord_preprocess.py)
-- [xhmm_ismir.py](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/models/Chord-CNN-LSTM/extractors/xhmm_ismir.py)
-- [datasets.py](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/models/Chord-CNN-LSTM/datasets.py)
-- [storage_creation.py](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/models/Chord-CNN-LSTM/storage_creation.py)
-- [train_eval_test_split.py](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/models/Chord-CNN-LSTM/train_eval_test_split.py)
-</cite>
-
 ## Table of Contents
 1. [Introduction](#introduction)
 2. [Project Structure](#project-structure)

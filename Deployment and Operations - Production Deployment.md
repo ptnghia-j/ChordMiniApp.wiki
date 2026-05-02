@@ -1,24 +1,5 @@
 # Production Deployment
 
-<cite>
-**Referenced Files in This Document**
-- [docker-compose.prod.yml](https://github.com/ptnghia-j/ChordMiniApp/blob/main/docker-compose.prod.yml)
-- [docker/docker-compose.yml](https://github.com/ptnghia-j/ChordMiniApp/blob/main/docker/docker-compose.yml)
-- [docker/docker-compose.dev.yml](https://github.com/ptnghia-j/ChordMiniApp/blob/main/docker/docker-compose.dev.yml)
-- [.github/workflows/docker-publish.yml](https://github.com/ptnghia-j/ChordMiniApp/blob/main/.github/workflows/docker-publish.yml)
-- [.github/workflows/deploy.yml](https://github.com/ptnghia-j/ChordMiniApp/blob/main/.github/workflows/deploy.yml)
-- [scripts/pre-deployment-checklist.sh](https://github.com/ptnghia-j/ChordMiniApp/blob/main/scripts/pre-deployment-checklist.sh)
-- [scripts/post-deployment-verification.sh](https://github.com/ptnghia-j/ChordMiniApp/blob/main/scripts/post-deployment-verification.sh)
-- [scripts/publish-docker-images.sh](https://github.com/ptnghia-j/ChordMiniApp/blob/main/scripts/publish-docker-images.sh)
-- [Dockerfile](https://github.com/ptnghia-j/ChordMiniApp/blob/main/Dockerfile)
-- [python_backend/Dockerfile](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/Dockerfile)
-- [python_backend/app.py](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/app.py)
-- [python_backend/config.py](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/config.py)
-- [vercel.json](https://github.com/ptnghia-j/ChordMiniApp/blob/main/vercel.json)
-- [next.config.js](https://github.com/ptnghia-j/ChordMiniApp/blob/main/next.config.js)
-- [package.json](https://github.com/ptnghia-j/ChordMiniApp/blob/main/package.json)
-</cite>
-
 ## Table of Contents
 1. [Introduction](#introduction)
 2. [Project Structure](#project-structure)

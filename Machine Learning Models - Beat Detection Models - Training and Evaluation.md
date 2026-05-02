@@ -1,18 +1,5 @@
 # Training and Evaluation
 
-<cite>
-**Referenced Files in This Document**
-- [train.py](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/models/Beat-Transformer/code/train.py)
-- [eight_fold_test.py](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/models/Beat-Transformer/code/eight_fold_test.py)
-- [spectrogram_dataset.py](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/models/Beat-Transformer/code/spectrogram_dataset.py)
-- [optimizer.py](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/models/Beat-Transformer/code/optimizer.py)
-- [utils.py](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/models/Beat-Transformer/code/utils.py)
-- [DilatedTransformer.py](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/models/Beat-Transformer/code/DilatedTransformer.py)
-- [DilatedTransformerLayer.py](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/models/Beat-Transformer/code/DilatedTransformerLayer.py)
-- [train.sh](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/models/Beat-Transformer/code/train.sh)
-- [README.md](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/models/Beat-Transformer/README.md)
-</cite>
-
 ## Table of Contents
 1. [Introduction](#introduction)
 2. [Project Structure](#project-structure)

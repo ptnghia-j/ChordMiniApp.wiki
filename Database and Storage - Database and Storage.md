@@ -1,23 +1,5 @@
 # Database and Storage
 
-<cite>
-**Referenced Files in This Document**
-- [firebase.json](https://github.com/ptnghia-j/ChordMiniApp/blob/main/firebase/firebase.json)
-- [firestore.indexes.json](https://github.com/ptnghia-j/ChordMiniApp/blob/main/firebase/firestore.indexes.json)
-- [firestore.rules](https://github.com/ptnghia-j/ChordMiniApp/blob/main/firebase/firestore.rules)
-- [storage.rules](https://github.com/ptnghia-j/ChordMiniApp/blob/main/firebase/storage.rules)
-- [firebase.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/config/firebase.ts)
-- [firestoreService.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/services/firebase/firestoreService.ts)
-- [firestoreAdminService.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/services/firebase/firestoreAdminService.ts)
-- [firebaseStorageService.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/services/firebase/firebaseStorageService.ts)
-- [firebaseStorageSimplified.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/services/firebase/firebaseStorageSimplified.ts)
-- [streamingFirebaseUpload.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/services/firebase/streamingFirebaseUpload.ts)
-- [smartFirebaseCache.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/services/cache/smartFirebaseCache.ts)
-- [segmentationJobService.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/services/firebase/segmentationJobService.ts)
-- [sheetSage.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/types/sheetSage.ts)
-- [extensions.py](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/extensions.py)
-</cite>
-
 ## Table of Contents
 1. [Introduction](#introduction)
 2. [Project Structure](#project-structure)

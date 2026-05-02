@@ -1,21 +1,5 @@
 # Health Blueprint
 
-<cite>
-**Referenced Files in This Document**
-- [routes.py](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/blueprints/health/routes.py)
-- [__init__.py](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/blueprints/health/__init__.py)
-- [config.py](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/config.py)
-- [extensions.py](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/extensions.py)
-- [app_factory.py](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/app_factory.py)
-- [route.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/app/api/health/route.ts)
-- [route.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/app/api/status-check/route.ts)
-- [useRateLimiting.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/hooks/api/useRateLimiting.ts)
-- [page.tsx](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/app/status/page.tsx)
-- [post-deployment-verification.sh](https://github.com/ptnghia-j/ChordMiniApp/blob/main/scripts/post-deployment-verification.sh)
-- [deploy.yml](https://github.com/ptnghia-j/ChordMiniApp/blob/main/.github/workflows/deploy.yml)
-- [app.py](https://github.com/ptnghia-j/ChordMiniApp/blob/main/SongFormer/app.py)
-</cite>
-
 ## Table of Contents
 1. [Introduction](#introduction)
 2. [Project Structure](#project-structure)

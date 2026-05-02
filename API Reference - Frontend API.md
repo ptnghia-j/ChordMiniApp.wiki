@@ -1,22 +1,5 @@
 # Frontend API
 
-<cite>
-**Referenced Files in This Document**
-- [apiService.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/services/api/apiService.ts)
-- [asyncJobService.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/services/api/asyncJobService.ts)
-- [segmentationAsyncService.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/services/api/segmentationAsyncService.ts)
-- [chatbotService.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/services/api/chatbotService.ts)
-- [customMusicAiClient.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/services/api/customMusicAiClient.ts)
-- [parallelPipelineService.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/services/api/parallelPipelineService.ts)
-- [segmentationAccessService.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/services/api/segmentationAccessService.ts)
-- [rateLimiting.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/utils/rateLimiting.ts)
-- [api.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/config/api.ts)
-- [useRateLimiting.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/hooks/api/useRateLimiting.ts)
-- [chatbotTypes.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/types/chatbotTypes.ts)
-- [musicAiTypes.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/types/musicAiTypes.ts)
-- [analysisStore.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/stores/analysisStore.ts)
-</cite>
-
 ## Table of Contents
 1. [Introduction](#introduction)
 2. [Project Structure](#project-structure)

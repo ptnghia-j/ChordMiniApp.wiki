@@ -1,21 +1,5 @@
 # Storage Management
 
-<cite>
-**Referenced Files in This Document**
-- [offloadUploadService.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/services/storage/offloadUploadService.ts)
-- [offloadCleanupService.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/services/storage/offloadCleanupService.ts)
-- [offloadValidation.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/utils/offloadValidation.ts)
-- [route.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/app/api/offload/delete/route.ts)
-- [localAudioStorageService.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/services/storage/localAudioStorageService.ts)
-- [storageMonitoringService.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/services/storage/storageMonitoringService.ts)
-- [streamingFirebaseUpload.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/services/firebase/streamingFirebaseUpload.ts)
-- [firebase.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/config/firebase.ts)
-- [storage.rules](https://github.com/ptnghia-j/ChordMiniApp/blob/main/firebase/storage.rules)
-- [firebase.json](https://github.com/ptnghia-j/ChordMiniApp/blob/main/firebase/firebase.json)
-- [verify-firebase-audio-cors.mjs](https://github.com/ptnghia-j/ChordMiniApp/blob/main/scripts/verify-firebase-audio-cors.mjs)
-- [tempfiles.py](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/services/audio/tempfiles.py)
-</cite>
-
 ## Table of Contents
 1. [Introduction](#introduction)
 2. [Project Structure](#project-structure)

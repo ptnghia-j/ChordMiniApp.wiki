@@ -1,27 +1,5 @@
 # Visualization and User Interface
 
-<cite>
-**Referenced Files in This Document**
-- [FallingNotesCanvas.tsx](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/components/piano-visualizer/FallingNotesCanvas.tsx)
-- [LeadSheetDisplay.tsx](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/components/chord-analysis/LeadSheetDisplay.tsx)
-- [ChordGrid.tsx](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/components/chord-analysis/ChordGrid.tsx)
-- [EnhancedLyricsDisplay.tsx](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/components/lyrics/EnhancedLyricsDisplay.tsx)
-- [LyricsPlayer.tsx](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/components/lyrics/LyricsPlayer.tsx)
-- [ChordPlaybackManager.tsx](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/components/chord-playback/ChordPlaybackManager.tsx)
-- [MetronomeControls.tsx](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/components/chord-playback/MetronomeControls.tsx)
-- [useChordPlayback.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/hooks/chord-playback/useChordPlayback.ts)
-- [useChordGridLayout.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/hooks/chord-analysis/useChordGridLayout.ts)
-- [useScrollAndAnimation.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/hooks/scroll/useScrollAndAnimation.ts)
-- [beatResolver.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/utils/beatResolver.ts)
-- [BeatHighlighter.tsx](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/components/chord-analysis/BeatHighlighter.tsx)
-- [chordStyling.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/utils/chordStyling.ts)
-- [chordToMidi.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/utils/chordToMidi.ts)
-- [instrumentNoteGeneration/index.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/utils/instrumentNoteGeneration/index.ts)
-- [soundfontChordPlaybackService.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/services/chord-playback/soundfontChordPlaybackService.ts)
-- [chord-grid.css](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/styles/chord-grid.css)
-- [lyricsService.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/services/lyrics/lyricsService.ts)
-</cite>
-
 ## Update Summary
 **Changes Made**
 - Added comprehensive documentation for the new beat resolver utility that provides pure function implementation for beat detection and hysteresis smoothing

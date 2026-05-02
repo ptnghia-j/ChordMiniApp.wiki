@@ -1,24 +1,5 @@
 # Audio Processing Services
 
-<cite>
-**Referenced Files in This Document**
-- [audio_utils.py](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/services/audio/audio_utils.py)
-- [beat_detection_service.py](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/services/audio/beat_detection_service.py)
-- [chord_recognition_service.py](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/services/audio/chord_recognition_service.py)
-- [chord_utils.py](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/services/audio/chord_utils.py)
-- [spleeter_service.py](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/services/audio/spleeter_service.py)
-- [tempfiles.py](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/services/audio/tempfiles.py)
-- [beat_transformer_detector.py](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/services/detectors/beat_transformer_detector.py)
-- [madmom_detector.py](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/services/detectors/madmom_detector.py)
-- [librosa_detector.py](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/services/detectors/librosa_detector.py)
-- [chord_cnn_lstm_detector.py](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/services/detectors/chord_cnn_lstm_detector.py)
-- [btc_sl_detector.py](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/services/detectors/btc_sl_detector.py)
-- [btc_pl_detector.py](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/services/detectors/btc_pl_detector.py)
-- [chord_mappings.py](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/utils/chord_mappings.py)
-- [btc_config.yaml](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/config/btc_config.yaml)
-- [btc_config.yaml](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/models/ChordMini/config/btc_config.yaml)
-</cite>
-
 ## Table of Contents
 1. [Introduction](#introduction)
 2. [Project Structure](#project-structure)

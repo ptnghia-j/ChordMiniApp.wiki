@@ -1,24 +1,5 @@
 # Getting Started
 
-<cite>
-**Referenced Files in This Document**
-- [README.md](https://github.com/ptnghia-j/ChordMiniApp/blob/main/README.md)
-- [package.json](https://github.com/ptnghia-j/ChordMiniApp/blob/main/package.json)
-- [python_backend/requirements.txt](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/requirements.txt)
-- [python_backend/app.py](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/app.py)
-- [python_backend/config.py](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/config.py)
-- [python_backend/utils/model_utils.py](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/utils/model_utils.py)
-- [docker/docker-compose.dev.yml](https://github.com/ptnghia-j/ChordMiniApp/blob/main/docker/docker-compose.dev.yml)
-- [docker/docker-compose.yml](https://github.com/ptnghia-j/ChordMiniApp/blob/main/docker/docker-compose.yml)
-- [docker-compose.prod.yml](https://github.com/ptnghia-j/ChordMiniApp/blob/main/docker-compose.prod.yml)
-- [python_backend/Dockerfile](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/Dockerfile)
-- [SongFormer/requirements.txt](https://github.com/ptnghia-j/ChordMiniApp/blob/main/SongFormer/requirements.txt)
-- [SongFormer/Dockerfile](https://github.com/ptnghia-j/ChordMiniApp/blob/main/SongFormer/Dockerfile)
-- [.env.example](https://github.com/ptnghia-j/ChordMiniApp/blob/main/.env.example)
-- [.env.docker.example](https://github.com/ptnghia-j/ChordMiniApp/blob/main/.env.docker.example)
-- [scripts/start-local-backend.sh](https://github.com/ptnghia-j/ChordMiniApp/blob/main/scripts/start-local-backend.sh)
-</cite>
-
 ## Table of Contents
 1. [Introduction](#introduction)
 2. [Project Structure](#project-structure)

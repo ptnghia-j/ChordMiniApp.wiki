@@ -1,26 +1,5 @@
 # External Integrations
 
-<cite>
-**Referenced Files in This Document**
-- [ytdownIoAudioService.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/services/youtube/ytdownIoAudioService.ts)
-- [ytDlpService.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/services/youtube/ytDlpService.ts)
-- [audioExtractionSimplified.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/services/audio/audioExtractionSimplified.ts)
-- [youtubeUtils.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/utils/youtubeUtils.ts)
-- [genius_service.py](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/services/lyrics/genius_service.py)
-- [routes.py](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/blueprints/lyrics/routes.py)
-- [lyricsService.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/services/lyrics/lyricsService.ts)
-- [lrclibService.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/services/lyrics/lrclibService.ts)
-- [route.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/app/api/genius-lyrics/route.ts)
-- [spleeter_service.py](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/services/audio/spleeter_service.py)
-- [demix_spectrogram.py](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/models/Beat-Transformer/demix_spectrogram.py)
-- [beat_transformer.py](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/models/beat_transformer.py)
-- [apiKeyStorageService.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/services/cache/apiKeyStorageService.ts)
-- [apiKeyValidationService.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/services/api/apiKeyValidationService.ts)
-- [apiKeyTypes.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/types/apiKeyTypes.ts)
-- [ApiKeySettings.tsx](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/components/settings/ApiKeySettings.tsx)
-- [error_handlers.py](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/error_handlers.py)
-</cite>
-
 ## Table of Contents
 1. [Introduction](#introduction)
 2. [Project Structure](#project-structure)

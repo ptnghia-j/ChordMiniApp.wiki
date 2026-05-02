@@ -1,23 +1,5 @@
 # Sheet Sage Algorithm
 
-<cite>
-**Referenced Files in This Document**
-- [modules.py](https://github.com/ptnghia-j/ChordMiniApp/blob/main/sheetsage/src/sheetsage_upstream/sheetsage/modules/modules.py)
-- [basic.py](https://github.com/ptnghia-j/ChordMiniApp/blob/main/sheetsage/src/sheetsage_upstream/sheetsage/theory/basic.py)
-- [internal.py](https://github.com/ptnghia-j/ChordMiniApp/blob/main/sheetsage/src/sheetsage_upstream/sheetsage/theory/internal.py)
-- [lead_sheet.py](https://github.com/ptnghia-j/ChordMiniApp/blob/main/sheetsage/src/sheetsage_upstream/sheetsage/theory/lead_sheet.py)
-- [theorytab.py](https://github.com/ptnghia-j/ChordMiniApp/blob/main/sheetsage/src/sheetsage_upstream/sheetsage/theory/theorytab.py)
-- [handcrafted.py](https://github.com/ptnghia-j/ChordMiniApp/blob/main/sheetsage/src/sheetsage_upstream/sheetsage/representations/handcrafted.py)
-- [jukebox.py](https://github.com/ptnghia-j/ChordMiniApp/blob/main/sheetsage/src/sheetsage_upstream/sheetsage/representations/jukebox.py)
-- [data.py](https://github.com/ptnghia-j/ChordMiniApp/blob/main/sheetsage/src/sheetsage_upstream/sheetsage/data.py)
-- [align.py](https://github.com/ptnghia-j/ChordMiniApp/blob/main/sheetsage/src/sheetsage_upstream/sheetsage/align.py)
-- [infer.py](https://github.com/ptnghia-j/ChordMiniApp/blob/main/sheetsage/src/sheetsage_upstream/sheetsage/infer.py)
-- [assets.py](https://github.com/ptnghia-j/ChordMiniApp/blob/main/sheetsage/src/sheetsage_upstream/sheetsage/assets.py)
-- [utils.py](https://github.com/ptnghia-j/ChordMiniApp/blob/main/sheetsage/src/sheetsage_upstream/sheetsage/utils.py)
-- [beat_track.py](https://github.com/ptnghia-j/ChordMiniApp/blob/main/sheetsage/src/sheetsage_upstream/sheetsage/beat_track.py)
-- [eval.py](https://github.com/ptnghia-j/ChordMiniApp/blob/main/sheetsage/src/sheetsage_upstream/sheetsage/eval.py)
-</cite>
-
 ## Table of Contents
 1. [Introduction](#introduction)
 2. [Project Structure](#project-structure)

@@ -1,21 +1,5 @@
 # Chord Recognition Models
 
-<cite>
-**Referenced Files in This Document**
-- [README.md](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/models/Chord-CNN-LSTM/README.MD)
-- [settings.py](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/models/Chord-CNN-LSTM/settings.py)
-- [chord_recognition.py](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/models/Chord-CNN-LSTM/chord_recognition.py)
-- [README.md](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/models/Beat-Transformer/README.md)
-- [DilatedTransformer.py](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/models/Beat-Transformer/code/DilatedTransformer.py)
-- [README.md](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/models/ChordMini/README.md)
-- [btc_config.yaml](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/models/ChordMini/config/btc_config.yaml)
-- [student_config.yaml](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/models/ChordMini/config/student_config.yaml)
-- [btc_chord_recognition.py](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/models/ChordMini/btc_chord_recognition.py)
-- [train_btc.py](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/models/ChordMini/train_btc.py)
-- [chord_cnn_lstm_detector.py](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/services/detectors/chord_cnn_lstm_detector.py)
-- `Machine Learning Models/Adding New Models.md`
-</cite>
-
 ## Table of Contents
 1. [Introduction](#introduction)
 2. [Project Structure](#project-structure)

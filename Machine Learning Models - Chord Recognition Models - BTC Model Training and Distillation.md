@@ -1,16 +1,5 @@
 # BTC Model Training and Distillation
 
-<cite>
-**Referenced Files in This Document**
-- [train_btc.py](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/models/ChordMini/train_btc.py)
-- [train_btc.yaml](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/models/ChordMini/train_btc.yaml)
-- [btc_model.py](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/models/ChordMini/modules/models/Transformer/btc_model.py)
-- [btc_config.yaml](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/models/ChordMini/config/btc_config.yaml)
-- [btc_chord_recognition.py](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/models/ChordMini/btc_chord_recognition.py)
-- [finetune_labeled.yaml](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/models/ChordMini/finetune_labeled.yaml)
-- [train_finetune.py](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/models/ChordMini/train_finetune.py)
-</cite>
-
 ## Table of Contents
 1. [Introduction](#introduction)
 2. [Project Structure](#project-structure)

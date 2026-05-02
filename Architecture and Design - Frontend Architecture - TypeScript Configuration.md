@@ -1,24 +1,5 @@
 # TypeScript Configuration
 
-<cite>
-**Referenced Files in This Document**
-- [tsconfig.json](https://github.com/ptnghia-j/ChordMiniApp/blob/main/tsconfig.json)
-- [tsconfig.test.json](https://github.com/ptnghia-j/ChordMiniApp/blob/main/tsconfig.test.json)
-- [package.json](https://github.com/ptnghia-j/ChordMiniApp/blob/main/package.json)
-- [next-env.d.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/next-env.d.ts)
-- [src/types/apiKeyTypes.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/types/apiKeyTypes.ts)
-- [src/types/audioAnalysis.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/types/audioAnalysis.ts)
-- [src/types/chatbotTypes.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/types/chatbotTypes.ts)
-- [src/types/musicAiTypes.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/types/musicAiTypes.ts)
-- [src/types/react-chords.d.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/types/react-chords.d.ts)
-- [src/types/sheetSage.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/types/sheetSage.ts)
-- [src/types/youtube.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/types/youtube.ts)
-- [src/services/api/apiService.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/services/api/apiService.ts)
-- [src/services/chord-analysis/chordRecognitionService.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/services/chord-analysis/chordRecognitionService.ts)
-- [src/hooks/chord-analysis/useChordDataProcessing.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/hooks/chord-analysis/useChordDataProcessing.ts)
-- [src/components/chord-analysis/ChordGrid.tsx](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/components/chord-analysis/ChordGrid.tsx)
-</cite>
-
 ## Table of Contents
 1. [Introduction](#introduction)
 2. [Project Structure](#project-structure)

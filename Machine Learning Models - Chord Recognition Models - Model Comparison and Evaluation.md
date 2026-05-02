@@ -1,20 +1,5 @@
 # Model Comparison and Evaluation
 
-<cite>
-**Referenced Files in This Document**
-- [chord_recognition.py](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/models/Chord-CNN-LSTM/chord_recognition.py)
-- [chord_recognition_fixed.py](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/models/Chord-CNN-LSTM/chord_recognition_fixed.py)
-- [results.py](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/models/Chord-CNN-LSTM/results.py)
-- [results_ismir2017.py](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/models/Chord-CNN-LSTM/results_ismir2017.py)
-- [full_chord_list.txt](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/models/Chord-CNN-LSTM/data/full_chord_list.txt)
-- [ismir2017_chord_list.txt](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/models/Chord-CNN-LSTM/data/ismir2017_chord_list.txt)
-- [submission_chord_list.txt](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/models/Chord-CNN-LSTM/data/submission_chord_list.txt)
-- [extended_chord_list.txt](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/models/Chord-CNN-LSTM/data/extended_chord_list.txt)
-- [btc_chord_recognition.py](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/models/ChordMini/btc_chord_recognition.py)
-- [btc_config.yaml](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/models/ChordMini/config/btc_config.yaml)
-- [evaluation_results.json](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/models/ChordMini/evaluation_results.json)
-</cite>
-
 ## Table of Contents
 1. [Introduction](#introduction)
 2. [Project Structure](#project-structure)

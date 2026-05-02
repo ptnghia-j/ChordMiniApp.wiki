@@ -1,20 +1,5 @@
 # Real-time Audio Analysis
 
-<cite>
-**Referenced Files in This Document**
-- [audioAnalysisService.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/services/audio/audioAnalysisService.ts)
-- [audioDynamicsAnalysisService.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/services/audio/audioDynamicsAnalysisService.ts)
-- [dynamicsAnalyzer.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/services/audio/dynamicsAnalyzer.ts)
-- [audioContextManager.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/services/audio/audioContextManager.ts)
-- [audioDynamicsCore.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/services/audio/audioDynamicsCore.ts)
-- [audioDynamicsTypes.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/services/audio/audioDynamicsTypes.ts)
-- [audioDynamics.worker.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/workers/audioDynamics.worker.ts)
-- [audioDynamicsClient.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/workers/audioDynamicsClient.ts)
-- [chordAnalysis.worker.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/workers/chordAnalysis.worker.ts)
-- [chordAnalysisClient.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/workers/chordAnalysisClient.ts)
-- [useAudioProcessing.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/hooks/audio/useAudioProcessing.ts)
-</cite>
-
 ## Table of Contents
 1. [Introduction](#introduction)
 2. [Project Structure](#project-structure)

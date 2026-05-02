@@ -1,22 +1,5 @@
 # Audio Playback System
 
-<cite>
-**Referenced Files in This Document**
-- [audioContextManager.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/services/audio/audioContextManager.ts)
-- [grainPlayerPitchShiftService.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/services/audio/grainPlayerPitchShiftService.ts)
-- [lightweightChordPlaybackService.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/services/chord-playback/lightweightChordPlaybackService.ts)
-- [soundfontChordPlaybackService.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/services/chord-playback/soundfontChordPlaybackService.ts)
-- [metronomeService.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/services/chord-playback/metronomeService.ts)
-- [audioMixerService.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/services/chord-playback/audioMixerService.ts)
-- [usePitchShiftAudio.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/hooks/chord-playback/usePitchShiftAudio.ts)
-- [useChordPlayback.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/hooks/chord-playback/useChordPlayback.ts)
-- [youtubeMasterClock.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/services/audio/youtubeMasterClock.ts)
-- [playbackStore.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/stores/playbackStore.ts)
-- [audioDefaults.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/config/audioDefaults.ts)
-- [PitchShiftAudioManager.tsx](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/components/chord-playback/PitchShiftAudioManager.tsx)
-- [pitchSyncDebug.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/utils/pitchSyncDebug.ts)
-</cite>
-
 ## Update Summary
 **Changes Made**
 - Updated synchronization architecture to reflect the new unified master clock system with enhanced scrub detection

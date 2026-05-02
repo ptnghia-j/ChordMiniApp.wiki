@@ -1,24 +1,5 @@
 # Blueprint Services
 
-<cite>
-**Referenced Files in This Document**
-- [app.py](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/app.py)
-- [app_factory.py](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/app_factory.py)
-- [error_handlers.py](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/error_handlers.py)
-- [blueprints/beats/__init__.py](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/blueprints/beats/__init__.py)
-- [blueprints/beats/routes.py](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/blueprints/beats/routes.py)
-- [blueprints/beats/validators.py](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/blueprints/beats/validators.py)
-- [blueprints/chords/__init__.py](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/blueprints/chords/__init__.py)
-- [blueprints/chords/routes.py](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/blueprints/chords/routes.py)
-- [blueprints/chords/validators.py](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/blueprints/chords/validators.py)
-- [blueprints/lyrics/__init__.py](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/blueprints/lyrics/__init__.py)
-- [blueprints/lyrics/routes.py](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/blueprints/lyrics/routes.py)
-- [blueprints/lyrics/validators.py](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/blueprints/lyrics/validators.py)
-- [blueprints/audio/validators.py](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/blueprints/audio/validators.py)
-- [blueprints/youtube/validators.py](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/blueprints/youtube/validators.py)
-- [blueprints/health/routes.py](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/blueprints/health/routes.py)
-</cite>
-
 ## Table of Contents
 1. [Introduction](#introduction)
 2. [Project Structure](#project-structure)

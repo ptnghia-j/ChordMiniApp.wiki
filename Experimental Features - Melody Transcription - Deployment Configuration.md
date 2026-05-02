@@ -1,35 +1,5 @@
 # Deployment Configuration
 
-<cite>
-**Referenced Files in This Document**
-- [docker-compose.yml](https://github.com/ptnghia-j/ChordMiniApp/blob/main/docker/docker-compose.yml)
-- [docker-compose.dev.yml](https://github.com/ptnghia-j/ChordMiniApp/blob/main/docker/docker-compose.dev.yml)
-- [Dockerfile](https://github.com/ptnghia-j/ChordMiniApp/blob/main/sheetsage/Dockerfile)
-- [cloudrun/Dockerfile](https://github.com/ptnghia-j/ChordMiniApp/blob/main/sheetsage/src/sheetsage_upstream/cloudrun/Dockerfile)
-- [build.sh](https://github.com/ptnghia-j/ChordMiniApp/blob/main/sheetsage/src/sheetsage_upstream/cloudrun/build.sh)
-- [release.sh](https://github.com/ptnghia-j/ChordMiniApp/blob/main/sheetsage/src/sheetsage_upstream/docker/release.sh)
-- [build.sh](https://github.com/ptnghia-j/ChordMiniApp/blob/main/sheetsage/src/sheetsage_upstream/docker/build.sh)
-- [run.sh](https://github.com/ptnghia-j/ChordMiniApp/blob/main/sheetsage/src/sheetsage_upstream/docker/run.sh)
-- [serve.sh](https://github.com/ptnghia-j/ChordMiniApp/blob/main/sheetsage/src/sheetsage_upstream/docker/serve.sh)
-- [notebook.sh](https://github.com/ptnghia-j/ChordMiniApp/blob/main/sheetsage/src/sheetsage_upstream/docker/notebook.sh)
-- [python_backend/Dockerfile](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/Dockerfile)
-- [python_backend/app.py](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/app.py)
-- [python_backend/app_factory.py](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/app_factory.py)
-- [python_backend/config.py](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/config.py)
-- [python_backend/error_handlers.py](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/error_handlers.py)
-- [python_backend/extensions.py](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/extensions.py)
-- [python_backend/requirements.txt](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/requirements.txt)
-- [next.config.js](https://github.com/ptnghia-j/ChordMiniApp/blob/main/next.config.js)
-- [vercel.json](https://github.com/ptnghia-j/ChordMiniApp/blob/main/vercel.json)
-- [firebase.json](https://github.com/ptnghia-j/ChordMiniApp/blob/main/firebase/firebase.json)
-- [docker-compose.prod.yml](https://github.com/ptnghia-j/ChordMiniApp/blob/main/docker-compose.prod.yml)
-- [scripts/build-and-push.sh](https://github.com/ptnghia-j/ChordMiniApp/blob/main/scripts/build-and-push.sh)
-- [scripts/publish-docker-images.sh](https://github.com/ptnghia-j/ChordMiniApp/blob/main/scripts/publish-docker-images.sh)
-- [scripts/post-deployment-verification.sh](https://github.com/ptnghia-j/ChordMiniApp/blob/main/scripts/post-deployment-verification.sh)
-- [scripts/pre-deployment-checklist.sh](https://github.com/ptnghia-j/ChordMiniApp/blob/main/scripts/pre-deployment-checklist.sh)
-- [scripts/security-check.sh](https://github.com/ptnghia-j/ChordMiniApp/blob/main/scripts/security-check.sh)
-</cite>
-
 ## Table of Contents
 1. [Introduction](#introduction)
 2. [Project Structure](#project-structure)

@@ -1,23 +1,5 @@
 # Component Library and UI System
 
-<cite>
-**Referenced Files in This Document**
-- [layout.tsx](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/app/layout.tsx)
-- [globals.css](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/app/globals.css)
-- [tailwind.config.js](https://github.com/ptnghia-j/ChordMiniApp/blob/main/tailwind.config.js)
-- [chord-grid.css](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/styles/chord-grid.css)
-- [Navigation.tsx](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/components/common/Navigation.tsx)
-- [AnalysisHeader.tsx](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/components/analysis/AnalysisHeader.tsx)
-- [ChordGrid.tsx](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/components/chord-analysis/ChordGrid.tsx)
-- [ChordCell.tsx](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/components/chord-analysis/ChordCell.tsx)
-- [useChordDataProcessing.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/hooks/chord-analysis/useChordDataProcessing.ts)
-- [ChordPlaybackManager.tsx](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/components/chord-playback/ChordPlaybackManager.tsx)
-- [GuitarChordDiagram.tsx](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/components/chord-playback/GuitarChordDiagram.tsx)
-- [PianoVisualizerTab.tsx](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/components/piano-visualizer/PianoVisualizerTab.tsx)
-- [HeroPianoVisualizerMock.tsx](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/components/homepage/HeroPianoVisualizerMock.tsx)
-- [EnhancedLyricsDisplay.tsx](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/components/lyrics/EnhancedLyricsDisplay.tsx)
-</cite>
-
 ## Table of Contents
 1. [Introduction](#introduction)
 2. [Project Structure](#project-structure)

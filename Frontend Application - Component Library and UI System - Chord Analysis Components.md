@@ -1,27 +1,5 @@
 # Chord Analysis Components
 
-<cite>
-**Referenced Files in This Document**
-- [ChordGrid.tsx](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/components/chord-analysis/ChordGrid.tsx)
-- [ChordGridContainer.tsx](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/components/chord-analysis/ChordGridContainer.tsx)
-- [ChordGridHeader.tsx](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/components/chord-analysis/ChordGridHeader.tsx)
-- [ChordCell.tsx](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/components/chord-analysis/ChordCell.tsx)
-- [GuitarChordsTab.tsx](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/components/chord-analysis/GuitarChordsTab.tsx)
-- [GuitarTablature.tsx](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/components/chord-analysis/GuitarTablature.tsx)
-- [LeadSheetDisplay.tsx](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/components/chord-analysis/LeadSheetDisplay.tsx)
-- [BeatHighlighter.tsx](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/components/chord-analysis/BeatHighlighter.tsx)
-- [ScrollableTabContainer.tsx](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/components/chord-analysis/ScrollableTabContainer.tsx)
-- [CapoNeckPreview.tsx](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/components/chord-analysis/CapoNeckPreview.tsx)
-- [chordRecognitionService.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/services/chord-analysis/chordRecognitionService.ts)
-- [useChordDataProcessing.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/hooks/chord-analysis/useChordDataProcessing.ts)
-- [useChordGridLayout.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/hooks/chord-analysis/useChordGridLayout.ts)
-- [useChordInteractions.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/hooks/chord-analysis/useChordInteractions.ts)
-- [chordProcessing.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/utils/chordProcessing.ts)
-- [chordStyling.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/utils/chordStyling.ts)
-- [analysisStore.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/stores/analysisStore.ts)
-- [audioAnalysis.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/types/audioAnalysis.ts)
-</cite>
-
 ## Table of Contents
 1. [Introduction](#introduction)
 2. [Project Structure](#project-structure)

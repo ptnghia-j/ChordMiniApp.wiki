@@ -1,24 +1,5 @@
 # Lyrics Display Components
 
-<cite>
-**Referenced Files in This Document**
-- [EnhancedLyricsDisplay.tsx](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/components/lyrics/EnhancedLyricsDisplay.tsx)
-- [LyricsPanel.tsx](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/components/lyrics/LyricsPanel.tsx)
-- [LyricsPlayer.tsx](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/components/lyrics/LyricsPlayer.tsx)
-- [LyricLine.tsx](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/components/lyrics/LyricLine.tsx)
-- [LyricsSection.tsx](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/components/lyrics/LyricsSection.tsx)
-- [NoLyricsMessage.tsx](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/components/lyrics/NoLyricsMessage.tsx)
-- [lyricsService.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/services/lyrics/lyricsService.ts)
-- [lrclibService.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/services/lyrics/lrclibService.ts)
-- [lyricsTimingUtils.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/utils/lyricsTimingUtils.ts)
-- [musicAiTypes.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/types/musicAiTypes.ts)
-- [useLyricsState.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/hooks/lyrics/useLyricsState.ts)
-- [useProcessedLyrics.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/hooks/lyrics/useProcessedLyrics.ts)
-- [useActiveLine.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/hooks/lyrics/useActiveLine.ts)
-- [useTranslation.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/hooks/lyrics/useTranslation.ts)
-- [translationService.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/services/lyrics/translationService.ts)
-</cite>
-
 ## Table of Contents
 1. [Introduction](#introduction)
 2. [Project Structure](#project-structure)

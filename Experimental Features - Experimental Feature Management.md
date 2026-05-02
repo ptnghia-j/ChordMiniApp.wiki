@@ -1,27 +1,5 @@
 # Experimental Feature Management
 
-<cite>
-**Referenced Files in This Document**
-- [publicConfig.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/config/publicConfig.ts)
-- [route.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/app/api/config/route.ts)
-- [performanceMonitor.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/services/performance/performanceMonitor.ts)
-- [PerformanceMonitor.tsx](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/components/layout/PerformanceMonitor.tsx)
-- [corsErrorSuppression.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/utils/corsErrorSuppression.ts)
-- [rateLimiting.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/utils/rateLimiting.ts)
-- [retryUtils.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/utils/retryUtils.ts)
-- [environmentUtils.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/utils/environmentUtils.ts)
-- [segmentationAsyncService.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/services/api/segmentationAsyncService.ts)
-- [post-deployment-verification.sh](https://github.com/ptnghia-j/ChordMiniApp/blob/main/scripts/post-deployment-verification.sh)
-- [pre-deployment-checklist.sh](https://github.com/ptnghia-j/ChordMiniApp/blob/main/scripts/pre-deployment-checklist.sh)
-- [DevIndicatorHider.tsx](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/components/layout/DevIndicatorHider.tsx)
-- [ProcessingBanners.tsx](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/components/analysis/ProcessingBanners.tsx)
-- [AppTooltip.tsx](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/components/common/AppTooltip.tsx)
-- [ApiKeyModal.tsx](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/components/settings/ApiKeyModal.tsx)
-- [page.tsx](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/app/settings/page.tsx)
-- [btc_config.yaml](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/config/btc_config.yaml)
-- [SongFormer.yaml](https://github.com/ptnghia-j/ChordMiniApp/blob/main/SongFormer/src/SongFormer/configs/SongFormer.yaml)
-</cite>
-
 ## Table of Contents
 1. [Introduction](#introduction)
 2. [Project Structure](#project-structure)

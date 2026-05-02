@@ -1,19 +1,5 @@
 # Settings and Configuration Components
 
-<cite>
-**Referenced Files in This Document**
-- [ApiKeyModal.tsx](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/components/settings/ApiKeyModal.tsx)
-- [ApiKeySettings.tsx](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/components/settings/ApiKeySettings.tsx)
-- [useApiKeys.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/hooks/settings/useApiKeys.ts)
-- [apiKeyValidationService.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/services/api/apiKeyValidationService.ts)
-- [apiKeyStorageService.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/services/cache/apiKeyStorageService.ts)
-- [apiKeyTypes.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/types/apiKeyTypes.ts)
-- [apiKeyUtils.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/utils/apiKeyUtils.ts)
-- [settings/page.tsx](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/app/settings/page.tsx)
-- [firebase.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/config/firebase.ts)
-- [firebaseService.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/services/firebase/firebaseService.ts)
-</cite>
-
 ## Table of Contents
 1. [Introduction](#introduction)
 2. [Project Structure](#project-structure)

@@ -1,21 +1,5 @@
 # Model Training and Evaluation
 
-<cite>
-**Referenced Files in This Document**
-- [train_btc.py](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/models/ChordMini/train_btc.py)
-- [train_student.py](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/models/ChordMini/train_student.py)
-- [train_cv_kd.py](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/models/ChordMini/train_cv_kd.py)
-- [mir_eval_modules.py](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/models/ChordMini/modules/utils/mir_eval_modules.py)
-- [utils.py](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/models/Beat-Transformer/code/utils.py)
-- [train.py](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/models/Beat-Transformer/code/train.py)
-- [chordnet_ismir_naive.py](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/models/Chord-CNN-LSTM/chordnet_ismir_naive.py)
-- [results.py](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/models/Chord-CNN-LSTM/results.py)
-- [README.md](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/models/Chord-CNN-LSTM/README.MD)
-- [README.md](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/models/Beat-Transformer/README.md)
-- [README.md](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/models/ChordMini/README.MD)
-- [README.md](https://github.com/ptnghia-j/ChordMiniApp/blob/main/SongFormer/README.md)
-</cite>
-
 ## Table of Contents
 1. [Introduction](#introduction)
 2. [Project Structure](#project-structure)

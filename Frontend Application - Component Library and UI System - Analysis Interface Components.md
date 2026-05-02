@@ -1,28 +1,5 @@
 # Analysis Interface Components
 
-<cite>
-**Referenced Files in This Document**
-- [AnalysisControls.tsx](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/components/analysis/AnalysisControls.tsx)
-- [AnalysisHeader.tsx](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/components/analysis/AnalysisHeader.tsx)
-- [BeatTimeline.tsx](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/components/analysis/BeatTimeline.tsx)
-- [AudioPlaybackDock.tsx](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/components/analysis/AudioPlaybackDock.tsx)
-- [ProcessingBanners.tsx](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/components/analysis/ProcessingBanners.tsx)
-- [ProcessingStatusBanner.tsx](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/components/analysis/ProcessingStatusBanner.tsx)
-- [DownloadingIndicator.tsx](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/components/analysis/DownloadingIndicator.tsx)
-- [ExtractionNotification.tsx](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/components/analysis/ExtractionNotification.tsx)
-- [HeroUIBeatModelSelector.tsx](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/components/analysis/HeroUIBeatModelSelector.tsx)
-- [HeroUIChordModelSelector.tsx](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/components/analysis/HeroUIChordModelSelector.tsx)
-- [useModelState.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/hooks/chord-analysis/useModelState.ts)
-- [analysisStore.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/stores/analysisStore.ts)
-- [useAnalyzePageOrchestrator.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/hooks/analyze/useAnalyzePageOrchestrator.ts)
-- [audioAnalysisService.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/services/audio/audioAnalysisService.ts)
-- [chordRecognitionService.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/services/chord-analysis/chordRecognitionService.ts)
-- [modelFiltering.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/utils/modelFiltering.ts)
-- [firestoreService.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/services/firebase/firestoreService.ts)
-- [firebaseStorageSimplified.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/services/firebase/firebaseStorageSimplified.ts)
-- [audioExtractionSimplified.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/services/audio/audioExtractionSimplified.ts)
-</cite>
-
 ## Update Summary
 **Changes Made**
 - Enhanced cache pipeline system documentation with new `applyCachedTranscriptionIfAvailable` function

@@ -1,21 +1,5 @@
 # Blueprint Organization
 
-<cite>
-**Referenced Files in This Document**
-- [app.py](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/app.py)
-- [app_factory.py](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/app_factory.py)
-- [blueprints/beats/__init__.py](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/blueprints/beats/__init__.py)
-- [blueprints/beats/routes.py](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/blueprints/beats/routes.py)
-- [blueprints/chords/__init__.py](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/blueprints/chords/__init__.py)
-- [blueprints/chords/routes.py](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/blueprints/chords/routes.py)
-- [blueprints/lyrics/__init__.py](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/blueprints/lyrics/__init__.py)
-- [blueprints/lyrics/routes.py](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/blueprints/lyrics/routes.py)
-- [blueprints/health/__init__.py](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/blueprints/health/__init__.py)
-- [blueprints/health/routes.py](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/blueprints/health/routes.py)
-- [blueprints/docs/__init__.py](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/blueprints/docs/__init__.py)
-- [blueprints/docs/routes.py](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/blueprints/docs/routes.py)
-</cite>
-
 ## Table of Contents
 1. [Introduction](#introduction)
 2. [Project Structure](#project-structure)

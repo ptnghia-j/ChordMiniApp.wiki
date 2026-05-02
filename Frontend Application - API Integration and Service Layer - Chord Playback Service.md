@@ -1,23 +1,5 @@
 # Chord Playback Service
 
-<cite>
-**Referenced Files in This Document**
-- [lightweightChordPlaybackService.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/services/chord-playback/lightweightChordPlaybackService.ts)
-- [soundfontChordPlaybackService.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/services/chord-playback/soundfontChordPlaybackService.ts)
-- [metronomeService.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/services/chord-playback/metronomeService.ts)
-- [audioMixerService.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/services/chord-playback/audioMixerService.ts)
-- [instrumentEnvelopeConfig.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/services/chord-playback/instrumentEnvelopeConfig.ts)
-- [instrumentRegistry.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/services/chord-playback/soundfont/instrumentRegistry.ts)
-- [constants.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/services/chord-playback/soundfont/constants.ts)
-- [audioContextManager.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/services/audio/audioContextManager.ts)
-- [ChordPlaybackManager.tsx](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/components/chord-playback/ChordPlaybackManager.tsx)
-- [useChordPlayback.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/hooks/chord-playback/useChordPlayback.ts)
-- [useMetronomeSync.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/hooks/chord-playback/useMetronomeSync.ts)
-- [MetronomeControls.tsx](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/components/chord-playback/MetronomeControls.tsx)
-- [chordToMidi.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/utils/chordToMidi.ts)
-- [usePitchShiftAudio.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/hooks/chord-playback/usePitchShiftAudio.ts)
-</cite>
-
 ## Table of Contents
 1. [Introduction](#introduction)
 2. [Project Structure](#project-structure)

@@ -1,23 +1,5 @@
 # Beats Blueprint
 
-<cite>
-**Referenced Files in This Document**
-- [__init__.py](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/blueprints/beats/__init__.py)
-- [routes.py](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/blueprints/beats/routes.py)
-- [validators.py](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/blueprints/beats/validators.py)
-- [beat_detection_service.py](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/services/audio/beat_detection_service.py)
-- [beat_transformer_detector.py](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/services/detectors/beat_transformer_detector.py)
-- [madmom_detector.py](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/services/detectors/madmom_detector.py)
-- [librosa_detector.py](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/services/detectors/librosa_detector.py)
-- [beat_detection_service.py](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/services/audio/beat_detection_service.py)
-- [tempfiles.py](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/services/audio/tempfiles.py)
-- [audio_utils.py](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/services/audio/audio_utils.py)
-- [paths.py](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/utils/paths.py)
-- [beat_transformer.py](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/models/beat_transformer.py)
-- [route.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/app/api/detect-beats-offload/route.ts)
-- [offloadUploadService.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/services/storage/offloadUploadService.ts)
-</cite>
-
 ## Table of Contents
 1. [Introduction](#introduction)
 2. [Project Structure](#project-structure)

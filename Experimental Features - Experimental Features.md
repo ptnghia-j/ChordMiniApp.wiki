@@ -1,27 +1,5 @@
 # Experimental Features
 
-<cite>
-**Referenced Files in This Document**
-- [sheetsage/app.py](https://github.com/ptnghia-j/ChordMiniApp/blob/main/sheetsage/app.py)
-- [SongFormer/app.py](https://github.com/ptnghia-j/ChordMiniApp/blob/main/SongFormer/app.py)
-- [python_backend/blueprints/songformer/routes.py](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/blueprints/songformer/routes.py)
-- [python_backend/services/audio/songformer_service.py](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/services/audio/songformer_service.py)
-- [src/services/sheetsage/sheetSageTranscriptionClient.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/services/sheetsage/sheetSageTranscriptionClient.ts)
-- [src/hooks/sheetsage/useSheetSageBackendAvailability.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/hooks/sheetsage/useSheetSageBackendAvailability.ts)
-- [src/services/lyrics/songSegmentationService.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/services/lyrics/songSegmentationService.ts)
-- [src/components/analysis/MelodicTranscriptionToggle.tsx](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/components/analysis/MelodicTranscriptionToggle.tsx)
-- [src/components/analysis/SegmentationToggleButton.tsx](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/components/analysis/SegmentationToggleButton.tsx)
-- [src/utils/sheetSagePlayback.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/utils/sheetSagePlayback.ts)
-- [src/types/sheetSage.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/types/sheetSage.ts)
-- [python_backend/config.py](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/config.py)
-- [src/config/publicConfig.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/config/publicConfig.ts)
-- [src/app/api/config/route.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/app/api/config/route.ts)
-- [src/app/analyze/[videoId]/_hooks/useAnalyzePageViewModel.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/app/analyze/[videoId]/_hooks/useAnalyzePageViewModel.ts)
-- [src/hooks/chord-playback/useMelodicTranscriptionPlayback.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/hooks/chord-playback/useMelodicTranscriptionPlayback.ts)
-- [src/services/sheetsage/sheetSageCacheClient.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/services/sheetsage/sheetSageCacheClient.ts)
-- [spleeter_service.py](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/services/audio/spleeter_service.py)
-</cite>
-
 ## Table of Contents
 1. [Introduction](#introduction)
 2. [Project Structure](#project-structure)

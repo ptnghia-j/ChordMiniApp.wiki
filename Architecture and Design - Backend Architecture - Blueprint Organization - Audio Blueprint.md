@@ -1,22 +1,5 @@
 # Audio Blueprint
 
-<cite>
-**Referenced Files in This Document**
-- [audio/__init__.py](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/blueprints/audio/__init__.py)
-- [validators.py](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/blueprints/audio/validators.py)
-- [audio_utils.py](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/services/audio/audio_utils.py)
-- [beat_detection_service.py](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/services/audio/beat_detection_service.py)
-- [chord_recognition_service.py](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/services/audio/chord_recognition_service.py)
-- [route.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/app/api/audio-duration/route.ts)
-- [route.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/app/api/extract-audio/route.ts)
-- [route.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/app/api/proxy-audio/route.ts)
-- [route.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/app/api/serve-local-audio/route.ts)
-- [audioExtractionSimplified.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/services/audio/audioExtractionSimplified.ts)
-- [audioMetadataService.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/services/audio/audioMetadataService.ts)
-- [beatDetectionService.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/services/audio/beatDetectionService.ts)
-- [audioProcessingService.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/services/audio/audioProcessingService.ts)
-</cite>
-
 ## Table of Contents
 1. [Introduction](#introduction)
 2. [Project Structure](#project-structure)

@@ -1,22 +1,5 @@
 # Beat-Transformer Model
 
-<cite>
-**Referenced Files in This Document**
-- [README.md](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/models/Beat-Transformer/README.md)
-- [DilatedTransformer.py](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/models/Beat-Transformer/code/DilatedTransformer.py)
-- [DilatedTransformerLayer.py](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/models/Beat-Transformer/code/DilatedTransformerLayer.py)
-- [train.py](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/models/Beat-Transformer/code/train.py)
-- [spectrogram_dataset.py](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/models/Beat-Transformer/code/spectrogram_dataset.py)
-- [eight_fold_test.py](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/models/Beat-Transformer/code/eight_fold_test.py)
-- [utils.py](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/models/Beat-Transformer/code/utils.py)
-- [demixing.py](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/models/Beat-Transformer/preprocessing/demixing.py)
-- [demix_spectrogram.py](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/models/Beat-Transformer/demix_spectrogram.py)
-- [beat_tracking_demo.py](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/models/Beat-Transformer/beat_tracking_demo.py)
-- [beat_tracking_fix.py](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/models/Beat-Transformer/beat_tracking_fix.py)
-- [music_transformer.py](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/models/Beat-Transformer/code/ablation_models/music_transformer.py)
-- [tcn.py](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/models/Beat-Transformer/code/ablation_models/tcn.py)
-</cite>
-
 ## Table of Contents
 1. [Introduction](#introduction)
 2. [Project Structure](#project-structure)

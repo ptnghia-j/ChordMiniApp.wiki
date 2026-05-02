@@ -1,22 +1,5 @@
 # Sheet Music Display
 
-<cite>
-**Referenced Files in This Document**
-- [SheetMusicDisplayRoot.tsx](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/components/piano-visualizer/sheet-music-display/SheetMusicDisplayRoot.tsx)
-- [useSheetMusicRenderer.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/components/piano-visualizer/sheet-music-display/useSheetMusicRenderer.ts)
-- [osmdLoader.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/components/piano-visualizer/sheet-music-display/osmdLoader.ts)
-- [sync.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/components/piano-visualizer/sheet-music-display/sync.ts)
-- [pdfExport.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/components/piano-visualizer/sheet-music-display/pdfExport.ts)
-- [chordSymbolLayout.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/components/piano-visualizer/sheet-music-display/chordSymbolLayout.ts)
-- [types.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/components/piano-visualizer/sheet-music-display/types.ts)
-- [SheetMusicLoadingSkeleton.tsx](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/components/piano-visualizer/sheet-music-display/SheetMusicLoadingSkeleton.tsx)
-- [index.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/utils/musicXmlExport/index.ts)
-- [leadSheet.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/utils/musicXmlExport/leadSheet.ts)
-- [notationScore.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/utils/musicXmlExport/notationScore.ts)
-- [useSheetMusicModel.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/components/piano-visualizer/piano-visualizer-tab/useSheetMusicModel.ts)
-- [chordTransposition.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/utils/chordTransposition.ts)
-</cite>
-
 ## Update Summary
 **Changes Made**
 - Updated key signature processing section to reflect the extraction of key signature logic into dedicated `useSheetMusicModel key-section processing` utility function

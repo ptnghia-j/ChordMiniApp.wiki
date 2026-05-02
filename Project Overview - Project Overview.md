@@ -1,23 +1,5 @@
 # Project Overview
 
-<cite>
-**Referenced Files in This Document**
-- [README.md](https://github.com/ptnghia-j/ChordMiniApp/blob/main/README.md)
-- [package.json](https://github.com/ptnghia-j/ChordMiniApp/blob/main/package.json)
-- [next.config.js](https://github.com/ptnghia-j/ChordMiniApp/blob/main/next.config.js)
-- [src/app/page.tsx](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/app/page.tsx)
-- [src/components/homepage/NewHomePageContent.tsx](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/components/homepage/NewHomePageContent.tsx)
-- [src/components/chord-analysis/ChordGrid.tsx](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/components/chord-analysis/ChordGrid.tsx)
-- [src/components/piano-visualizer/PianoVisualizerTab.tsx](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/components/piano-visualizer/PianoVisualizerTab.tsx)
-- [src/components/chord-playback/GuitarChordDiagram.tsx](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/components/chord-playback/GuitarChordDiagram.tsx)
-- [src/services/api/apiService.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/services/api/apiService.ts)
-- [src/config/publicConfig.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/config/publicConfig.ts)
-- [python_backend/app.py](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/app.py)
-- [python_backend/README.md](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/README.md)
-- [python_backend/config.py](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/config.py)
-- [docker-compose.prod.yml](https://github.com/ptnghia-j/ChordMiniApp/blob/main/docker-compose.prod.yml)
-</cite>
-
 ## Table of Contents
 1. [Introduction](#introduction)
 2. [Project Structure](#project-structure)

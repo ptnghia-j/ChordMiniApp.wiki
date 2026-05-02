@@ -1,18 +1,5 @@
 # Global State Stores
 
-<cite>
-**Referenced Files in This Document**
-- [analysisStore.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/stores/analysisStore.ts)
-- [playbackStore.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/stores/playbackStore.ts)
-- [uiStore.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/stores/uiStore.ts)
-- [youtubeMasterClock.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/services/audio/youtubeMasterClock.ts)
-- [audioAnalysis.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/types/audioAnalysis.ts)
-- [usePlaybackState.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/hooks/chord-playback/usePlaybackState.ts)
-- [useAudioPlayer.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/hooks/chord-playback/useAudioPlayer.ts)
-- [useChordDataProcessing.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/hooks/chord-analysis/useChordDataProcessing.ts)
-- [useTabsAndEditing.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/hooks/ui/useTabsAndEditing.ts)
-</cite>
-
 ## Update Summary
 **Changes Made**
 - Updated Playback Store documentation to reflect the new master clock integration

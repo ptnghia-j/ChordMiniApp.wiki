@@ -1,22 +1,5 @@
 # Piano Visualizer
 
-<cite>
-**Referenced Files in This Document**
-- [FallingNotesCanvas.tsx](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/components/piano-visualizer/FallingNotesCanvas.tsx)
-- [PianoKeyboard.tsx](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/components/piano-visualizer/PianoKeyboard.tsx)
-- [ScrollingChordStrip.tsx](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/components/piano-visualizer/ScrollingChordStrip.tsx)
-- [PianoVisualizerTab.tsx](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/components/piano-visualizer/PianoVisualizerTab.tsx)
-- [PianoVisualizerTabRoot.tsx](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/components/piano-visualizer/piano-visualizer-tab/PianoVisualizerTabRoot.tsx)
-- [PianoRollPanel.tsx](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/components/piano-visualizer/piano-visualizer-tab/PianoRollPanel.tsx)
-- [usePianoOnlyPlayback.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/components/piano-visualizer/piano-visualizer-tab/usePianoOnlyPlayback.ts)
-- [usePianoVisualizerTimelineModel.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/components/piano-visualizer/piano-visualizer-tab/usePianoVisualizerTimelineModel.ts)
-- [useSheetMusicModel.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/components/piano-visualizer/piano-visualizer-tab/useSheetMusicModel.ts)
-- [constants.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/components/piano-visualizer/piano-visualizer-tab/constants.ts)
-- [helpers.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/components/piano-visualizer/piano-visualizer-tab/helpers.ts)
-- [types.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/components/piano-visualizer/piano-visualizer-tab/types.ts)
-- [SheetMusicDisplayRoot.tsx](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/components/piano-visualizer/SheetMusicDisplay.tsx)
-</cite>
-
 ## Table of Contents
 1. [Introduction](#introduction)
 2. [Project Structure](#project-structure)

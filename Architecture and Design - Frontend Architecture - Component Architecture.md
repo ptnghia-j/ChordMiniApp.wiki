@@ -1,23 +1,5 @@
 # Component Architecture
 
-<cite>
-**Referenced Files in This Document**
-- [layout.tsx](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/app/layout.tsx)
-- [providers.tsx](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/app/providers.tsx)
-- [GlobalErrorBoundary.tsx](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/components/common/GlobalErrorBoundary.tsx)
-- [ClientErrorBoundary.tsx](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/components/common/ClientErrorBoundary.tsx)
-- [ProcessingContext.tsx](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/contexts/ProcessingContext.tsx)
-- [ThemeContext.tsx](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/contexts/ThemeContext.tsx)
-- [tailwind.config.js](https://github.com/ptnghia-j/ChordMiniApp/blob/main/tailwind.config.js)
-- [SkeletonLoaders.tsx](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/components/common/SkeletonLoaders.tsx)
-- [ThemeToggle.tsx](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/components/common/ThemeToggle.tsx)
-- [Navigation.tsx](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/components/common/Navigation.tsx)
-- [appSliderStyles.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/components/ui/appSliderStyles.ts)
-- [analysis-embedded.css](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/styles/analysis-embedded.css)
-- [chord-grid.css](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/styles/chord-grid.css)
-- [CriticalCSS.tsx](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/components/layout/CriticalCSS.tsx)
-</cite>
-
 ## Table of Contents
 1. [Introduction](#introduction)
 2. [Project Structure](#project-structure)

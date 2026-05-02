@@ -1,18 +1,5 @@
 # Parallel Pipeline Service
 
-<cite>
-**Referenced Files in This Document**
-- [parallelPipelineService.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/services/api/parallelPipelineService.ts)
-- [asyncJobService.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/services/api/asyncJobService.ts)
-- [segmentationAsyncService.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/services/api/segmentationAsyncService.ts)
-- [routes.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/app/api/jobs/status/[jobId]/route.ts)
-- [routes.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/app/api/jobs/extract-audio/route.ts)
-- [routes.py](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/blueprints/beats/routes.py)
-- [routes.py](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/blueprints/chords/routes.py)
-- [beat_detection_service.py](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/services/audio/beat_detection_service.py)
-- [chord_recognition_service.py](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/services/audio/chord_recognition_service.py)
-</cite>
-
 ## Table of Contents
 1. [Introduction](#introduction)
 2. [Project Structure](#project-structure)

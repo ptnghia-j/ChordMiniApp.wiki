@@ -1,25 +1,5 @@
 # API Integration and Service Layer
 
-<cite>
-**Referenced Files in This Document**
-- [apiService.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/services/api/apiService.ts)
-- [rateLimiting.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/utils/rateLimiting.ts)
-- [parallelPipelineService.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/services/api/parallelPipelineService.ts)
-- [asyncJobService.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/services/api/asyncJobService.ts)
-- [segmentationAsyncService.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/services/api/segmentationAsyncService.ts)
-- [lyricsService.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/services/lyrics/lyricsService.ts)
-- [lrclibService.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/services/lyrics/lrclibService.ts)
-- [customMusicAiClient.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/services/api/customMusicAiClient.ts)
-- [firebase.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/config/firebase.ts)
-- [streamingFirebaseUpload.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/services/firebase/streamingFirebaseUpload.ts)
-- [api.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/config/api.ts)
-- [genius_service.py](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/services/lyrics/genius_service.py)
-- [lrclib_service.py](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/services/lyrics/lrclib_service.py)
-- [orchestrator.py](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/services/lyrics/orchestrator.py)
-- [error_handlers.py](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/error_handlers.py)
-- [app.py](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/app.py)
-</cite>
-
 ## Table of Contents
 1. [Introduction](#introduction)
 2. [Project Structure](#project-structure)

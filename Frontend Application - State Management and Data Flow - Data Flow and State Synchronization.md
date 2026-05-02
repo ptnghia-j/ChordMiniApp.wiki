@@ -1,26 +1,5 @@
 # Data Flow and State Synchronization
 
-<cite>
-**Referenced Files in This Document**
-- [analysisStore.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/stores/analysisStore.ts)
-- [playbackStore.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/stores/playbackStore.ts)
-- [uiStore.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/stores/uiStore.ts)
-- [audioAnalysisService.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/services/audio/audioAnalysisService.ts)
-- [chordRecognitionService.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/services/chord-analysis/chordRecognitionService.ts)
-- [chordService.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/services/chord-analysis/chordService.ts)
-- [beatDetectionService.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/services/audio/beatDetectionService.ts)
-- [offloadUploadService.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/services/storage/offloadUploadService.ts)
-- [chordSynchronization.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/utils/chordSynchronization.ts)
-- [usePlaybackState.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/hooks/chord-playback/usePlaybackState.ts)
-- [useAnalyzePageOrchestrator.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/hooks/analyze/useAnalyzePageOrchestrator.ts)
-- [AnalysisControls.tsx](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/components/analysis/AnalysisControls.tsx)
-- [ChordPlaybackManager.tsx](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/components/chord-playback/ChordPlaybackManager.tsx)
-- [youtubeMasterClock.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/services/audio/youtubeMasterClock.ts)
-- [grainPlayerPitchShiftService.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/services/audio/grainPlayerPitchShiftService.ts)
-- [usePitchShiftAudio.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/hooks/chord-playback/usePitchShiftAudio.ts)
-- [audioAnalysis.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/types/audioAnalysis.ts)
-</cite>
-
 ## Update Summary
 **Changes Made**
 - Updated master clock architecture documentation to reflect the new unified time synchronization approach

@@ -1,21 +1,5 @@
 # Audio Preprocessing Pipeline
 
-<cite>
-**Referenced Files in This Document**
-- [spleeter_service.py](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/services/audio/spleeter_service.py)
-- [demixing.py](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/models/Beat-Transformer/preprocessing/demixing.py)
-- [harmonix_mel2wav.py](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/models/Beat-Transformer/preprocessing/harmonix_mel2wav.py)
-- [demix_spectrogram.py](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/models/Beat-Transformer/demix_spectrogram.py)
-- [demix_spectrogram_light.py](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/models/Beat-Transformer/demix_spectrogram_light.py)
-- [spectrogram_dataset.py](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/models/Beat-Transformer/code/spectrogram_dataset.py)
-- [DilatedTransformer.py](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/models/Beat-Transformer/code/DilatedTransformer.py)
-- [DilatedTransformerLayer.py](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/models/Beat-Transformer/code/DilatedTransformerLayer.py)
-- [eight_fold_test.py](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/models/Beat-Transformer/code/eight_fold_test.py)
-- [train.py](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/models/Beat-Transformer/code/train.py)
-- [README.md](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/models/Beat-Transformer/README.md)
-- [btc_config.yaml](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/config/btc_config.yaml)
-</cite>
-
 ## Table of Contents
 1. [Introduction](#introduction)
 2. [Project Structure](#project-structure)

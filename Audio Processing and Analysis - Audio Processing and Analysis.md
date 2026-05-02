@@ -1,24 +1,5 @@
 # Audio Processing and Analysis
 
-<cite>
-**Referenced Files in This Document**
-- [audio_utils.py](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/services/audio/audio_utils.py)
-- [beat_detection_service.py](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/services/audio/beat_detection_service.py)
-- [chord_recognition_service.py](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/services/audio/chord_recognition_service.py)
-- [chord_utils.py](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/services/audio/chord_utils.py)
-- [beat_transformer_detector.py](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/services/detectors/beat_transformer_detector.py)
-- [chord_cnn_lstm_detector.py](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/services/detectors/chord_cnn_lstm_detector.py)
-- [audioProcessingService.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/services/audio/audioProcessingService.ts)
-- [ytDlpService.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/services/youtube/ytDlpService.ts)
-- [ytdownIoAudioService.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/services/youtube/ytdownIoAudioService.ts)
-- [audioContextManager.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/services/audio/audioContextManager.ts)
-- [grainPlayerPitchShiftService.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/services/audio/grainPlayerPitchShiftService.ts)
-- [metronomeService.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/services/chord-playback/metronomeService.ts)
-- [timingSyncService.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/services/audio/timingSyncService.ts)
-- [beatDetectionService.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/services/audio/beatDetectionService.ts)
-- [keyDetectionService.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/services/audio/keyDetectionService.ts)
-</cite>
-
 ## Table of Contents
 1. [Introduction](#introduction)
 2. [Project Structure](#project-structure)

@@ -1,25 +1,5 @@
 # Architecture and Design
 
-<cite>
-**Referenced Files in This Document**
-- [app_factory.py](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/app_factory.py)
-- [app.py](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/app.py)
-- [extensions.py](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/extensions.py)
-- [config.py](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/config.py)
-- [routes.py (beats)](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/blueprints/beats/routes.py)
-- [routes.py (chords)](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/blueprints/chords/routes.py)
-- [routes.py (lyrics)](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/blueprints/lyrics/routes.py)
-- [validators.py (youtube)](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/blueprints/youtube/validators.py)
-- [beat_detection_service.py](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/services/audio/beat_detection_service.py)
-- [chord_recognition_service.py](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/services/audio/chord_recognition_service.py)
-- [serverBackend.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/config/serverBackend.ts)
-- [apiService.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/services/api/apiService.ts)
-- [firebase.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/config/firebase.ts)
-- [docker-compose.yml](https://github.com/ptnghia-j/ChordMiniApp/blob/main/docker/docker-compose.yml)
-- [docker-compose.dev.yml](https://github.com/ptnghia-j/ChordMiniApp/blob/main/docker/docker-compose.dev.yml)
-- [beat_transformer.py](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/models/beat_transformer.py)
-</cite>
-
 ## Table of Contents
 1. [Introduction](#introduction)
 2. [Project Structure](#project-structure)

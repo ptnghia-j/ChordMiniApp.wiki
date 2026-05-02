@@ -1,27 +1,5 @@
 # Deployment Architecture
 
-<cite>
-**Referenced Files in This Document**
-- [Dockerfile](https://github.com/ptnghia-j/ChordMiniApp/blob/main/Dockerfile)
-- [docker-compose.prod.yml](https://github.com/ptnghia-j/ChordMiniApp/blob/main/docker-compose.prod.yml)
-- [docker/docker-compose.dev.yml](https://github.com/ptnghia-j/ChordMiniApp/blob/main/docker/docker-compose.dev.yml)
-- [python_backend/Dockerfile](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/Dockerfile)
-- [SongFormer/Dockerfile](https://github.com/ptnghia-j/ChordMiniApp/blob/main/SongFormer/Dockerfile)
-- [sheetsage/Dockerfile](https://github.com/ptnghia-j/ChordMiniApp/blob/main/sheetsage/Dockerfile)
-- [.github/workflows/docker-publish.yml](https://github.com/ptnghia-j/ChordMiniApp/blob/main/.github/workflows/docker-publish.yml)
-- [.github/workflows/deploy.yml](https://github.com/ptnghia-j/ChordMiniApp/blob/main/.github/workflows/deploy.yml)
-- [.github/workflows/security-audit.yml](https://github.com/ptnghia-j/ChordMiniApp/blob/main/.github/workflows/security-audit.yml)
-- [.env.docker.example](https://github.com/ptnghia-j/ChordMiniApp/blob/main/.env.docker.example)
-- [python_backend/config.py](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/config.py)
-- [python_backend/app.py](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/app.py)
-- [src/config/publicConfig.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/config/publicConfig.ts)
-- [src/config/firebase.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/config/firebase.ts)
-- [src/config/gemini.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/config/gemini.ts)
-- [scripts/build-and-push.sh](https://github.com/ptnghia-j/ChordMiniApp/blob/main/scripts/build-and-push.sh)
-- [scripts/publish-docker-images.sh](https://github.com/ptnghia-j/ChordMiniApp/blob/main/scripts/publish-docker-images.sh)
-- [scripts/security-check.sh](https://github.com/ptnghia-j/ChordMiniApp/blob/main/scripts/security-check.sh)
-</cite>
-
 ## Table of Contents
 1. [Introduction](#introduction)
 2. [Project Structure](#project-structure)

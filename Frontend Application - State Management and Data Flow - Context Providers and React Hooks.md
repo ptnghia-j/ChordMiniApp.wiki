@@ -1,24 +1,5 @@
 # Context Providers and React Hooks
 
-<cite>
-**Referenced Files in This Document**
-- [ProcessingContext.tsx](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/contexts/ProcessingContext.tsx)
-- [ThemeContext.tsx](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/contexts/ThemeContext.tsx)
-- [providers.tsx](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/app/providers.tsx)
-- [useAnalyzePageOrchestrator.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/hooks/analyze/useAnalyzePageOrchestrator.ts)
-- [useChordDataProcessing.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/hooks/chord-analysis/useChordDataProcessing.ts)
-- [useAudioProcessing.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/hooks/audio/useAudioProcessing.ts)
-- [useLyricsState.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/hooks/lyrics/useLyricsState.ts)
-- [selectors.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/contexts/selectors.ts)
-- [analysisStore.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/stores/analysisStore.ts)
-- [playbackStore.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/stores/playbackStore.ts)
-- [uiStore.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/stores/uiStore.ts)
-- [useChordGridLayout.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/hooks/chord-analysis/useChordGridLayout.ts)
-- [useChordInteractions.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/hooks/chord-analysis/useChordInteractions.ts)
-- [useChordPlayback.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/hooks/chord-playback/useChordPlayback.ts)
-- [useAudioPlayer.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/hooks/chord-playback/useAudioPlayer.ts)
-</cite>
-
 ## Table of Contents
 1. [Introduction](#introduction)
 2. [Project Structure](#project-structure)

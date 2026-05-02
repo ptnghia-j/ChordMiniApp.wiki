@@ -1,25 +1,5 @@
 # Troubleshooting and FAQ
 
-<cite>
-**Referenced Files in This Document**
-- [README.md](https://github.com/ptnghia-j/ChordMiniApp/blob/main/README.md)
-- [CONTRIBUTING.md](https://github.com/ptnghia-j/ChordMiniApp/blob/main/CONTRIBUTING.md)
-- [package.json](https://github.com/ptnghia-j/ChordMiniApp/blob/main/package.json)
-- [python_backend/requirements.txt](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/requirements.txt)
-- [python_backend/app.py](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/app.py)
-- [python_backend/error_handlers.py](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/error_handlers.py)
-- [python_backend/config.py](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/config.py)
-- [src/config/publicConfig.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/config/publicConfig.ts)
-- [src/utils/environmentDetection.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/utils/environmentDetection.ts)
-- [src/services/api/apiService.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/services/api/apiService.ts)
-- [src/services/firebase/firebaseService.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/services/firebase/firebaseService.ts)
-- [src/utils/errorMessageUtils.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/utils/errorMessageUtils.ts)
-- [SongFormer/requirements.txt](https://github.com/ptnghia-j/ChordMiniApp/blob/main/SongFormer/requirements.txt)
-- [sheetsage/requirements.txt](https://github.com/ptnghia-j/ChordMiniApp/blob/main/sheetsage/requirements.txt)
-- [scripts/start-local-backend.sh](https://github.com/ptnghia-j/ChordMiniApp/blob/main/scripts/start-local-backend.sh)
-- [scripts/start_python_backend.sh](https://github.com/ptnghia-j/ChordMiniApp/blob/main/scripts/start_python_backend.sh)
-</cite>
-
 ## Table of Contents
 1. [Introduction](#introduction)
 2. [Project Structure](#project-structure)

@@ -1,22 +1,5 @@
 # Firebase Service
 
-<cite>
-**Referenced Files in This Document**
-- [firebase.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/config/firebase.ts)
-- [firebaseService.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/services/firebase/firebaseService.ts)
-- [firestoreService.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/services/firebase/firestoreService.ts)
-- [firebaseStorageService.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/services/firebase/firebaseStorageService.ts)
-- [streamingFirebaseUpload.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/services/firebase/streamingFirebaseUpload.ts)
-- [FirebaseInitializer.tsx](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/components/layout/FirebaseInitializer.tsx)
-- [useFirebaseReadiness.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/hooks/firebase/useFirebaseReadiness.ts)
-- [clientOnlyFirebase.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/utils/clientOnlyFirebase.ts)
-- [smartFirebaseCache.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/services/cache/smartFirebaseCache.ts)
-- [publicConfig.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/config/publicConfig.ts)
-- [firebase.json](https://github.com/ptnghia-j/ChordMiniApp/blob/main/firebase/firebase.json)
-- [firestore.rules](https://github.com/ptnghia-j/ChordMiniApp/blob/main/firebase/firestore.rules)
-- [storage.rules](https://github.com/ptnghia-j/ChordMiniApp/blob/main/firebase/storage.rules)
-</cite>
-
 ## Table of Contents
 1. [Introduction](#introduction)
 2. [Project Structure](#project-structure)

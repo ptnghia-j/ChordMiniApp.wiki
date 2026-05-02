@@ -1,22 +1,5 @@
 # Machine Learning Models
 
-<cite>
-**Referenced Files in This Document**
-- [Beat-Transformer README.md](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/models/Beat-Transformer/README.md)
-- [Beat-Transformer DilatedTransformer.py](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/models/Beat-Transformer/code/DilatedTransformer.py)
-- [Chord-CNN-LSTM README.MD](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/models/Chord-CNN-LSTM/README.MD)
-- [Chord-CNN-LSTM chord_recognition.py](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/models/Chord-CNN-LSTM/chord_recognition.py)
-- [ChordMini btc_config.yaml](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/models/ChordMini/config/btc_config.yaml)
-- [ChordMini student_config.yaml](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/models/ChordMini/config/student_config.yaml)
-- [ChordMini btc_chord_recognition.py](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/models/ChordMini/btc_chord_recognition.py)
-- [Detectors beat_transformer_detector.py](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/services/detectors/beat_transformer_detector.py)
-- [Detectors chord_cnn_lstm_detector.py](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/services/detectors/chord_cnn_lstm_detector.py)
-- [Detectors btc_sl_detector.py](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/services/detectors/btc_sl_detector.py)
-- [Detectors btc_pl_detector.py](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/services/detectors/btc_pl_detector.py)
-- [Beat Detection Service](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/services/audio/beat_detection_service.py)
-- `Machine Learning Models/Adding New Models.md`
-</cite>
-
 ## Table of Contents
 1. [Introduction](#introduction)
 2. [Project Structure](#project-structure)

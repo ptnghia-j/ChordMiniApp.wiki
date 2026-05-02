@@ -1,19 +1,5 @@
 # Docs Blueprint
 
-<cite>
-**Referenced Files in This Document**
-- [routes.py](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/blueprints/docs/routes.py)
-- [__init__.py](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/blueprints/docs/__init__.py)
-- [app_factory.py](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/app_factory.py)
-- [extensions.py](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/extensions.py)
-- [config.py](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/config.py)
-- [app.py](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/app.py)
-- [route.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/app/api/docs/route.ts)
-- [page.tsx](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/app/docs/page.tsx)
-- [serverBackend.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/config/serverBackend.ts)
-- [README.md](https://github.com/ptnghia-j/ChordMiniApp/blob/main/docs/README.md)
-</cite>
-
 ## Table of Contents
 1. [Introduction](#introduction)
 2. [Project Structure](#project-structure)

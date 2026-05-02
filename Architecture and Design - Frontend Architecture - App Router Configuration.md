@@ -1,22 +1,5 @@
 # App Router Configuration
 
-<cite>
-**Referenced Files in This Document**
-- [next.config.js](https://github.com/ptnghia-j/ChordMiniApp/blob/main/next.config.js)
-- [layout.tsx](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/app/layout.tsx)
-- [providers.tsx](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/app/providers.tsx)
-- [globals.css](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/app/globals.css)
-- [tsconfig.json](https://github.com/ptnghia-j/ChordMiniApp/blob/main/tsconfig.json)
-- [ClientErrorBoundary.tsx](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/components/common/ClientErrorBoundary.tsx)
-- [ServiceWorkerRegistration.tsx](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/components/layout/ServiceWorkerRegistration.tsx)
-- [FirebaseInitializer.tsx](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/components/layout/FirebaseInitializer.tsx)
-- [PerformanceMonitor.tsx](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/components/layout/PerformanceMonitor.tsx)
-- [CriticalPerformanceOptimizer.tsx](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/components/layout/CriticalPerformanceOptimizer.tsx)
-- [page.tsx](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/app/page.tsx)
-- [analyze/layout.tsx](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/app/analyze/layout.tsx)
-- [firebase.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/config/firebase.ts)
-</cite>
-
 ## Table of Contents
 1. [Introduction](#introduction)
 2. [Project Structure](#project-structure)

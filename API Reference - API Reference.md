@@ -1,23 +1,5 @@
 # API Reference
 
-<cite>
-**Referenced Files in This Document**
-- [app.py](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/app.py)
-- [app_factory.py](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/app_factory.py)
-- [extensions.py](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/extensions.py)
-- [config.py](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/config.py)
-- [error_handlers.py](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/error_handlers.py)
-- [routes.py (beats)](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/blueprints/beats/routes.py)
-- [routes.py (chords)](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/blueprints/chords/routes.py)
-- [routes.py (lyrics)](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/blueprints/lyrics/routes.py)
-- [api.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/config/api.ts)
-- [serverBackend.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/config/serverBackend.ts)
-- [apiService.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/services/api/apiService.ts)
-- [useRateLimiting.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/hooks/api/useRateLimiting.ts)
-- [rateLimiting.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/utils/rateLimiting.ts)
-- [audioAnalysis.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/types/audioAnalysis.ts)
-</cite>
-
 ## Table of Contents
 1. [Introduction](#introduction)
 2. [Project Structure](#project-structure)

@@ -1,21 +1,5 @@
 # Backend API
 
-<cite>
-**Referenced Files in This Document**
-- [app.py](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/app.py)
-- [app_factory.py](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/app_factory.py)
-- [config.py](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/config.py)
-- [error_handlers.py](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/error_handlers.py)
-- [blueprints/beats/routes.py](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/blueprints/beats/routes.py)
-- [blueprints/beats/validators.py](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/blueprints/beats/validators.py)
-- [blueprints/chords/routes.py](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/blueprints/chords/routes.py)
-- [blueprints/chords/validators.py](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/blueprints/chords/validators.py)
-- `Machine Learning Models/Adding New Models.md`
-- [blueprints/lyrics/routes.py](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/blueprints/lyrics/routes.py)
-- [blueprints/lyrics/validators.py](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/blueprints/lyrics/validators.py)
-- [blueprints/health/routes.py](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/blueprints/health/routes.py)
-</cite>
-
 ## Table of Contents
 1. [Introduction](#introduction)
 2. [Project Structure](#project-structure)

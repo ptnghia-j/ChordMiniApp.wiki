@@ -1,20 +1,5 @@
 # State Management
 
-<cite>
-**Referenced Files in This Document**
-- [analysisStore.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/stores/analysisStore.ts)
-- [playbackStore.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/stores/playbackStore.ts)
-- [uiStore.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/stores/uiStore.ts)
-- [providers.tsx](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/app/providers.tsx)
-- [ProcessingContext.tsx](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/contexts/ProcessingContext.tsx)
-- [ThemeContext.tsx](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/contexts/ThemeContext.tsx)
-- [selectors.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/contexts/selectors.ts)
-- [useAnalyzePageOrchestrator.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/hooks/analyze/useAnalyzePageOrchestrator.ts)
-- [useChordPlayback.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/hooks/chord-playback/useChordPlayback.ts)
-- [apiService.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/services/api/apiService.ts)
-- [audioProcessingService.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/services/audio/audioProcessingService.ts)
-</cite>
-
 ## Table of Contents
 1. [Introduction](#introduction)
 2. [Project Structure](#project-structure)

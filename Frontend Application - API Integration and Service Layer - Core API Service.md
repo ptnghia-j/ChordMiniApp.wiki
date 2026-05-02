@@ -1,19 +1,5 @@
 # Core API Service
 
-<cite>
-**Referenced Files in This Document**
-- [apiService.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/services/api/apiService.ts)
-- [rateLimiting.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/utils/rateLimiting.ts)
-- [useRateLimiting.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/hooks/api/useRateLimiting.ts)
-- [firebase.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/config/firebase.ts)
-- [serverAppCheck.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/utils/serverAppCheck.ts)
-- [api.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/config/api.ts)
-- [asyncJobService.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/services/api/asyncJobService.ts)
-- [segmentationAsyncService.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/services/api/segmentationAsyncService.ts)
-- [parallelPipelineService.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/services/api/parallelPipelineService.ts)
-- [chatbotService.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/services/api/chatbotService.ts)
-</cite>
-
 ## Table of Contents
 1. [Introduction](#introduction)
 2. [Project Structure](#project-structure)

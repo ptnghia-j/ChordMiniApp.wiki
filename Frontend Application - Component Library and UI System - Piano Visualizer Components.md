@@ -1,24 +1,5 @@
 # Piano Visualizer Components
 
-<cite>
-**Referenced Files in This Document**
-- [PianoVisualizerTab.tsx](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/components/piano-visualizer/PianoVisualizerTab.tsx)
-- [PianoVisualizerTabRoot.tsx](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/components/piano-visualizer/piano-visualizer-tab/PianoVisualizerTabRoot.tsx)
-- [PianoRollPanel.tsx](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/components/piano-visualizer/piano-visualizer-tab/PianoRollPanel.tsx)
-- [PianoVisualizerHeader.tsx](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/components/piano-visualizer/piano-visualizer-tab/PianoVisualizerHeader.tsx)
-- [constants.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/components/piano-visualizer/piano-visualizer-tab/constants.ts)
-- [helpers.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/components/piano-visualizer/piano-visualizer-tab/helpers.ts)
-- [types.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/components/piano-visualizer/piano-visualizer-tab/types.ts)
-- [usePianoVisualizerTimelineModel.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/components/piano-visualizer/piano-visualizer-tab/usePianoVisualizerTimelineModel.ts)
-- [useSheetMusicModel.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/components/piano-visualizer/piano-visualizer-tab/useSheetMusicModel.ts)
-- [FallingNotesCanvas.tsx](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/components/piano-visualizer/FallingNotesCanvas.tsx)
-- [PianoKeyboard.tsx](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/components/piano-visualizer/PianoKeyboard.tsx)
-- [ScrollingChordStrip.tsx](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/components/piano-visualizer/ScrollingChordStrip.tsx)
-- [SheetMusicDisplay.tsx](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/components/piano-visualizer/SheetMusicDisplay.tsx)
-- [SheetMusicDisplayRoot.tsx](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/components/piano-visualizer/sheet-music-display/SheetMusicDisplayRoot.tsx)
-- [useSheetMusicModel key-section processing.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/components/piano-visualizer/piano-visualizer-tab/useSheetMusicModel.ts)
-</cite>
-
 ## Update Summary
 **Changes Made**
 - Updated Sheet Music Model Hook section to reflect centralization of key signature processing logic

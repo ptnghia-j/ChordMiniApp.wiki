@@ -1,21 +1,5 @@
 # Lyrics Service
 
-<cite>
-**Referenced Files in This Document**
-- [orchestrator.py](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/services/lyrics/orchestrator.py)
-- [genius_service.py](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/services/lyrics/genius_service.py)
-- [lrclib_service.py](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/services/lyrics/lrclib_service.py)
-- [routes.py](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/blueprints/lyrics/routes.py)
-- [validators.py](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/blueprints/lyrics/validators.py)
-- [lyricsService.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/services/lyrics/lyricsService.ts)
-- [lrclibService.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/services/lyrics/lrclibService.ts)
-- [musicAiService.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/services/lyrics/musicAiService.ts)
-- [translationService.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/services/lyrics/translationService.ts)
-- [useTranslation.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/hooks/lyrics/useTranslation.ts)
-- [LyricsPlayer.tsx](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/components/lyrics/LyricsPlayer.tsx)
-- [lyricsTimingUtils.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/utils/lyricsTimingUtils.ts)
-</cite>
-
 ## Table of Contents
 1. [Introduction](#introduction)
 2. [Project Structure](#project-structure)

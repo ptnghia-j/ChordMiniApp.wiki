@@ -1,21 +1,5 @@
 # Error Handling and Logging
 
-<cite>
-**Referenced Files in This Document**
-- [error_handlers.py](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/error_handlers.py)
-- [logging.py](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/utils/logging.py)
-- [extensions.py](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/extensions.py)
-- [config.py](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/config.py)
-- [app_factory.py](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/app_factory.py)
-- [app.py](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/app.py)
-- [chord_recognition_service.py](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/services/audio/chord_recognition_service.py)
-- [GlobalErrorBoundary.tsx](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/components/common/GlobalErrorBoundary.tsx)
-- [ClientErrorBoundary.tsx](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/components/common/ClientErrorBoundary.tsx)
-- [UserFriendlyErrorDisplay.tsx](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/components/common/UserFriendlyErrorDisplay.tsx)
-- [corsErrorSuppression.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/utils/corsErrorSuppression.ts)
-- [firestore.rules](https://github.com/ptnghia-j/ChordMiniApp/blob/main/firebase/firestore.rules)
-</cite>
-
 ## Table of Contents
 1. [Introduction](#introduction)
 2. [Project Structure](#project-structure)

@@ -1,25 +1,5 @@
 # Security and Privacy
 
-<cite>
-**Referenced Files in This Document**
-- [firebase/firestore.rules](https://github.com/ptnghia-j/ChordMiniApp/blob/main/firebase/firestore.rules)
-- [firebase/storage.rules](https://github.com/ptnghia-j/ChordMiniApp/blob/main/firebase/storage.rules)
-- [firebase/firebase.json](https://github.com/ptnghia-j/ChordMiniApp/blob/main/firebase/firebase.json)
-- [src/config/firebase.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/config/firebase.ts)
-- [src/utils/serverAppCheck.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/utils/serverAppCheck.ts)
-- [src/services/api/apiService.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/services/api/apiService.ts)
-- [src/hooks/api/useRateLimiting.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/hooks/api/useRateLimiting.ts)
-- [src/utils/rateLimiting.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/utils/rateLimiting.ts)
-- [python_backend/app.py](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/app.py)
-- [python_backend/extensions.py](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/extensions.py)
-- [python_backend/config.py](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/config.py)
-- [src/utils/urlValidationUtils.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/utils/urlValidationUtils.ts)
-- [src/app/privacy/page.tsx](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/app/privacy/page.tsx)
-- [src/app/terms/page.tsx](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/app/terms/page.tsx)
-- [src/app/api/config/route.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/app/api/config/route.ts)
-- [scripts/verify-firebase-audio-cors.mjs](https://github.com/ptnghia-j/ChordMiniApp/blob/main/scripts/verify-firebase-audio-cors.mjs)
-</cite>
-
 ## Table of Contents
 1. [Introduction](#introduction)
 2. [Project Structure](#project-structure)

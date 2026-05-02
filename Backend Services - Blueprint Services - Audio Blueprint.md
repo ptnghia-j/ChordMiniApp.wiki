@@ -1,20 +1,5 @@
 # Audio Blueprint
 
-<cite>
-**Referenced Files in This Document**
-- [extract-audio/route.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/app/api/extract-audio/route.ts)
-- [audio-duration/route.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/app/api/audio-duration/route.ts)
-- [proxy-audio/route.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/app/api/proxy-audio/route.ts)
-- [proxy-audio/[filename]/route.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/app/api/proxy-audio/[filename]/route.ts)
-- [validators.py](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/blueprints/audio/validators.py)
-- [audio_utils.py](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/services/audio/audio_utils.py)
-- [audioExtractionSimplified.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/services/audio/audioExtractionSimplified.ts)
-- [audioMetadataService.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/services/audio/audioMetadataService.ts)
-- [audioProxyUrl.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/utils/audioProxyUrl.ts)
-- [urlValidationUtils.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/utils/urlValidationUtils.ts)
-- [safeServerAudioFetch.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/utils/safeServerAudioFetch.ts)
-</cite>
-
 ## Table of Contents
 1. [Introduction](#introduction)
 2. [Project Structure](#project-structure)

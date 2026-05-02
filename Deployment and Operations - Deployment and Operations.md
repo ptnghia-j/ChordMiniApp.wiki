@@ -1,29 +1,5 @@
 # Deployment and Operations
 
-<cite>
-**Referenced Files in This Document**
-- [Dockerfile](https://github.com/ptnghia-j/ChordMiniApp/blob/main/Dockerfile)
-- [docker-compose.prod.yml](https://github.com/ptnghia-j/ChordMiniApp/blob/main/docker-compose.prod.yml)
-- [docker/docker-compose.yml](https://github.com/ptnghia-j/ChordMiniApp/blob/main/docker/docker-compose.yml)
-- [docker/docker-compose.dev.yml](https://github.com/ptnghia-j/ChordMiniApp/blob/main/docker/docker-compose.dev.yml)
-- [python_backend/Dockerfile](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/Dockerfile)
-- [SongFormer/Dockerfile](https://github.com/ptnghia-j/ChordMiniApp/blob/main/SongFormer/Dockerfile)
-- [.github/workflows/deploy.yml](https://github.com/ptnghia-j/ChordMiniApp/blob/main/.github/workflows/deploy.yml)
-- [.github/workflows/docker-publish.yml](https://github.com/ptnghia-j/ChordMiniApp/blob/main/.github/workflows/docker-publish.yml)
-- [.github/workflows/dependency-update.yml](https://github.com/ptnghia-j/ChordMiniApp/blob/main/.github/workflows/dependency-update.yml)
-- [scripts/build-and-push.sh](https://github.com/ptnghia-j/ChordMiniApp/blob/main/scripts/build-and-push.sh)
-- [scripts/publish-docker-images.sh](https://github.com/ptnghia-j/ChordMiniApp/blob/main/scripts/publish-docker-images.sh)
-- [scripts/post-deployment-verification.sh](https://github.com/ptnghia-j/ChordMiniApp/blob/main/scripts/post-deployment-verification.sh)
-- [python_backend/config.py](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/config.py)
-- [python_backend/app.py](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/app.py)
-- [src/config/firebase.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/config/firebase.ts)
-- [src/config/publicConfig.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/config/publicConfig.ts)
-- [src/config/serverBackend.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/config/serverBackend.ts)
-- [python_backend/requirements.txt](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/requirements.txt)
-- [firebase/firebase.json](https://github.com/ptnghia-j/ChordMiniApp/blob/main/firebase/firebase.json)
-- [vercel.json](https://github.com/ptnghia-j/ChordMiniApp/blob/main/vercel.json)
-</cite>
-
 ## Table of Contents
 1. [Introduction](#introduction)
 2. [Project Structure](#project-structure)

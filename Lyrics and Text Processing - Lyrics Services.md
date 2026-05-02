@@ -1,19 +1,5 @@
 # Lyrics Services
 
-<cite>
-**Referenced Files in This Document**
-- [orchestrator.py](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/services/lyrics/orchestrator.py)
-- [genius_service.py](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/services/lyrics/genius_service.py)
-- [lrclib_service.py](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/services/lyrics/lrclib_service.py)
-- [routes.py](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/blueprints/lyrics/routes.py)
-- [validators.py](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/blueprints/lyrics/validators.py)
-- [lyricsService.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/services/lyrics/lyricsService.ts)
-- [lrclibService.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/services/lyrics/lrclibService.ts)
-- [apiService.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/services/api/apiService.ts)
-- [EnhancedLyricsDisplay.tsx](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/components/lyrics/EnhancedLyricsDisplay.tsx)
-- [useProcessedLyrics.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/hooks/lyrics/useProcessedLyrics.ts)
-</cite>
-
 ## Table of Contents
 1. [Introduction](#introduction)
 2. [Project Structure](#project-structure)

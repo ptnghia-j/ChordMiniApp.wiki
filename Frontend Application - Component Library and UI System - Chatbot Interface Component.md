@@ -1,17 +1,5 @@
 # Chatbot Interface Component
 
-<cite>
-**Referenced Files in This Document**
-- [ChatbotInterface.tsx](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/components/chatbot/ChatbotInterface.tsx)
-- [chatbotService.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/services/api/chatbotService.ts)
-- [chatbotTypes.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/types/chatbotTypes.ts)
-- [route.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/app/api/chatbot/route.ts)
-- [gemini.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/config/gemini.ts)
-- [useApiKeys.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/hooks/settings/useApiKeys.ts)
-- [MarkdownRenderer.tsx](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/components/common/MarkdownRenderer.tsx)
-- [page.tsx](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/app/analyze/page.tsx)
-</cite>
-
 ## Table of Contents
 1. [Introduction](#introduction)
 2. [Project Structure](#project-structure)

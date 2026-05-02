@@ -1,25 +1,5 @@
 # Performance Optimization
 
-<cite>
-**Referenced Files in This Document**
-- [CriticalPerformanceOptimizer.tsx](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/components/layout/CriticalPerformanceOptimizer.tsx)
-- [DesktopPerformanceOptimizer.tsx](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/components/layout/DesktopPerformanceOptimizer.tsx)
-- [CriticalCSS.tsx](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/components/layout/CriticalCSS.tsx)
-- [ServiceWorkerRegistration.tsx](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/components/layout/ServiceWorkerRegistration.tsx)
-- [layout.tsx](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/app/layout.tsx)
-- [next.config.js](https://github.com/ptnghia-j/ChordMiniApp/blob/main/next.config.js)
-- [postcss.config.js](https://github.com/ptnghia-j/ChordMiniApp/blob/main/postcss.config.js)
-- [tailwind.config.js](https://github.com/ptnghia-j/ChordMiniApp/blob/main/tailwind.config.js)
-- [performanceMonitor.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/services/performance/performanceMonitor.ts)
-- [PerformanceMonitor.tsx](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/components/layout/PerformanceMonitor.tsx)
-- [sw.js](https://github.com/ptnghia-j/ChordMiniApp/blob/main/public/sw.js)
-- [package.json](https://github.com/ptnghia-j/ChordMiniApp/blob/main/package.json)
-- [useIntersectionObserver.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/hooks/scroll/useIntersectionObserver.ts)
-- [audioContextManager.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/services/audio/audioContextManager.ts)
-- [useChordPlayback.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/hooks/chord-playback/useChordPlayback.ts)
-- [retryUtils.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/utils/retryUtils.ts)
-</cite>
-
 ## Table of Contents
 1. [Introduction](#introduction)
 2. [Project Structure](#project-structure)

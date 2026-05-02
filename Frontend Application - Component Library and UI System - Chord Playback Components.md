@@ -1,29 +1,5 @@
 # Chord Playback Components
 
-<cite>
-**Referenced Files in This Document**
-- [ChordPlaybackManager.tsx](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/components/chord-playback/ChordPlaybackManager.tsx)
-- [ChordPlaybackToggle.tsx](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/components/chord-playback/ChordPlaybackToggle.tsx)
-- [MetronomeControls.tsx](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/components/chord-playback/MetronomeControls.tsx)
-- [PitchShiftAudioManager.tsx](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/components/chord-playback/PitchShiftAudioManager.tsx)
-- [ConditionalPlaybackControls.tsx](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/components/chord-playback/ConditionalPlaybackControls.tsx)
-- [useChordPlayback.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/hooks/chord-playback/useChordPlayback.ts)
-- [usePitchShiftAudio.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/hooks/chord-playback/usePitchShiftAudio.ts)
-- [soundfontChordPlaybackService.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/services/chord-playback/soundfontChordPlaybackService.ts)
-- [lightweightChordPlaybackService.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/services/chord-playback/lightweightChordPlaybackService.ts)
-- [metronomeService.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/services/chord-playback/metronomeService.ts)
-- [audioMixerService.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/services/chord-playback/audioMixerService.ts)
-- [audioContextManager.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/services/audio/audioContextManager.ts)
-- [chordToMidi.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/utils/chordToMidi.ts)
-- [instrumentNoteGeneration/index.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/utils/instrumentNoteGeneration/index.ts)
-- [audioDefaults.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/config/audioDefaults.ts)
-- [playbackStore.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/stores/playbackStore.ts)
-- [youtubeMasterClock.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/services/audio/youtubeMasterClock.ts)
-- [grainPlayerPitchShiftService.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/services/audio/grainPlayerPitchShiftService.ts)
-- [CollapsibleVideoPlayer.tsx](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/components/analysis/CollapsibleVideoPlayer.tsx)
-- [FloatingVideoDock.tsx](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/components/analysis/FloatingVideoDock.tsx)
-</cite>
-
 ## Update Summary
 **Changes Made**
 - Enhanced video player components with additional event handling capabilities for better pitch shift audio system integration

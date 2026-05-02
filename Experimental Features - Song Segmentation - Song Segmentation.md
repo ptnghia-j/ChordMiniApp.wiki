@@ -1,25 +1,5 @@
 # Song Segmentation
 
-<cite>
-**Referenced Files in This Document**
-- [README.md](https://github.com/ptnghia-j/ChordMiniApp/blob/main/SongFormer/README.md)
-- [app.py](https://github.com/ptnghia-j/ChordMiniApp/blob/main/SongFormer/app.py)
-- [SongFormer.yaml](https://github.com/ptnghia-j/ChordMiniApp/blob/main/SongFormer/src/SongFormer/configs/SongFormer.yaml)
-- [routes.py](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/blueprints/songformer/routes.py)
-- [songformer_service.py](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/services/audio/songformer_service.py)
-- [segmentationAsyncService.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/services/api/segmentationAsyncService.ts)
-- [segmentationJobService.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/services/firebase/segmentationJobService.ts)
-- [songSegmentationService.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/services/lyrics/songSegmentationService.ts)
-- [chatbotService.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/services/api/chatbotService.ts)
-- [useSegmentationState.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/hooks/lyrics/useSegmentationState.ts)
-- [SegmentationToggleButton.tsx](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/components/analysis/SegmentationToggleButton.tsx)
-- [segmentationSections.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/utils/segmentationSections.ts)
-- [chatbotTypes.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/types/chatbotTypes.ts)
-- [get_embeddings.py](https://github.com/ptnghia-j/ChordMiniApp/blob/main/SongFormer/src/data_pipeline/obtain_SSL_representation/MuQ/get_embeddings.py)
-- [get_embeddings_mp.py](https://github.com/ptnghia-j/ChordMiniApp/blob/main/SongFormer/src/data_pipeline/obtain_SSL_representation/MusicFM/get_embeddings_mp.py)
-- [segmentationAccessService.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/services/api/segmentationAccessService.ts)
-</cite>
-
 ## Table of Contents
 1. [Introduction](#introduction)
 2. [Project Structure](#project-structure)

@@ -1,21 +1,5 @@
 # SongFormer Blueprint
 
-<cite>
-**Referenced Files in This Document**
-- [routes.py](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/blueprints/songformer/routes.py)
-- [songformer_service.py](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/services/audio/songformer_service.py)
-- [app.py](https://github.com/ptnghia-j/ChordMiniApp/blob/main/SongFormer/app.py)
-- [README.md](https://github.com/ptnghia-j/ChordMiniApp/blob/main/SongFormer/README.md)
-- [SongFormer.py](https://github.com/ptnghia-j/ChordMiniApp/blob/main/SongFormer/src/SongFormer/models/SongFormer.py)
-- [SongFormer.yaml](https://github.com/ptnghia-j/ChordMiniApp/blob/main/SongFormer/src/SongFormer/configs/SongFormer.yaml)
-- [extensions.py](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/extensions.py)
-- [app_factory.py](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/app_factory.py)
-- [config.py](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/config.py)
-- [route.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/app/api/segmentation/route.ts)
-- [segmentationAsyncService.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/services/api/segmentationAsyncService.ts)
-- [songSegmentationService.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/services/lyrics/songSegmentationService.ts)
-</cite>
-
 ## Table of Contents
 1. [Introduction](#introduction)
 2. [Project Structure](#project-structure)

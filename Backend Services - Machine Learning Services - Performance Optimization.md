@@ -1,25 +1,5 @@
 # Performance Optimization
 
-<cite>
-**Referenced Files in This Document**
-- [app.py](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/app.py)
-- [audio_utils.py](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/services/audio/audio_utils.py)
-- [tempfiles.py](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/services/audio/tempfiles.py)
-- [model_utils.py](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/utils/model_utils.py)
-- [librosa_patch.py](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/compat/librosa_patch.py)
-- [scipy_patch.py](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/compat/scipy_patch.py)
-- [beat_detection_service.py](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/services/audio/beat_detection_service.py)
-- [chord_recognition_service.py](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/services/audio/chord_recognition_service.py)
-- [songformer_service.py](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/services/audio/songformer_service.py)
-- [beat_transformer_detector.py](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/services/detectors/beat_transformer_detector.py)
-- [chord_cnn_lstm_detector.py](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/services/detectors/chord_cnn_lstm_detector.py)
-- [btc_config.yaml](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/config/btc_config.yaml)
-- [requirements.txt](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/requirements.txt)
-- [performanceMonitor.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/services/performance/performanceMonitor.ts)
-- [PerformanceMonitor.tsx](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/components/layout/PerformanceMonitor.tsx)
-- [DesktopPerformanceOptimizer.tsx](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/components/layout/DesktopPerformanceOptimizer.tsx)
-</cite>
-
 ## Table of Contents
 1. [Introduction](#introduction)
 2. [Project Structure](#project-structure)

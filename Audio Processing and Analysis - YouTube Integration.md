@@ -1,22 +1,5 @@
 # YouTube Integration
 
-<cite>
-**Referenced Files in This Document**
-- [ytDlpService.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/services/youtube/ytDlpService.ts)
-- [ytdownIoAudioService.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/services/youtube/ytdownIoAudioService.ts)
-- [ytdownIoCompatService.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/services/youtube/ytdownIoCompatService.ts)
-- [ytMp3GoService.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/services/youtube/ytMp3GoService.ts)
-- [youtubeUtils.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/utils/youtubeUtils.ts)
-- [youtube.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/types/youtube.ts)
-- [route.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/app/api/ytdlp/extract/route.ts)
-- [route.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/app/api/ytdlp/download/route.ts)
-- [route.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/app/api/ytdlp/health/route.ts)
-- [route.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/app/api/ytdown-io/extract/route.ts)
-- [route.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/app/api/search-youtube/route.ts)
-- [validators.py](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/blueprints/youtube/validators.py)
-- [app.py](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/app.py)
-</cite>
-
 ## Table of Contents
 1. [Introduction](#introduction)
 2. [Project Structure](#project-structure)

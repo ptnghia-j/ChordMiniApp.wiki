@@ -1,135 +1,332 @@
-# ChordMiniApp Wiki
+# Getting Started
 
-Published from `.qoder/repowiki/en/content`.
+## Table of Contents
+1. [Introduction](#introduction)
+2. [Project Structure](#project-structure)
+3. [Core Components](#core-components)
+4. [Architecture Overview](#architecture-overview)
+5. [Detailed Component Analysis](#detailed-component-analysis)
+6. [Dependency Analysis](#dependency-analysis)
+7. [Performance Considerations](#performance-considerations)
+8. [Troubleshooting Guide](#troubleshooting-guide)
+9. [Conclusion](#conclusion)
+10. [Appendices](#appendices)
 
-## Pages
+## Introduction
+This guide helps you install and run ChordMiniApp locally and in production. It covers prerequisites, step-by-step setup for development and production, verification steps, optional components (SongFormer segmentation and Sheet Sage melody), and Docker deployment with platform-specific notes for Windows/x86_64 hosts.
 
-- [API Reference / API Integration Guide](https://github.com/ptnghia-j/ChordMiniApp/wiki/API-Reference---API-Integration-Guide)
-- [API Reference / API Reference](https://github.com/ptnghia-j/ChordMiniApp/wiki/API-Reference---API-Reference)
-- [API Reference / Backend API](https://github.com/ptnghia-j/ChordMiniApp/wiki/API-Reference---Backend-API)
-- [API Reference / Frontend API](https://github.com/ptnghia-j/ChordMiniApp/wiki/API-Reference---Frontend-API)
-- [Architecture and Design / Architecture and Design](https://github.com/ptnghia-j/ChordMiniApp/wiki/Architecture-and-Design---Architecture-and-Design)
-- [Architecture and Design / Backend Architecture / Backend Architecture](https://github.com/ptnghia-j/ChordMiniApp/wiki/Architecture-and-Design---Backend-Architecture---Backend-Architecture)
-- [Architecture and Design / Backend Architecture / Blueprint Organization / Audio Blueprint](https://github.com/ptnghia-j/ChordMiniApp/wiki/Architecture-and-Design---Backend-Architecture---Blueprint-Organization---Audio-Blueprint)
-- [Architecture and Design / Backend Architecture / Blueprint Organization / Beats Blueprint](https://github.com/ptnghia-j/ChordMiniApp/wiki/Architecture-and-Design---Backend-Architecture---Blueprint-Organization---Beats-Blueprint)
-- [Architecture and Design / Backend Architecture / Blueprint Organization / Blueprint Organization](https://github.com/ptnghia-j/ChordMiniApp/wiki/Architecture-and-Design---Backend-Architecture---Blueprint-Organization---Blueprint-Organization)
-- [Architecture and Design / Backend Architecture / Blueprint Organization / Chords Blueprint](https://github.com/ptnghia-j/ChordMiniApp/wiki/Architecture-and-Design---Backend-Architecture---Blueprint-Organization---Chords-Blueprint)
-- [Architecture and Design / Backend Architecture / Blueprint Organization / Docs Blueprint](https://github.com/ptnghia-j/ChordMiniApp/wiki/Architecture-and-Design---Backend-Architecture---Blueprint-Organization---Docs-Blueprint)
-- [Architecture and Design / Backend Architecture / Blueprint Organization / Health Blueprint](https://github.com/ptnghia-j/ChordMiniApp/wiki/Architecture-and-Design---Backend-Architecture---Blueprint-Organization---Health-Blueprint)
-- [Architecture and Design / Backend Architecture / Blueprint Organization / Lyrics Blueprint](https://github.com/ptnghia-j/ChordMiniApp/wiki/Architecture-and-Design---Backend-Architecture---Blueprint-Organization---Lyrics-Blueprint)
-- [Architecture and Design / Backend Architecture / Blueprint Organization / YouTube Blueprint](https://github.com/ptnghia-j/ChordMiniApp/wiki/Architecture-and-Design---Backend-Architecture---Blueprint-Organization---YouTube-Blueprint)
-- [Architecture and Design / Backend Architecture / Error Handling and Logging](https://github.com/ptnghia-j/ChordMiniApp/wiki/Architecture-and-Design---Backend-Architecture---Error-Handling-and-Logging)
-- [Architecture and Design / Backend Architecture / Flask Application Factory](https://github.com/ptnghia-j/ChordMiniApp/wiki/Architecture-and-Design---Backend-Architecture---Flask-Application-Factory)
-- [Architecture and Design / Backend Architecture / Machine Learning Integration / BTC Model Variants](https://github.com/ptnghia-j/ChordMiniApp/wiki/Architecture-and-Design---Backend-Architecture---Machine-Learning-Integration---BTC-Model-Variants)
-- [Architecture and Design / Backend Architecture / Machine Learning Integration / Beat-Transformer Model](https://github.com/ptnghia-j/ChordMiniApp/wiki/Architecture-and-Design---Backend-Architecture---Machine-Learning-Integration---Beat-Transformer-Model)
-- [Architecture and Design / Backend Architecture / Machine Learning Integration / Chord-CNN-LSTM Model](https://github.com/ptnghia-j/ChordMiniApp/wiki/Architecture-and-Design---Backend-Architecture---Machine-Learning-Integration---Chord-CNN-LSTM-Model)
-- [Architecture and Design / Backend Architecture / Machine Learning Integration / Machine Learning Integration](https://github.com/ptnghia-j/ChordMiniApp/wiki/Architecture-and-Design---Backend-Architecture---Machine-Learning-Integration---Machine-Learning-Integration)
-- [Architecture and Design / Backend Architecture / Machine Learning Integration / Model Loading and Initialization](https://github.com/ptnghia-j/ChordMiniApp/wiki/Architecture-and-Design---Backend-Architecture---Machine-Learning-Integration---Model-Loading-and-Initialization)
-- [Architecture and Design / Backend Architecture / Service Layer Architecture / Audio Processing Services](https://github.com/ptnghia-j/ChordMiniApp/wiki/Architecture-and-Design---Backend-Architecture---Service-Layer-Architecture---Audio-Processing-Services)
-- [Architecture and Design / Backend Architecture / Service Layer Architecture / Detector Services](https://github.com/ptnghia-j/ChordMiniApp/wiki/Architecture-and-Design---Backend-Architecture---Service-Layer-Architecture---Detector-Services)
-- [Architecture and Design / Backend Architecture / Service Layer Architecture / Lyrics Synchronization Services](https://github.com/ptnghia-j/ChordMiniApp/wiki/Architecture-and-Design---Backend-Architecture---Service-Layer-Architecture---Lyrics-Synchronization-Services)
-- [Architecture and Design / Backend Architecture / Service Layer Architecture / Service Layer Architecture](https://github.com/ptnghia-j/ChordMiniApp/wiki/Architecture-and-Design---Backend-Architecture---Service-Layer-Architecture---Service-Layer-Architecture)
-- [Architecture and Design / Backend Architecture / Service Layer Architecture / YouTube Integration Services](https://github.com/ptnghia-j/ChordMiniApp/wiki/Architecture-and-Design---Backend-Architecture---Service-Layer-Architecture---YouTube-Integration-Services)
-- [Architecture and Design / Deployment Architecture](https://github.com/ptnghia-j/ChordMiniApp/wiki/Architecture-and-Design---Deployment-Architecture)
-- [Architecture and Design / Frontend Architecture / App Router Configuration](https://github.com/ptnghia-j/ChordMiniApp/wiki/Architecture-and-Design---Frontend-Architecture---App-Router-Configuration)
-- [Architecture and Design / Frontend Architecture / Component Architecture](https://github.com/ptnghia-j/ChordMiniApp/wiki/Architecture-and-Design---Frontend-Architecture---Component-Architecture)
-- [Architecture and Design / Frontend Architecture / Frontend Architecture](https://github.com/ptnghia-j/ChordMiniApp/wiki/Architecture-and-Design---Frontend-Architecture---Frontend-Architecture)
-- [Architecture and Design / Frontend Architecture / Performance Optimization](https://github.com/ptnghia-j/ChordMiniApp/wiki/Architecture-and-Design---Frontend-Architecture---Performance-Optimization)
-- [Architecture and Design / Frontend Architecture / State Management](https://github.com/ptnghia-j/ChordMiniApp/wiki/Architecture-and-Design---Frontend-Architecture---State-Management)
-- [Architecture and Design / Frontend Architecture / TypeScript Configuration](https://github.com/ptnghia-j/ChordMiniApp/wiki/Architecture-and-Design---Frontend-Architecture---TypeScript-Configuration)
-- [Audio Processing and Analysis / Audio Pipeline](https://github.com/ptnghia-j/ChordMiniApp/wiki/Audio-Processing-and-Analysis---Audio-Pipeline)
-- [Audio Processing and Analysis / Audio Playback System](https://github.com/ptnghia-j/ChordMiniApp/wiki/Audio-Processing-and-Analysis---Audio-Playback-System)
-- [Audio Processing and Analysis / Audio Processing and Analysis](https://github.com/ptnghia-j/ChordMiniApp/wiki/Audio-Processing-and-Analysis---Audio-Processing-and-Analysis)
-- [Audio Processing and Analysis / Real-time Audio Analysis](https://github.com/ptnghia-j/ChordMiniApp/wiki/Audio-Processing-and-Analysis---Real-time-Audio-Analysis)
-- [Audio Processing and Analysis / YouTube Integration](https://github.com/ptnghia-j/ChordMiniApp/wiki/Audio-Processing-and-Analysis---YouTube-Integration)
-- [Backend Services / Backend Services](https://github.com/ptnghia-j/ChordMiniApp/wiki/Backend-Services---Backend-Services)
-- [Backend Services / Blueprint Services / Audio Blueprint](https://github.com/ptnghia-j/ChordMiniApp/wiki/Backend-Services---Blueprint-Services---Audio-Blueprint)
-- [Backend Services / Blueprint Services / Beats Blueprint](https://github.com/ptnghia-j/ChordMiniApp/wiki/Backend-Services---Blueprint-Services---Beats-Blueprint)
-- [Backend Services / Blueprint Services / Blueprint Services](https://github.com/ptnghia-j/ChordMiniApp/wiki/Backend-Services---Blueprint-Services---Blueprint-Services)
-- [Backend Services / Blueprint Services / Chords Blueprint](https://github.com/ptnghia-j/ChordMiniApp/wiki/Backend-Services---Blueprint-Services---Chords-Blueprint)
-- [Backend Services / Blueprint Services / Docs Blueprint](https://github.com/ptnghia-j/ChordMiniApp/wiki/Backend-Services---Blueprint-Services---Docs-Blueprint)
-- [Backend Services / Blueprint Services / Health Blueprint](https://github.com/ptnghia-j/ChordMiniApp/wiki/Backend-Services---Blueprint-Services---Health-Blueprint)
-- [Backend Services / Blueprint Services / Lyrics Blueprint](https://github.com/ptnghia-j/ChordMiniApp/wiki/Backend-Services---Blueprint-Services---Lyrics-Blueprint)
-- [Backend Services / Blueprint Services / SongFormer Blueprint](https://github.com/ptnghia-j/ChordMiniApp/wiki/Backend-Services---Blueprint-Services---SongFormer-Blueprint)
-- [Backend Services / Blueprint Services / YouTube Blueprint](https://github.com/ptnghia-j/ChordMiniApp/wiki/Backend-Services---Blueprint-Services---YouTube-Blueprint)
-- [Backend Services / External Integrations](https://github.com/ptnghia-j/ChordMiniApp/wiki/Backend-Services---External-Integrations)
-- [Backend Services / Flask Application Architecture](https://github.com/ptnghia-j/ChordMiniApp/wiki/Backend-Services---Flask-Application-Architecture)
-- [Backend Services / Machine Learning Services / Audio Processing Services](https://github.com/ptnghia-j/ChordMiniApp/wiki/Backend-Services---Machine-Learning-Services---Audio-Processing-Services)
-- [Backend Services / Machine Learning Services / Detector Implementations](https://github.com/ptnghia-j/ChordMiniApp/wiki/Backend-Services---Machine-Learning-Services---Detector-Implementations)
-- [Backend Services / Machine Learning Services / Machine Learning Services](https://github.com/ptnghia-j/ChordMiniApp/wiki/Backend-Services---Machine-Learning-Services---Machine-Learning-Services)
-- [Backend Services / Machine Learning Services / Model Management](https://github.com/ptnghia-j/ChordMiniApp/wiki/Backend-Services---Machine-Learning-Services---Model-Management)
-- [Backend Services / Machine Learning Services / Performance Optimization](https://github.com/ptnghia-j/ChordMiniApp/wiki/Backend-Services---Machine-Learning-Services---Performance-Optimization)
-- [Database and Storage / Data Models and Collections](https://github.com/ptnghia-j/ChordMiniApp/wiki/Database-and-Storage---Data-Models-and-Collections)
-- [Database and Storage / Database and Storage](https://github.com/ptnghia-j/ChordMiniApp/wiki/Database-and-Storage---Database-and-Storage)
-- [Database and Storage / Firebase Integration](https://github.com/ptnghia-j/ChordMiniApp/wiki/Database-and-Storage---Firebase-Integration)
-- [Database and Storage / Storage Management](https://github.com/ptnghia-j/ChordMiniApp/wiki/Database-and-Storage---Storage-Management)
-- [Deployment and Operations / Deployment and Operations](https://github.com/ptnghia-j/ChordMiniApp/wiki/Deployment-and-Operations---Deployment-and-Operations)
-- [Deployment and Operations / Docker Configuration](https://github.com/ptnghia-j/ChordMiniApp/wiki/Deployment-and-Operations---Docker-Configuration)
-- [Deployment and Operations / Operational Procedures](https://github.com/ptnghia-j/ChordMiniApp/wiki/Deployment-and-Operations---Operational-Procedures)
-- [Deployment and Operations / Production Deployment](https://github.com/ptnghia-j/ChordMiniApp/wiki/Deployment-and-Operations---Production-Deployment)
-- [Development Guidelines](https://github.com/ptnghia-j/ChordMiniApp/wiki/Development-Guidelines)
-- [Experimental Features / Experimental Feature Management](https://github.com/ptnghia-j/ChordMiniApp/wiki/Experimental-Features---Experimental-Feature-Management)
-- [Experimental Features / Experimental Features](https://github.com/ptnghia-j/ChordMiniApp/wiki/Experimental-Features---Experimental-Features)
-- [Experimental Features / Melody Transcription / API Integration](https://github.com/ptnghia-j/ChordMiniApp/wiki/Experimental-Features---Melody-Transcription---API-Integration)
-- [Experimental Features / Melody Transcription / Deployment Configuration](https://github.com/ptnghia-j/ChordMiniApp/wiki/Experimental-Features---Melody-Transcription---Deployment-Configuration)
-- [Experimental Features / Melody Transcription / Melody Transcription](https://github.com/ptnghia-j/ChordMiniApp/wiki/Experimental-Features---Melody-Transcription---Melody-Transcription)
-- [Experimental Features / Melody Transcription / Sheet Sage Algorithm](https://github.com/ptnghia-j/ChordMiniApp/wiki/Experimental-Features---Melody-Transcription---Sheet-Sage-Algorithm)
-- [Experimental Features / Song Segmentation / Job Management](https://github.com/ptnghia-j/ChordMiniApp/wiki/Experimental-Features---Song-Segmentation---Job-Management)
-- [Experimental Features / Song Segmentation / Segmentation Algorithm](https://github.com/ptnghia-j/ChordMiniApp/wiki/Experimental-Features---Song-Segmentation---Segmentation-Algorithm)
-- [Experimental Features / Song Segmentation / Song Segmentation](https://github.com/ptnghia-j/ChordMiniApp/wiki/Experimental-Features---Song-Segmentation---Song-Segmentation)
-- [Experimental Features / Song Segmentation / SongFormer Integration](https://github.com/ptnghia-j/ChordMiniApp/wiki/Experimental-Features---Song-Segmentation---SongFormer-Integration)
-- [Frontend Application / API Integration and Service Layer / API Integration and Service Layer](https://github.com/ptnghia-j/ChordMiniApp/wiki/Frontend-Application---API-Integration-and-Service-Layer---API-Integration-and-Service-Layer)
-- [Frontend Application / API Integration and Service Layer / Audio Processing Service](https://github.com/ptnghia-j/ChordMiniApp/wiki/Frontend-Application---API-Integration-and-Service-Layer---Audio-Processing-Service)
-- [Frontend Application / API Integration and Service Layer / Chord Analysis Service](https://github.com/ptnghia-j/ChordMiniApp/wiki/Frontend-Application---API-Integration-and-Service-Layer---Chord-Analysis-Service)
-- [Frontend Application / API Integration and Service Layer / Chord Playback Service](https://github.com/ptnghia-j/ChordMiniApp/wiki/Frontend-Application---API-Integration-and-Service-Layer---Chord-Playback-Service)
-- [Frontend Application / API Integration and Service Layer / Core API Service](https://github.com/ptnghia-j/ChordMiniApp/wiki/Frontend-Application---API-Integration-and-Service-Layer---Core-API-Service)
-- [Frontend Application / API Integration and Service Layer / Firebase Service](https://github.com/ptnghia-j/ChordMiniApp/wiki/Frontend-Application---API-Integration-and-Service-Layer---Firebase-Service)
-- [Frontend Application / API Integration and Service Layer / Lyrics Service](https://github.com/ptnghia-j/ChordMiniApp/wiki/Frontend-Application---API-Integration-and-Service-Layer---Lyrics-Service)
-- [Frontend Application / API Integration and Service Layer / Parallel Pipeline Service](https://github.com/ptnghia-j/ChordMiniApp/wiki/Frontend-Application---API-Integration-and-Service-Layer---Parallel-Pipeline-Service)
-- [Frontend Application / Component Library and UI System / Analysis Interface Components](https://github.com/ptnghia-j/ChordMiniApp/wiki/Frontend-Application---Component-Library-and-UI-System---Analysis-Interface-Components)
-- [Frontend Application / Component Library and UI System / Chatbot Interface Component](https://github.com/ptnghia-j/ChordMiniApp/wiki/Frontend-Application---Component-Library-and-UI-System---Chatbot-Interface-Component)
-- [Frontend Application / Component Library and UI System / Chord Analysis Components](https://github.com/ptnghia-j/ChordMiniApp/wiki/Frontend-Application---Component-Library-and-UI-System---Chord-Analysis-Components)
-- [Frontend Application / Component Library and UI System / Chord Playback Components](https://github.com/ptnghia-j/ChordMiniApp/wiki/Frontend-Application---Component-Library-and-UI-System---Chord-Playback-Components)
-- [Frontend Application / Component Library and UI System / Common Components](https://github.com/ptnghia-j/ChordMiniApp/wiki/Frontend-Application---Component-Library-and-UI-System---Common-Components)
-- [Frontend Application / Component Library and UI System / Component Library and UI System](https://github.com/ptnghia-j/ChordMiniApp/wiki/Frontend-Application---Component-Library-and-UI-System---Component-Library-and-UI-System)
-- [Frontend Application / Component Library and UI System / Homepage and Landing Components](https://github.com/ptnghia-j/ChordMiniApp/wiki/Frontend-Application---Component-Library-and-UI-System---Homepage-and-Landing-Components)
-- [Frontend Application / Component Library and UI System / Layout and Utility Components](https://github.com/ptnghia-j/ChordMiniApp/wiki/Frontend-Application---Component-Library-and-UI-System---Layout-and-Utility-Components)
-- [Frontend Application / Component Library and UI System / Lyrics Display Components](https://github.com/ptnghia-j/ChordMiniApp/wiki/Frontend-Application---Component-Library-and-UI-System---Lyrics-Display-Components)
-- [Frontend Application / Component Library and UI System / Piano Visualizer Components](https://github.com/ptnghia-j/ChordMiniApp/wiki/Frontend-Application---Component-Library-and-UI-System---Piano-Visualizer-Components)
-- [Frontend Application / Component Library and UI System / Settings and Configuration Components](https://github.com/ptnghia-j/ChordMiniApp/wiki/Frontend-Application---Component-Library-and-UI-System---Settings-and-Configuration-Components)
-- [Frontend Application / Frontend Application](https://github.com/ptnghia-j/ChordMiniApp/wiki/Frontend-Application---Frontend-Application)
-- [Frontend Application / Next.js Application Architecture](https://github.com/ptnghia-j/ChordMiniApp/wiki/Frontend-Application---Next.js-Application-Architecture)
-- [Frontend Application / State Management and Data Flow / Context Providers and React Hooks](https://github.com/ptnghia-j/ChordMiniApp/wiki/Frontend-Application---State-Management-and-Data-Flow---Context-Providers-and-React-Hooks)
-- [Frontend Application / State Management and Data Flow / Data Flow and State Synchronization](https://github.com/ptnghia-j/ChordMiniApp/wiki/Frontend-Application---State-Management-and-Data-Flow---Data-Flow-and-State-Synchronization)
-- [Frontend Application / State Management and Data Flow / Global State Stores](https://github.com/ptnghia-j/ChordMiniApp/wiki/Frontend-Application---State-Management-and-Data-Flow---Global-State-Stores)
-- [Frontend Application / State Management and Data Flow / State Management and Data Flow](https://github.com/ptnghia-j/ChordMiniApp/wiki/Frontend-Application---State-Management-and-Data-Flow---State-Management-and-Data-Flow)
-- [Getting Started](https://github.com/ptnghia-j/ChordMiniApp/wiki/Getting-Started)
-- [Lyrics and Text Processing / Chatbot Integration](https://github.com/ptnghia-j/ChordMiniApp/wiki/Lyrics-and-Text-Processing---Chatbot-Integration)
-- [Lyrics and Text Processing / Lyrics Services](https://github.com/ptnghia-j/ChordMiniApp/wiki/Lyrics-and-Text-Processing---Lyrics-Services)
-- [Lyrics and Text Processing / Lyrics and Text Processing](https://github.com/ptnghia-j/ChordMiniApp/wiki/Lyrics-and-Text-Processing---Lyrics-and-Text-Processing)
-- [Lyrics and Text Processing / Text Processing Pipeline](https://github.com/ptnghia-j/ChordMiniApp/wiki/Lyrics-and-Text-Processing---Text-Processing-Pipeline)
-- [Machine Learning Models / Adding New Models](https://github.com/ptnghia-j/ChordMiniApp/wiki/Machine-Learning-Models---Adding-New-Models)
-- [Machine Learning Models / Beat Detection Models / Audio Preprocessing Pipeline](https://github.com/ptnghia-j/ChordMiniApp/wiki/Machine-Learning-Models---Beat-Detection-Models---Audio-Preprocessing-Pipeline)
-- [Machine Learning Models / Beat Detection Models / Beat Detection Models](https://github.com/ptnghia-j/ChordMiniApp/wiki/Machine-Learning-Models---Beat-Detection-Models---Beat-Detection-Models)
-- [Machine Learning Models / Beat Detection Models / Beat-Transformer Architecture](https://github.com/ptnghia-j/ChordMiniApp/wiki/Machine-Learning-Models---Beat-Detection-Models---Beat-Transformer-Architecture)
-- [Machine Learning Models / Beat Detection Models / Beat-Transformer Integration](https://github.com/ptnghia-j/ChordMiniApp/wiki/Machine-Learning-Models---Beat-Detection-Models---Beat-Transformer-Integration)
-- [Machine Learning Models / Beat Detection Models / Training and Evaluation](https://github.com/ptnghia-j/ChordMiniApp/wiki/Machine-Learning-Models---Beat-Detection-Models---Training-and-Evaluation)
-- [Machine Learning Models / Chord Recognition Models / BTC Model Training and Distillation](https://github.com/ptnghia-j/ChordMiniApp/wiki/Machine-Learning-Models---Chord-Recognition-Models---BTC-Model-Training-and-Distillation)
-- [Machine Learning Models / Chord Recognition Models / Chord Recognition Models](https://github.com/ptnghia-j/ChordMiniApp/wiki/Machine-Learning-Models---Chord-Recognition-Models---Chord-Recognition-Models)
-- [Machine Learning Models / Chord Recognition Models / Chord-CNN-LSTM Architecture](https://github.com/ptnghia-j/ChordMiniApp/wiki/Machine-Learning-Models---Chord-Recognition-Models---Chord-CNN-LSTM-Architecture)
-- [Machine Learning Models / Chord Recognition Models / Model Comparison and Evaluation](https://github.com/ptnghia-j/ChordMiniApp/wiki/Machine-Learning-Models---Chord-Recognition-Models---Model-Comparison-and-Evaluation)
-- [Machine Learning Models / Machine Learning Models](https://github.com/ptnghia-j/ChordMiniApp/wiki/Machine-Learning-Models---Machine-Learning-Models)
-- [Machine Learning Models / Model Management](https://github.com/ptnghia-j/ChordMiniApp/wiki/Machine-Learning-Models---Model-Management)
-- [Machine Learning Models / Model Training and Evaluation](https://github.com/ptnghia-j/ChordMiniApp/wiki/Machine-Learning-Models---Model-Training-and-Evaluation)
-- [Project Overview / Architecture Overview](https://github.com/ptnghia-j/ChordMiniApp/wiki/Project-Overview---Architecture-Overview)
-- [Project Overview / Feature Showcase](https://github.com/ptnghia-j/ChordMiniApp/wiki/Project-Overview---Feature-Showcase)
-- [Project Overview / Getting Started](https://github.com/ptnghia-j/ChordMiniApp/wiki/Project-Overview---Getting-Started)
-- [Project Overview / Project Overview](https://github.com/ptnghia-j/ChordMiniApp/wiki/Project-Overview---Project-Overview)
-- [Project Overview / Technology Stack](https://github.com/ptnghia-j/ChordMiniApp/wiki/Project-Overview---Technology-Stack)
-- [Security and Privacy](https://github.com/ptnghia-j/ChordMiniApp/wiki/Security-and-Privacy)
-- [Troubleshooting and FAQ](https://github.com/ptnghia-j/ChordMiniApp/wiki/Troubleshooting-and-FAQ)
-- [Visualization and User Interface / Chord Analysis Interface](https://github.com/ptnghia-j/ChordMiniApp/wiki/Visualization-and-User-Interface---Chord-Analysis-Interface)
-- [Visualization and User Interface / Chord Playback Controls](https://github.com/ptnghia-j/ChordMiniApp/wiki/Visualization-and-User-Interface---Chord-Playback-Controls)
-- [Visualization and User Interface / Piano Visualizer](https://github.com/ptnghia-j/ChordMiniApp/wiki/Visualization-and-User-Interface---Piano-Visualizer)
-- [Visualization and User Interface / Sheet Music Display](https://github.com/ptnghia-j/ChordMiniApp/wiki/Visualization-and-User-Interface---Sheet-Music-Display)
-- [Visualization and User Interface / Visualization and User Interface](https://github.com/ptnghia-j/ChordMiniApp/wiki/Visualization-and-User-Interface---Visualization-and-User-Interface)
+## Project Structure
+ChordMiniApp consists of:
+- Frontend: Next.js application
+- Backend: Python Flask service with ML models for beat detection, chord recognition, and lyrics
+- Optional backends: SongFormer (segmentation) and Sheet Sage (melody)
+- Docker Compose configurations for local and production deployment
+
+```mermaid
+graph TB
+subgraph "Frontend"
+FE["Next.js App<br/>Port 3000"]
+end
+subgraph "Backend"
+PY["Python Flask Backend<br/>Port 5001 (dev) or 8080 (prod)"]
+BT["Beat-Transformer Models"]
+CC["Chord-CNN-LSTM Models"]
+BTC["BTC Models"]
+end
+subgraph "Optional Backends"
+SF["SongFormer Segmentation<br/>Port 8080"]
+SS["Sheet Sage Melody<br/>Port 8082"]
+end
+FE --> PY
+PY --> BT
+PY --> CC
+PY --> BTC
+FE -. optional .-> SF
+FE -. optional .-> SS
+```
+
+**Diagram sources**
+- [python_backend/app.py:180-186](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/app.py#L180-L186)
+- [docker/docker-compose.yml:11-60](https://github.com/ptnghia-j/ChordMiniApp/blob/main/docker/docker-compose.yml#L11-L60)
+- [docker/docker-compose.dev.yml:7-40](https://github.com/ptnghia-j/ChordMiniApp/blob/main/docker/docker-compose.dev.yml#L7-L40)
+- [docker-compose.prod.yml:15-64](https://github.com/ptnghia-j/ChordMiniApp/blob/main/docker-compose.prod.yml#L15-L64)
+- [SongFormer/Dockerfile:1-25](https://github.com/ptnghia-j/ChordMiniApp/blob/main/SongFormer/Dockerfile#L1-L25)
+- [sheetsage/Dockerfile:1-55](https://github.com/ptnghia-j/ChordMiniApp/blob/main/sheetsage/Dockerfile#L1-L55)
+
+**Section sources**
+- [README.md:45-189](https://github.com/ptnghia-j/ChordMiniApp/blob/main/README.md#L45-L189)
+- [docker/docker-compose.yml:10-115](https://github.com/ptnghia-j/ChordMiniApp/blob/main/docker/docker-compose.yml#L10-L115)
+- [docker/docker-compose.dev.yml:6-116](https://github.com/ptnghia-j/ChordMiniApp/blob/main/docker/docker-compose.dev.yml#L6-L116)
+- [docker-compose.prod.yml:12-102](https://github.com/ptnghia-j/ChordMiniApp/blob/main/docker-compose.prod.yml#L12-L102)
+
+## Core Components
+- Frontend (Next.js): Runs on port 3000 and communicates with the Python backend via environment-configured URLs.
+- Python Backend: Flask app exposing ML endpoints for beats, chords, lyrics, and YouTube integration. It runs on port 5001 in development and 8080 in production.
+- Optional Backends:
+  - SongFormer: Standalone Flask service for song segmentation.
+  - Sheet Sage: Standalone Flask service for experimental melody transcription.
+
+Prerequisites:
+- Node.js 20.9+ and npm 10+
+- Python 3.10.x (3.10.16 recommended)
+- Docker (recommended for optional backends)
+- Git LFS (for SongFormer checkpoints)
+- Firebase account and keys
+- Gemini API key
+
+**Section sources**
+- [README.md:47-54](https://github.com/ptnghia-j/ChordMiniApp/blob/main/README.md#L47-L54)
+- [package.json:33-36](https://github.com/ptnghia-j/ChordMiniApp/blob/main/package.json#L33-L36)
+- [python_backend/requirements.txt:1-131](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/requirements.txt#L1-L131)
+- [SongFormer/requirements.txt:1-26](https://github.com/ptnghia-j/ChordMiniApp/blob/main/SongFormer/requirements.txt#L1-L26)
+
+## Architecture Overview
+High-level flow:
+- Frontend requests analysis (beats, chords, lyrics).
+- Backend performs ML inference and returns results.
+- Optional backends handle specialized tasks (segmentation, melody).
+
+```mermaid
+sequenceDiagram
+participant U as "User Browser"
+participant FE as "Next.js Frontend"
+participant BE as "Python Backend"
+participant SF as "SongFormer"
+participant SS as "Sheet Sage"
+U->>FE : "Open app"
+FE->>BE : "GET /api/config"
+BE-->>FE : "Environment config"
+U->>FE : "Submit video/audio"
+FE->>BE : "POST /detect-beats /recognize-chords"
+BE-->>FE : "Results"
+FE->>SF : "POST /segment (optional)"
+SF-->>FE : "Segmentation"
+FE->>SS : "POST /melody (optional)"
+SS-->>FE : "Melody transcription"
+FE-->>U : "Render analysis UI"
+```
+
+**Diagram sources**
+- [python_backend/app.py:180-186](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/app.py#L180-L186)
+- [docker/docker-compose.yml:11-60](https://github.com/ptnghia-j/ChordMiniApp/blob/main/docker/docker-compose.yml#L11-L60)
+- [SongFormer/Dockerfile:1-25](https://github.com/ptnghia-j/ChordMiniApp/blob/main/SongFormer/Dockerfile#L1-L25)
+- [sheetsage/Dockerfile:1-55](https://github.com/ptnghia-j/ChordMiniApp/blob/main/sheetsage/Dockerfile#L1-L55)
+
+## Detailed Component Analysis
+
+### Prerequisites and Environment Setup
+- Node.js and npm versions are enforced by the project.
+- Python 3.10.x is required for the backend and optional services.
+- Git LFS is required to fetch large SongFormer model files.
+- Firebase configuration is mandatory for database and storage.
+- Optional API keys: YouTube, Music.AI, Gemini, Genius.
+
+Verification:
+- Confirm Node.js and npm versions meet requirements.
+- Ensure Firebase project settings and keys are configured in environment files.
+
+**Section sources**
+- [package.json:33-36](https://github.com/ptnghia-j/ChordMiniApp/blob/main/package.json#L33-L36)
+- [README.md:47-54](https://github.com/ptnghia-j/ChordMiniApp/blob/main/README.md#L47-L54)
+- [README.md:265-318](https://github.com/ptnghia-j/ChordMiniApp/blob/main/README.md#L265-L318)
+- [.env.example:1-100](https://github.com/ptnghia-j/ChordMiniApp/blob/main/.env.example#L1-L100)
+
+### Step-by-Step Installation
+
+#### Development Environment (Local)
+1. Clone with submodules and initialize Git LFS:
+   - git lfs install
+   - git clone --recursive https://github.com/ptnghia-j/ChordMiniApp.git
+   - git lfs pull
+   - npm install
+
+2. Configure environment:
+   - Copy .env.example to .env.local and edit required Firebase and API keys.
+
+3. Start Python backend (Terminal 1):
+   - cd python_backend
+   - Create and activate a virtual environment
+   - Upgrade pip and install Cython and NumPy pinned versions
+   - Install madmom from a specific source
+   - Install requirements.txt
+   - Run the Flask app
+
+4. Start frontend (Terminal 2):
+   - npm run dev
+
+5. Optional: Start SongFormer segmentation backend (Terminal 3):
+   - cd SongFormer
+   - docker build -t songformer-backend:local .
+   - docker run --rm -p 8080:8080 songformer-backend:local
+
+6. Optional: Start Sheet Sage melody backend (Terminal 4):
+   - cd sheetsage
+   - docker build --platform=linux/amd64 -t sheetsage-backend:local .
+   - docker run --rm --platform=linux/amd64 -p 8082:8082 -v "$(pwd)/cache:/app/cache" sheetsage-backend:local
+
+7. Open the app:
+   - Visit http://localhost:3000
+
+**Section sources**
+- [README.md:55-189](https://github.com/ptnghia-j/ChordMiniApp/blob/main/README.md#L55-L189)
+- [.env.example:22-50](https://github.com/ptnghia-j/ChordMiniApp/blob/main/.env.example#L22-L50)
+
+### Production Environment (Docker)
+1. Download configuration files:
+   - curl -O https://raw.githubusercontent.com/ptnghia-j/ChordMiniApp/main/docker-compose.prod.yml
+   - curl -O https://raw.githubusercontent.com/ptnghia-j/ChordMiniApp/main/.env.docker.example
+
+2. Configure environment:
+   - cp .env.docker.example .env.docker
+   - Edit .env.docker with your API keys and settings
+
+3. Start the application:
+   - docker compose -f docker-compose.prod.yml --env-file .env.docker up -d
+
+4. Access the application:
+   - Visit http://localhost:3000
+
+5. Stop the application:
+   - docker compose -f docker-compose.prod.yml down
+
+Platform-specific notes for Windows/x86_64 hosts:
+- The published images are linux/arm64. On Windows/x86_64, build local linux/amd64 images and update docker-compose.prod.yml to use them.
+
+**Section sources**
+- [README.md:192-238](https://github.com/ptnghia-j/ChordMiniApp/blob/main/README.md#L192-L238)
+- [docker-compose.prod.yml:12-102](https://github.com/ptnghia-j/ChordMiniApp/blob/main/docker-compose.prod.yml#L12-L102)
+- [.env.docker.example:1-119](https://github.com/ptnghia-j/ChordMiniApp/blob/main/.env.docker.example#L1-L119)
+
+### Optional Components
+
+#### SongFormer Segmentation Backend
+- Purpose: Provides song segmentation results for structural sections.
+- Run:
+  - docker build -t songformer-backend:local .
+  - docker run --rm -p 8080:8080 songformer-backend:local
+- Integration: Configure LOCAL_SONGFORMER_API_URL or SONGFORMER_API_URL in environment files.
+
+**Section sources**
+- [README.md:170-177](https://github.com/ptnghia-j/ChordMiniApp/blob/main/README.md#L170-L177)
+- [SongFormer/requirements.txt:1-26](https://github.com/ptnghia-j/ChordMiniApp/blob/main/SongFormer/requirements.txt#L1-L26)
+- [SongFormer/Dockerfile:1-25](https://github.com/ptnghia-j/ChordMiniApp/blob/main/SongFormer/Dockerfile#L1-L25)
+- [.env.example:37-48](https://github.com/ptnghia-j/ChordMiniApp/blob/main/.env.example#L37-L48)
+
+#### Sheet Sage Melody Backend
+- Purpose: Experimental melody transcription.
+- Run:
+  - docker build --platform=linux/amd64 -t sheetsage-backend:local .
+  - docker run --rm --platform=linux/amd64 -p 8082:8082 -v "$(pwd)/cache:/app/cache" sheetsage-backend:local
+- Integration: Configure LOCAL_SHEETSAGE_API_URL or SHEETSAGE_API_URL in environment files.
+
+**Section sources**
+- [README.md:178-184](https://github.com/ptnghia-j/ChordMiniApp/blob/main/README.md#L178-L184)
+- [sheetsage/Dockerfile:1-55](https://github.com/ptnghia-j/ChordMiniApp/blob/main/sheetsage/Dockerfile#L1-L55)
+- [.env.example:46-49](https://github.com/ptnghia-j/ChordMiniApp/blob/main/.env.example#L46-L49)
+
+## Dependency Analysis
+- Frontend depends on Next.js and environment variables for backend URLs and Firebase configuration.
+- Python backend depends on Flask, ML frameworks, and audio processing libraries. It lazily loads heavy modules and checks availability at runtime.
+- Docker Compose defines services for frontend, backend, and optional Redis for rate limiting.
+
+```mermaid
+graph LR
+FE["Frontend (Next.js)"] --> ENV[".env.local/.env.docker"]
+ENV --> BE["Python Backend"]
+BE --> BT["Beat-Transformer Models"]
+BE --> CC["Chord-CNN-LSTM Models"]
+BE --> BTC["BTC Models"]
+FE -. optional .-> SF["SongFormer"]
+FE -. optional .-> SS["Sheet Sage"]
+```
+
+**Diagram sources**
+- [python_backend/app.py:180-186](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/app.py#L180-L186)
+- [python_backend/config.py:16-103](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/config.py#L16-L103)
+- [docker/docker-compose.yml:10-115](https://github.com/ptnghia-j/ChordMiniApp/blob/main/docker/docker-compose.yml#L10-L115)
+
+**Section sources**
+- [python_backend/requirements.txt:1-131](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/requirements.txt#L1-L131)
+- [python_backend/utils/model_utils.py:12-139](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/utils/model_utils.py#L12-L139)
+- [docker/docker-compose.yml:10-115](https://github.com/ptnghia-j/ChordMiniApp/blob/main/docker/docker-compose.yml#L10-L115)
+
+## Performance Considerations
+- Use Docker Compose for production to ensure consistent resource allocation and model caching.
+- Prefer linux/amd64 images on Windows/x86_64 hosts to avoid pulling incompatible linux/arm64 images.
+- Enable Redis for rate limiting in production environments.
+- Keep audio file sizes within limits to prevent timeouts.
+
+[No sources needed since this section provides general guidance]
+
+## Troubleshooting Guide
+
+Common issues and resolutions:
+- Backend connectivity:
+  - Verify backend is running on port 5001 (dev) or 8080 (prod).
+  - Check port conflicts (avoid macOS AirPlay/AirTunes on port 5000).
+  - Confirm PYTHON_API_URL in .env.local points to the correct backend URL.
+
+- Frontend connection errors:
+  - Ensure backend is reachable from the frontend.
+  - Restart both frontend and backend if needed.
+
+- Native Windows backend installation:
+  - The native install path for spleeter and madmom dependencies is unreliable on Windows.
+  - Use WSL2/Ubuntu or Docker for the backend instead of continuing with a native Windows environment.
+  - If you must skip spleeter for Beat-Transformer testing, remove spleeter and typer from requirements before installing.
+
+- Git LFS and submodules:
+  - Ensure git lfs pull completes successfully.
+  - Verify submodule directories exist for Beat-Transformer, Chord-CNN-LSTM, and ChordMini models.
+
+- FluidSynth MIDI synthesis:
+  - Install FluidSynth for MIDI playback if chord recognition encounters FluidSynth-related issues.
+
+Verification steps:
+- Health checks:
+  - curl http://localhost:5001/health (dev) or curl http://localhost:8080/ (prod)
+- Environment variables:
+  - Confirm PYTHON_API_URL and Firebase keys are set correctly.
+- Optional services:
+  - Verify SongFormer and Sheet Sage endpoints respond when started.
+
+**Section sources**
+- [README.md:132-164](https://github.com/ptnghia-j/ChordMiniApp/blob/main/README.md#L132-L164)
+- [README.md:447-490](https://github.com/ptnghia-j/ChordMiniApp/blob/main/README.md#L447-L490)
+- [README.md:73-82](https://github.com/ptnghia-j/ChordMiniApp/blob/main/README.md#L73-L82)
+- [python_backend/app.py:180-186](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/app.py#L180-L186)
+- [python_backend/config.py:22-46](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/config.py#L22-L46)
+- [scripts/start-local-backend.sh:1-136](https://github.com/ptnghia-j/ChordMiniApp/blob/main/scripts/start-local-backend.sh#L1-L136)
+
+## Conclusion
+You now have the essentials to install ChordMiniApp locally and in production, configure optional backends, and troubleshoot common issues. Start with the development setup, then move to Docker-based production deployment while following platform-specific notes for Windows/x86_64 hosts.
+
+[No sources needed since this section summarizes without analyzing specific files]
+
+## Appendices
+
+### A. Environment Variables Reference
+- Firebase: NEXT_PUBLIC_FIREBASE_* and related keys
+- YouTube: NEXT_PUBLIC_YOUTUBE_API_KEY
+- Music.AI: MUSIC_AI_API_KEY
+- Gemini: GEMINI_API_KEY
+- Genius: GENIUS_API_KEY
+- Backend URLs: PYTHON_API_URL, SONGFORMER_API_URL, SHEETSAGE_API_URL
+- Audio strategy: NEXT_PUBLIC_AUDIO_STRATEGY
+- Feature flags: NEXT_PUBLIC_ENABLE_TRUE_STREAMING, AUDIO_PROXY_FIREBASE_REDIRECT_ENABLED
+
+**Section sources**
+- [.env.example:1-100](https://github.com/ptnghia-j/ChordMiniApp/blob/main/.env.example#L1-L100)
+- [.env.docker.example:1-119](https://github.com/ptnghia-j/ChordMiniApp/blob/main/.env.docker.example#L1-L119)
+
+### B. Backend Ports and Services
+- Frontend: Port 3000
+- Python Backend: Port 5001 (dev), Port 8080 (prod)
+- SongFormer: Port 8080
+- Sheet Sage: Port 8082
+
+**Section sources**
+- [python_backend/app.py:180-186](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/app.py#L180-L186)
+- [docker/docker-compose.yml:11-60](https://github.com/ptnghia-j/ChordMiniApp/blob/main/docker/docker-compose.yml#L11-L60)
+- [docker/docker-compose.dev.yml:7-40](https://github.com/ptnghia-j/ChordMiniApp/blob/main/docker/docker-compose.dev.yml#L7-L40)
+- [docker-compose.prod.yml:15-64](https://github.com/ptnghia-j/ChordMiniApp/blob/main/docker-compose.prod.yml#L15-L64)

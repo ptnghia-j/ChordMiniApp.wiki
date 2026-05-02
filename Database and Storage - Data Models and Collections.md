@@ -1,22 +1,5 @@
 # Data Models and Collections
 
-<cite>
-**Referenced Files in This Document**
-- [firestore.indexes.json](https://github.com/ptnghia-j/ChordMiniApp/blob/main/firebase/firestore.indexes.json)
-- [firestore.rules](https://github.com/ptnghia-j/ChordMiniApp/blob/main/firebase/firestore.rules)
-- [firestoreService.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/services/firebase/firestoreService.ts)
-- [firestoreAdminService.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/services/firebase/firestoreAdminService.ts)
-- [segmentationJobService.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/services/firebase/segmentationJobService.ts)
-- [route.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/app/api/melody-cache/route.ts)
-- [sheetSageCacheClient.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/services/sheetsage/sheetSageCacheClient.ts)
-- [delete-cache-admin.js](https://github.com/ptnghia-j/ChordMiniApp/blob/main/scripts/delete-cache-admin.js)
-- [backfill-transcription-homepage-metadata.js](https://github.com/ptnghia-j/ChordMiniApp/blob/main/scripts/backfill-transcription-homepage-metadata.js)
-- [backfill-transcription-usage-count.js](https://github.com/ptnghia-j/ChordMiniApp/blob/main/scripts/backfill-transcription-usage-count.js)
-- [audioAnalysis.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/types/audioAnalysis.ts)
-- [musicAiTypes.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/types/musicAiTypes.ts)
-- [sheetSage.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/types/sheetSage.ts)
-</cite>
-
 ## Table of Contents
 1. [Introduction](#introduction)
 2. [Project Structure](#project-structure)

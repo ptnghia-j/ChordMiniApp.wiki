@@ -1,22 +1,5 @@
 # Docker Configuration
 
-<cite>
-**Referenced Files in This Document**
-- [Dockerfile](https://github.com/ptnghia-j/ChordMiniApp/blob/main/Dockerfile)
-- [python_backend/Dockerfile](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/Dockerfile)
-- [docker/docker-compose.dev.yml](https://github.com/ptnghia-j/ChordMiniApp/blob/main/docker/docker-compose.dev.yml)
-- [docker-compose.prod.yml](https://github.com/ptnghia-j/ChordMiniApp/blob/main/docker-compose.prod.yml)
-- [.dockerignore](https://github.com/ptnghia-j/ChordMiniApp/blob/main/.dockerignore)
-- [python_backend/.dockerignore](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/.dockerignore)
-- [python_backend/requirements.txt](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/requirements.txt)
-- [python_backend/app.py](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/app.py)
-- [python_backend/app_factory.py](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/app_factory.py)
-- [python_backend/config.py](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/config.py)
-- [package.json](https://github.com/ptnghia-j/ChordMiniApp/blob/main/package.json)
-- [scripts/build-and-push.sh](https://github.com/ptnghia-j/ChordMiniApp/blob/main/scripts/build-and-push.sh)
-- [docker/README.md](https://github.com/ptnghia-j/ChordMiniApp/blob/main/docker/README.md)
-</cite>
-
 ## Table of Contents
 1. [Introduction](#introduction)
 2. [Project Structure](#project-structure)

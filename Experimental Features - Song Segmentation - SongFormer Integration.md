@@ -1,21 +1,5 @@
 # SongFormer Integration
 
-<cite>
-**Referenced Files in This Document**
-- [SongFormer.yaml](https://github.com/ptnghia-j/ChordMiniApp/blob/main/SongFormer/src/SongFormer/configs/SongFormer.yaml)
-- [SongFormer.py](https://github.com/ptnghia-j/ChordMiniApp/blob/main/SongFormer/src/SongFormer/models/SongFormer.py)
-- [get_embeddings.py](https://github.com/ptnghia-j/ChordMiniApp/blob/main/SongFormer/src/data_pipeline/obtain_SSL_representation/MuQ/get_embeddings.py)
-- [get_embeddings_mp.py](https://github.com/ptnghia-j/ChordMiniApp/blob/main/SongFormer/src/data_pipeline/obtain_SSL_representation/MusicFM/get_embeddings_mp.py)
-- [app.py](https://github.com/ptnghia-j/ChordMiniApp/blob/main/SongFormer/app.py)
-- [sequential_inference.py](https://github.com/ptnghia-j/ChordMiniApp/blob/main/SongFormer/sequential_inference.py)
-- [routes.py](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/blueprints/songformer/routes.py)
-- [songformer_service.py](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/services/audio/songformer_service.py)
-- [functional.py](https://github.com/ptnghia-j/ChordMiniApp/blob/main/SongFormer/src/SongFormer/postprocessing/functional.py)
-- [helpers.py](https://github.com/ptnghia-j/ChordMiniApp/blob/main/SongFormer/src/SongFormer/postprocessing/helpers.py)
-- [custom_types.py](https://github.com/ptnghia-j/ChordMiniApp/blob/main/SongFormer/src/SongFormer/dataset/custom_types.py)
-- [label2id.py](https://github.com/ptnghia-j/ChordMiniApp/blob/main/SongFormer/src/SongFormer/dataset/label2id.py)
-</cite>
-
 ## Table of Contents
 1. [Introduction](#introduction)
 2. [Project Structure](#project-structure)

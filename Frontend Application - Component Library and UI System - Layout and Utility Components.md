@@ -1,22 +1,5 @@
 # Layout and Utility Components
 
-<cite>
-**Referenced Files in This Document**
-- [AnalysisSplitLayout.tsx](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/components/layout/AnalysisSplitLayout.tsx)
-- [ResponsiveVideoUtilityLayout.tsx](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/components/layout/ResponsiveVideoUtilityLayout.tsx)
-- [PerformanceMonitor.tsx](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/components/layout/PerformanceMonitor.tsx)
-- [CriticalCSS.tsx](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/components/layout/CriticalCSS.tsx)
-- [ServiceWorkerRegistration.tsx](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/components/layout/ServiceWorkerRegistration.tsx)
-- [CriticalPerformanceOptimizer.tsx](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/components/layout/CriticalPerformanceOptimizer.tsx)
-- [DesktopPerformanceOptimizer.tsx](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/components/layout/DesktopPerformanceOptimizer.tsx)
-- [FirebaseInitializer.tsx](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/components/layout/FirebaseInitializer.tsx)
-- [CorsErrorSuppression.tsx](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/components/layout/CorsErrorSuppression.tsx)
-- [DevIndicatorHider.tsx](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/components/layout/DevIndicatorHider.tsx)
-- [layout.tsx](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/app/layout.tsx)
-- [providers.tsx](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/app/providers.tsx)
-- [sw.js](https://github.com/ptnghia-j/ChordMiniApp/blob/main/public/sw.js)
-</cite>
-
 ## Table of Contents
 1. [Introduction](#introduction)
 2. [Project Structure](#project-structure)

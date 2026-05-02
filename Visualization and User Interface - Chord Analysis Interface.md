@@ -1,20 +1,5 @@
 # Chord Analysis Interface
 
-<cite>
-**Referenced Files in This Document**
-- [ChordGrid.tsx](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/components/chord-analysis/ChordGrid.tsx)
-- [ChordGridContainer.tsx](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/components/chord-analysis/ChordGridContainer.tsx)
-- [ChordCell.tsx](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/components/chord-analysis/ChordCell.tsx)
-- [BeatHighlighter.tsx](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/components/chord-analysis/BeatHighlighter.tsx)
-- [useChordGridLayout.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/hooks/chord-analysis/useChordGridLayout.ts)
-- [useChordDataProcessing.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/hooks/chord-analysis/useChordDataProcessing.ts)
-- [useChordInteractions.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/hooks/chord-analysis/useChordInteractions.ts)
-- [gridAssembly.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/services/chord-analysis/gridAssembly.ts)
-- [chordGridSegmentationLayout.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/utils/chordGridSegmentationLayout.ts)
-- [formatChord.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/utils/chordFormatting/formatChord.ts)
-- [chordSimplification.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/utils/chordSimplification.ts)
-</cite>
-
 ## Table of Contents
 1. [Introduction](#introduction)
 2. [Project Structure](#project-structure)

@@ -1,19 +1,5 @@
 # API Integration
 
-<cite>
-**Referenced Files in This Document**
-- [route.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/app/api/transcribe-sheetsage/route.ts)
-- [sheetSageTranscriptionClient.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/services/sheetsage/sheetSageTranscriptionClient.ts)
-- [sheetSageCacheClient.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/services/sheetsage/sheetSageCacheClient.ts)
-- [useSheetSageBackendAvailability.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/hooks/sheetsage/useSheetSageBackendAvailability.ts)
-- [sheetSage.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/types/sheetSage.ts)
-- [offloadUploadService.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/services/storage/offloadUploadService.ts)
-- [offloadValidation.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/utils/offloadValidation.ts)
-- [offloadCleanupService.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/services/storage/offloadCleanupService.ts)
-- [analysisStore.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/stores/analysisStore.ts)
-- [serverBackend.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/config/serverBackend.ts)
-</cite>
-
 ## Table of Contents
 1. [Introduction](#introduction)
 2. [Project Structure](#project-structure)

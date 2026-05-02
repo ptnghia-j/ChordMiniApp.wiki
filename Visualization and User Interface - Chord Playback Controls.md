@@ -1,27 +1,5 @@
 # Chord Playback Controls
 
-<cite>
-**Referenced Files in This Document**
-- [ChordPlaybackManager.tsx](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/components/chord-playback/ChordPlaybackManager.tsx)
-- [ChordPlaybackToggle.tsx](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/components/chord-playback/ChordPlaybackToggle.tsx)
-- [MetronomeControls.tsx](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/components/chord-playback/MetronomeControls.tsx)
-- [GuitarChordDiagram.tsx](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/components/chord-playback/GuitarChordDiagram.tsx)
-- [PitchShiftAudioManager.tsx](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/components/chord-playback/PitchShiftAudioManager.tsx)
-- [useChordPlayback.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/hooks/chord-playback/useChordPlayback.ts)
-- [audioMixerService.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/services/chord-playback/audioMixerService.ts)
-- [soundfontChordPlaybackService.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/services/chord-playback/soundfontChordPlaybackService.ts)
-- [metronomeService.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/services/chord-playback/metronomeService.ts)
-- [usePitchShiftAudio.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/hooks/chord-playback/usePitchShiftAudio.ts)
-- [grainPlayerPitchShiftService.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/services/audio/grainPlayerPitchShiftService.ts)
-- [youtubeMasterClock.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/services/audio/youtubeMasterClock.ts)
-- [pitchShiftServiceInstance.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/services/audio/pitchShiftServiceInstance.ts)
-- [audioContextManager.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/services/audio/audioContextManager.ts)
-- [instrumentRegistry.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/services/chord-playback/soundfont/instrumentRegistry.ts)
-- [useLoopPlayback.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/hooks/chord-playback/useLoopPlayback.ts)
-- [useMetronomeSync.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/hooks/chord-playback/useMetronomeSync.ts)
-- [performanceMonitor.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/services/performance/performanceMonitor.ts)
-</cite>
-
 ## Update Summary
 **Changes Made**
 - Enhanced pitch shift audio system with improved scrub detection mechanism featuring 0.75-second threshold-based seek operations

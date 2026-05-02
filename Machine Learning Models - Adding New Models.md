@@ -1,21 +1,5 @@
 # Adding New Models
 
-<cite>
-**Referenced Files in This Document**
-- [app_factory.py](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/app_factory.py)
-- [paths.py](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/utils/paths.py)
-- [chord_mappings.py](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/utils/chord_mappings.py)
-- [chord_recognition_service.py](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/services/audio/chord_recognition_service.py)
-- [chords validators.py](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/blueprints/chords/validators.py)
-- [chords routes.py](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/blueprints/chords/routes.py)
-- [audioAnalysis.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/types/audioAnalysis.ts)
-- [modelFiltering.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/utils/modelFiltering.ts)
-- [useModelState.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/hooks/chord-analysis/useModelState.ts)
-- [HeroUIChordModelSelector.tsx](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/components/analysis/HeroUIChordModelSelector.tsx)
-- [chordService.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/services/chord-analysis/chordService.ts)
-- [model-info route.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/app/api/model-info/route.ts)
-</cite>
-
 ## Introduction
 This guide explains the reusable pattern for adding a new machine learning model to ChordMiniApp. The pattern is model-agnostic: it applies to beat detectors, chord recognizers, segmentation models, melody transcription services, or future audio/text models. After the general workflow, this page includes a concrete chord-recognition example using exact files from the current codebase.
 

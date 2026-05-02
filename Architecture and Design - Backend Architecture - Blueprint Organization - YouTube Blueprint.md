@@ -1,23 +1,5 @@
 # YouTube Blueprint
 
-<cite>
-**Referenced Files in This Document**
-- [__init__.py](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/blueprints/youtube/__init__.py)
-- [validators.py](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/blueprints/youtube/validators.py)
-- [route.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/app/api/search-youtube/route.ts)
-- [route.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/app/api/youtube/info/route.ts)
-- [route.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/app/api/extract-audio/route.ts)
-- [route.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/app/api/ytdown-io/extract/route.ts)
-- [ytDlpService.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/services/youtube/ytDlpService.ts)
-- [ytMp3GoService.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/services/youtube/ytMp3GoService.ts)
-- [ytdownIoAudioService.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/services/youtube/ytdownIoAudioService.ts)
-- [ytdownIoCompatService.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/services/youtube/ytdownIoCompatService.ts)
-- [audioExtractionSimplified.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/services/audio/audioExtractionSimplified.ts)
-- [audioProcessingService.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/services/audio/audioProcessingService.ts)
-- [youtubeMetadata.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/utils/youtubeMetadata.ts)
-- [youtubeUtils.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/utils/youtubeUtils.ts)
-</cite>
-
 ## Table of Contents
 1. [Introduction](#introduction)
 2. [Project Structure](#project-structure)

@@ -1,25 +1,5 @@
 # Flask Application Architecture
 
-<cite>
-**Referenced Files in This Document**
-- [app.py](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/app.py)
-- [app_factory.py](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/app_factory.py)
-- [config.py](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/config.py)
-- [extensions.py](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/extensions.py)
-- [error_handlers.py](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/error_handlers.py)
-- [compat/__init__.py](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/compat/__init__.py)
-- [compat/librosa_patch.py](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/compat/librosa_patch.py)
-- [compat/madmom_patch.py](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/compat/madmom_patch.py)
-- [compat/numpy_patch.py](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/compat/numpy_patch.py)
-- [compat/scipy_patch.py](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/compat/scipy_patch.py)
-- [utils/import_utils.py](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/utils/import_utils.py)
-- [utils/logging.py](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/utils/logging.py)
-- [blueprints/beats/routes.py](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/blueprints/beats/routes.py)
-- [blueprints/chords/routes.py](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/blueprints/chords/routes.py)
-- [requirements.txt](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/requirements.txt)
-- [Dockerfile](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/Dockerfile)
-</cite>
-
 ## Table of Contents
 1. [Introduction](#introduction)
 2. [Project Structure](#project-structure)

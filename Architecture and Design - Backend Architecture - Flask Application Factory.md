@@ -1,24 +1,5 @@
 # Flask Application Factory
 
-<cite>
-**Referenced Files in This Document**
-- [app_factory.py](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/app_factory.py)
-- [app.py](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/app.py)
-- [config.py](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/config.py)
-- [extensions.py](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/extensions.py)
-- [error_handlers.py](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/error_handlers.py)
-- [compat/__init__.py](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/compat/__init__.py)
-- [compat/librosa_patch.py](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/compat/librosa_patch.py)
-- [compat/madmom_patch.py](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/compat/madmom_patch.py)
-- [utils/logging.py](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/utils/logging.py)
-- [utils/model_utils.py](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/utils/model_utils.py)
-- [utils/paths.py](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/utils/paths.py)
-- [blueprints/health/__init__.py](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/blueprints/health/__init__.py)
-- [services/audio/beat_detection_service.py](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/services/audio/beat_detection_service.py)
-- [services/audio/chord_recognition_service.py](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/services/audio/chord_recognition_service.py)
-- [requirements.txt](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/requirements.txt)
-</cite>
-
 ## Table of Contents
 1. [Introduction](#introduction)
 2. [Project Structure](#project-structure)

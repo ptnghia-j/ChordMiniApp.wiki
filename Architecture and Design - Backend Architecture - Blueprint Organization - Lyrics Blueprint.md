@@ -1,20 +1,5 @@
 # Lyrics Blueprint
 
-<cite>
-**Referenced Files in This Document**
-- [routes.py](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/blueprints/lyrics/routes.py)
-- [validators.py](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/blueprints/lyrics/validators.py)
-- [orchestrator.py](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/services/lyrics/orchestrator.py)
-- [genius_service.py](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/services/lyrics/genius_service.py)
-- [lrclib_service.py](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/services/lyrics/lrclib_service.py)
-- [route.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/app/api/genius-lyrics/route.ts)
-- [lyricsService.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/services/lyrics/lyricsService.ts)
-- [lrclibService.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/services/lyrics/lrclibService.ts)
-- [LyricsPanel.tsx](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/components/lyrics/LyricsPanel.tsx)
-- [useLyricsState.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/hooks/lyrics/useLyricsState.ts)
-- [translationService.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/services/lyrics/translationService.ts)
-</cite>
-
 ## Table of Contents
 1. [Introduction](#introduction)
 2. [Project Structure](#project-structure)

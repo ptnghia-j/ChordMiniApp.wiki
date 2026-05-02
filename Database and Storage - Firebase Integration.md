@@ -1,21 +1,5 @@
 # Firebase Integration
 
-<cite>
-**Referenced Files in This Document**
-- [firebase.json](https://github.com/ptnghia-j/ChordMiniApp/blob/main/firebase/firebase.json)
-- [firestore.rules](https://github.com/ptnghia-j/ChordMiniApp/blob/main/firebase/firestore.rules)
-- [storage.rules](https://github.com/ptnghia-j/ChordMiniApp/blob/main/firebase/storage.rules)
-- [firestore.indexes.json](https://github.com/ptnghia-j/ChordMiniApp/blob/main/firebase/firestore.indexes.json)
-- [.firebaserc](https://github.com/ptnghia-j/ChordMiniApp/blob/main/.firebaserc)
-- [firebase.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/config/firebase.ts)
-- [FirebaseInitializer.tsx](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/components/layout/FirebaseInitializer.tsx)
-- [clientOnlyFirebase.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/utils/clientOnlyFirebase.ts)
-- [firebaseConnectionManager.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/utils/firebaseConnectionManager.ts)
-- [firestoreService.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/services/firebase/firestoreService.ts)
-- [firebaseStorageService.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/services/firebase/firebaseStorageService.ts)
-- [firebaseService.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/services/firebase/firebaseService.ts)
-</cite>
-
 ## Update Summary
 **Changes Made**
 - Enhanced Firestore transcription data structure documentation to include audioUrl field

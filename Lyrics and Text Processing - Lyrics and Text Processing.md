@@ -1,24 +1,5 @@
 # Lyrics and Text Processing
 
-<cite>
-**Referenced Files in This Document**
-- [orchestrator.py](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/services/lyrics/orchestrator.py)
-- [genius_service.py](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/services/lyrics/genius_service.py)
-- [lrclib_service.py](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/services/lyrics/lrclib_service.py)
-- [routes.py](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/blueprints/lyrics/routes.py)
-- [translationService.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/services/lyrics/translationService.ts)
-- [lyricsService.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/services/lyrics/lyricsService.ts)
-- [lrclibService.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/services/lyrics/lrclibService.ts)
-- [chatbotService.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/services/api/chatbotService.ts)
-- [ChatbotInterface.tsx](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/components/chatbot/ChatbotInterface.tsx)
-- [useTranslation.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/hooks/lyrics/useTranslation.ts)
-- [useLyricsState.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/hooks/lyrics/useLyricsState.ts)
-- [lyricsTimingUtils.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/utils/lyricsTimingUtils.ts)
-- [LyricsPlayer.tsx](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/components/lyrics/LyricsPlayer.tsx)
-- [EnhancedLyricsDisplay.tsx](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/components/lyrics/EnhancedLyricsDisplay.tsx)
-- [chordSynchronization.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/utils/chordSynchronization.ts)
-</cite>
-
 ## Table of Contents
 1. [Introduction](#introduction)
 2. [Project Structure](#project-structure)

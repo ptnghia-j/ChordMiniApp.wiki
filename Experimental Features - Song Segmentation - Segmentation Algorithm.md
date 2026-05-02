@@ -1,17 +1,5 @@
 # Segmentation Algorithm
 
-<cite>
-**Referenced Files in This Document**
-- [SongFormer.py](https://github.com/ptnghia-j/ChordMiniApp/blob/main/SongFormer/src/SongFormer/models/SongFormer.py)
-- [functional.py](https://github.com/ptnghia-j/ChordMiniApp/blob/main/SongFormer/src/SongFormer/postprocessing/functional.py)
-- [helpers.py](https://github.com/ptnghia-j/ChordMiniApp/blob/main/SongFormer/src/SongFormer/postprocessing/helpers.py)
-- [custom_types.py](https://github.com/ptnghia-j/ChordMiniApp/blob/main/SongFormer/src/SongFormer/dataset/custom_types.py)
-- [label2id.py](https://github.com/ptnghia-j/ChordMiniApp/blob/main/SongFormer/src/SongFormer/dataset/label2id.py)
-- [SongFormer.yaml](https://github.com/ptnghia-j/ChordMiniApp/blob/main/SongFormer/src/SongFormer/configs/SongFormer.yaml)
-- [sequential_inference.py](https://github.com/ptnghia-j/ChordMiniApp/blob/main/SongFormer/sequential_inference.py)
-- [app.py](https://github.com/ptnghia-j/ChordMiniApp/blob/main/SongFormer/app.py)
-</cite>
-
 ## Table of Contents
 1. [Introduction](#introduction)
 2. [Project Structure](#project-structure)

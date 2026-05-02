@@ -1,23 +1,5 @@
 # Audio Processing Service
 
-<cite>
-**Referenced Files in This Document**
-- [audioAnalysisService.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/services/audio/audioAnalysisService.ts)
-- [beatDetectionService.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/services/audio/beatDetectionService.ts)
-- [chordRecognitionService.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/services/chord-analysis/chordRecognitionService.ts)
-- [audioProcessingService.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/services/audio/audioProcessingService.ts)
-- [audioExtractionSimplified.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/services/audio/audioExtractionSimplified.ts)
-- [audioDurationUtils.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/utils/audioDurationUtils.ts)
-- [offloadUploadService.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/services/storage/offloadUploadService.ts)
-- [offloadCleanupService.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/services/storage/offloadCleanupService.ts)
-- [offloadValidation.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/utils/offloadValidation.ts)
-- [routes.py (beats)](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/blueprints/beats/routes.py)
-- [routes.py (chords)](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/blueprints/chords/routes.py)
-- [beat_detection_service.py](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/services/audio/beat_detection_service.py)
-- [chord_recognition_service.py](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/services/audio/chord_recognition_service.py)
-- [audioBufferUtils.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/utils/audioBufferUtils.ts)
-</cite>
-
 ## Update Summary
 **Changes Made**
 - Enhanced error handling and validation logic in audio processing service with comprehensive input validation

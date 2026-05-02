@@ -1,22 +1,5 @@
 # Feature Showcase
 
-<cite>
-**Referenced Files in This Document**
-- [README.md](https://github.com/ptnghia-j/ChordMiniApp/blob/main/README.md)
-- [src/app/page.tsx](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/app/page.tsx)
-- [src/app/analyze/page.tsx](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/app/analyze/page.tsx)
-- [src/components/homepage/NewHomePageContent.tsx](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/components/homepage/NewHomePageContent.tsx)
-- [src/components/chord-analysis/ChordGrid.tsx](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/components/chord-analysis/ChordGrid.tsx)
-- [src/components/chord-analysis/GuitarChordsTab.tsx](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/components/chord-analysis/GuitarChordsTab.tsx)
-- [src/components/piano-visualizer/PianoVisualizerTab.tsx](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/components/piano-visualizer/PianoVisualizerTab.tsx)
-- [src/components/piano-visualizer/piano-visualizer-tab/PianoVisualizerTabRoot.tsx](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/components/piano-visualizer/piano-visualizer-tab/PianoVisualizerTabRoot.tsx)
-- [src/components/lyrics/EnhancedLyricsDisplay.tsx](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/components/lyrics/EnhancedLyricsDisplay.tsx)
-- [src/components/chatbot/ChatbotInterface.tsx](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/components/chatbot/ChatbotInterface.tsx)
-- [src/services/sheetsage/sheetSageTranscriptionClient.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/services/sheetsage/sheetSageTranscriptionClient.ts)
-- [src/utils/midiExport.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/utils/midiExport.ts)
-- [python_backend/app.py](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/app.py)
-</cite>
-
 ## Table of Contents
 1. [Introduction](#introduction)
 2. [Project Structure](#project-structure)

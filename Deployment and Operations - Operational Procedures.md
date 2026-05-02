@@ -1,25 +1,5 @@
 # Operational Procedures
 
-<cite>
-**Referenced Files in This Document**
-- [deploy.yml](https://github.com/ptnghia-j/ChordMiniApp/blob/main/.github/workflows/deploy.yml)
-- [security-audit.yml](https://github.com/ptnghia-j/ChordMiniApp/blob/main/.github/workflows/security-audit.yml)
-- [docker-publish.yml](https://github.com/ptnghia-j/ChordMiniApp/blob/main/.github/workflows/docker-publish.yml)
-- [post-deployment-verification.sh](https://github.com/ptnghia-j/ChordMiniApp/blob/main/scripts/post-deployment-verification.sh)
-- [pre-deployment-checklist.sh](https://github.com/ptnghia-j/ChordMiniApp/blob/main/scripts/pre-deployment-checklist.sh)
-- [security-check.sh](https://github.com/ptnghia-j/ChordMiniApp/blob/main/scripts/security-check.sh)
-- [logging.py](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/utils/logging.py)
-- [config.py](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/config.py)
-- [extensions.py](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/extensions.py)
-- [error_handlers.py](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/error_handlers.py)
-- [app_factory.py](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/app_factory.py)
-- [docker-compose.prod.yml](https://github.com/ptnghia-j/ChordMiniApp/blob/main/docker-compose.prod.yml)
-- [requirements.txt](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/requirements.txt)
-- [package.json](https://github.com/ptnghia-j/ChordMiniApp/blob/main/package.json)
-- [vercel.json](https://github.com/ptnghia-j/ChordMiniApp/blob/main/vercel.json)
-- [next.config.js](https://github.com/ptnghia-j/ChordMiniApp/blob/main/next.config.js)
-</cite>
-
 ## Table of Contents
 1. [Introduction](#introduction)
 2. [Project Structure](#project-structure)

@@ -1,20 +1,5 @@
 # Job Management
 
-<cite>
-**Referenced Files in This Document**
-- [segmentationAsyncService.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/services/api/segmentationAsyncService.ts)
-- [segmentationJobService.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/services/firebase/segmentationJobService.ts)
-- [segmentationAccessService.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/services/api/segmentationAccessService.ts)
-- [chatbotTypes.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/types/chatbotTypes.ts)
-- [firebase.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/config/firebase.ts)
-- [routes.py](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/blueprints/songformer/routes.py)
-- [segmentation.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/utils/chordFormatting/segmentation.ts)
-- [segmentationSections.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/utils/segmentationSections.ts)
-- [segmentation-jobs.route.test.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/__tests__/integration/api/segmentation-jobs.route.test.ts)
-- [segmentationAsyncService.test.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/__tests__/unit/services/segmentationAsyncService.test.ts)
-- [segmentationJobService.test.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/__tests__/unit/services/segmentationJobService.test.ts)
-</cite>
-
 ## Table of Contents
 1. [Introduction](#introduction)
 2. [Project Structure](#project-structure)

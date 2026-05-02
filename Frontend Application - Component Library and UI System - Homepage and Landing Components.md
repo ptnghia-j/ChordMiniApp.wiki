@@ -1,23 +1,5 @@
 # Homepage and Landing Components
 
-<cite>
-**Referenced Files in This Document**
-- [src/app/page.tsx](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/app/page.tsx)
-- [src/components/homepage/NewHomePageContent.tsx](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/components/homepage/NewHomePageContent.tsx)
-- [src/components/homepage/AnimatedTitle.tsx](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/components/homepage/AnimatedTitle.tsx)
-- [src/components/homepage/AnimatedBorderText.tsx](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/components/homepage/AnimatedBorderText.tsx)
-- [src/components/homepage/IntegratedSearchContainer.tsx](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/components/homepage/IntegratedSearchContainer.tsx)
-- [src/components/homepage/LazyIntegratedSearchContainer.tsx](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/components/homepage/LazyIntegratedSearchContainer.tsx)
-- [src/components/homepage/HeroScrollingChordAnimation.tsx](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/components/homepage/HeroScrollingChordAnimation.tsx)
-- [src/components/homepage/FeaturesTabSection.tsx](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/components/homepage/FeaturesTabSection.tsx)
-- [src/components/homepage/SupportChordMini.tsx](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/components/homepage/SupportChordMini.tsx)
-- [src/components/homepage/LazyRecentVideos.tsx](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/components/homepage/LazyRecentVideos.tsx)
-- [src/components/homepage/HeroChordGridLyricsMock.tsx](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/components/homepage/HeroChordGridLyricsMock.tsx)
-- [src/components/homepage/HeroPianoVisualizerMock.tsx](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/components/homepage/HeroPianoVisualizerMock.tsx)
-- [src/components/homepage/RecentVideos.tsx](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/components/homepage/RecentVideos.tsx)
-- [src/app/globals.css](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/app/globals.css)
-</cite>
-
 ## Table of Contents
 1. [Introduction](#introduction)
 2. [Project Structure](#project-structure)

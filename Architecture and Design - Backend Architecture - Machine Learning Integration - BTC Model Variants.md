@@ -1,19 +1,5 @@
 # BTC Model Variants
 
-<cite>
-**Referenced Files in This Document**
-- [btc_config.yaml](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/config/btc_config.yaml)
-- [btc_model.py](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/models/ChordMini/modules/models/Transformer/btc_model.py)
-- [btc_chord_recognition.py](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/models/ChordMini/btc_chord_recognition.py)
-- [train_btc.py](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/models/ChordMini/train_btc.py)
-- [train_student.py](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/models/ChordMini/train_student.py)
-- [train_cv_kd.py](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/models/ChordMini/train_cv_kd.py)
-- [train_btc.yaml](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/models/ChordMini/train_btc.yaml)
-- [train_student.yaml](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/models/ChordMini/train_student.yaml)
-- [chords.py](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/models/ChordMini/modules/utils/chords.py)
-- [README.md](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/models/Beat-Transformer/README.md)
-</cite>
-
 ## Table of Contents
 1. [Introduction](#introduction)
 2. [Project Structure](#project-structure)

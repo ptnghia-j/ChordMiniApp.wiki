@@ -1,21 +1,5 @@
 # Audio Pipeline
 
-<cite>
-**Referenced Files in This Document**
-- [audio_utils.py](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/services/audio/audio_utils.py)
-- [tempfiles.py](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/services/audio/tempfiles.py)
-- [audioBufferUtils.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/utils/audioBufferUtils.ts)
-- [audioExtractionSimplified.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/services/audio/audioExtractionSimplified.ts)
-- [route.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/app/api/extract-audio/route.ts)
-- [audioProcessingService.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/services/audio/audioProcessingService.ts)
-- [ytdownIoAudioService.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/services/youtube/ytdownIoAudioService.ts)
-- [firebaseStorageSimplified.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/services/firebase/firebaseStorageSimplified.ts)
-- [urlValidationUtils.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/utils/urlValidationUtils.ts)
-- [grainPlayerPitchShiftService.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/services/audio/grainPlayerPitchShiftService.ts)
-- [utils.py](https://github.com/ptnghia-j/ChordMiniApp/blob/main/sheetsage/src/sheetsage_upstream/sheetsage/utils.py)
-- [utils_test.py](https://github.com/ptnghia-j/ChordMiniApp/blob/main/sheetsage/src/sheetsage_upstream/sheetsage/utils_test.py)
-</cite>
-
 ## Table of Contents
 1. [Introduction](#introduction)
 2. [Project Structure](#project-structure)

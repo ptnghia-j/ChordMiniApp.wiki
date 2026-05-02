@@ -1,24 +1,5 @@
 # Melody Transcription
 
-<cite>
-**Referenced Files in This Document**
-- [README.md](https://github.com/ptnghia-j/ChordMiniApp/blob/main/sheetsage/README.md)
-- [app.py](https://github.com/ptnghia-j/ChordMiniApp/blob/main/sheetsage/app.py)
-- [service.py](https://github.com/ptnghia-j/ChordMiniApp/blob/main/sheetsage/service.py)
-- [sheetSageTranscriptionClient.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/services/sheetsage/sheetSageTranscriptionClient.ts)
-- [sheetSageCacheClient.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/services/sheetsage/sheetSageCacheClient.ts)
-- [offloadUploadService.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/services/storage/offloadUploadService.ts)
-- [handcrafted.py](https://github.com/ptnghia-j/ChordMiniApp/blob/main/sheetsage/src/sheetsage_upstream/sheetsage/representations/handcrafted.py)
-- [jukebox.py](https://github.com/ptnghia-j/ChordMiniApp/blob/main/sheetsage/src/sheetsage_upstream/sheetsage/representations/jukebox.py)
-- [modules.py](https://github.com/ptnghia-j/ChordMiniApp/blob/main/sheetsage/src/sheetsage_upstream/sheetsage/modules/modules.py)
-- [assets.py](https://github.com/ptnghia-j/ChordMiniApp/blob/main/sheetsage/src/sheetsage_upstream/sheetsage/assets.py)
-- [basic.py](https://github.com/ptnghia-j/ChordMiniApp/blob/main/sheetsage/src/sheetsage_upstream/sheetsage/theory/basic.py)
-- [firestoreService.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/services/firebase/firestoreService.ts)
-- [docker-compose.yml](https://github.com/ptnghia-j/ChordMiniApp/blob/main/docker/docker-compose.yml)
-- [docker-compose.dev.yml](https://github.com/ptnghia-j/ChordMiniApp/blob/main/docker/docker-compose.dev.yml)
-- [Dockerfile](https://github.com/ptnghia-j/ChordMiniApp/blob/main/Dockerfile)
-</cite>
-
 ## Table of Contents
 1. [Introduction](#introduction)
 2. [Project Structure](#project-structure)

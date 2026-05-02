@@ -1,20 +1,5 @@
 # Next.js Application Architecture
 
-<cite>
-**Referenced Files in This Document**
-- [next.config.js](https://github.com/ptnghia-j/ChordMiniApp/blob/main/next.config.js)
-- [layout.tsx](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/app/layout.tsx)
-- [providers.tsx](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/app/providers.tsx)
-- [globals.css](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/app/globals.css)
-- [tailwind.config.js](https://github.com/ptnghia-j/ChordMiniApp/blob/main/tailwind.config.js)
-- [tsconfig.json](https://github.com/ptnghia-j/ChordMiniApp/blob/main/tsconfig.json)
-- [page.tsx](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/app/page.tsx)
-- [analyze/layout.tsx](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/app/analyze/layout.tsx)
-- [robots.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/app/robots.ts)
-- [sitemap.ts](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/app/sitemap.ts)
-- [analyze/page.tsx](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/app/analyze/page.tsx)
-</cite>
-
 ## Table of Contents
 1. [Introduction](#introduction)
 2. [Project Structure](#project-structure)

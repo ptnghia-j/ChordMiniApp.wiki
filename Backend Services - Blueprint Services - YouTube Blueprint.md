@@ -1,15 +1,5 @@
 # YouTube Blueprint
 
-<cite>
-**Referenced Files in This Document**
-- [app.py](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/app.py)
-- [youtube/__init__.py](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/blueprints/youtube/__init__.py)
-- [validators.py](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/blueprints/youtube/validators.py)
-- [route.ts (youtube/info)](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/app/api/youtube/info/route.ts)
-- [route.ts (ytdlp/download)](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/app/api/ytdlp/download/route.ts)
-- [route.ts (ytdlp/extract)](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/app/api/ytdlp/extract/route.ts)
-</cite>
-
 ## Table of Contents
 1. [Introduction](#introduction)
 2. [Project Structure](#project-structure)
