@@ -1,170 +1,511 @@
 # Backend Services
 
-<!-- WIKI-CONTEXT:START -->
-## Wiki context
-**Page role:** This is a section landing for Backend Services. It maps the child pages and clarifies source-of-truth boundaries.
+## Table of Contents
+1. [Introduction](#introduction)
+2. [Project Structure](#project-structure)
+3. [Core Components](#core-components)
+4. [Architecture Overview](#architecture-overview)
+5. [Detailed Component Analysis](#detailed-component-analysis)
+6. [Dependency Analysis](#dependency-analysis)
+7. [Performance Considerations](#performance-considerations)
+8. [Troubleshooting Guide](#troubleshooting-guide)
+9. [Conclusion](#conclusion)
+10. [Appendices](#appendices)
 
-**Use this page when:** Use it first when entering this folder. It tells you which child page to read next and how this section avoids overlap with nearby sections.
+## Introduction
+This document describes the Python backend services powering the ChordMiniApp. It explains the Flask application architecture using the application factory pattern, blueprint organization for distinct service areas, and configuration management. It documents the machine learning services for beat detection, chord recognition, audio processing, and model management. API endpoints for beat detection, chord recognition, lyrics services, and audio processing are covered, along with error handling, request validation, and rate limiting. External integrations with YouTube, Genius, and other services are explained, alongside the audio processing pipeline, supported file formats, and storage management. Deployment considerations, environment configuration, and troubleshooting guidance are included, as well as the modular design enabling pluggable detection algorithms and extensible service architecture.
 
-**Keep in sync with:** `python_backend/app_factory.py`, `python_backend/blueprints/`, `python_backend/services/`, `docs/api/flask-backend.md`.
-**Boundary note:** Use this section for Python runtime behavior. Architecture and Design keeps the cross-system picture; API Reference keeps route contracts.
+## Project Structure
+The backend is organized around a Flask application with:
+- Application factory for separation of concerns and environment-aware configuration
+- Blueprints for modular routing (health, docs, beats, chords, lyrics, songformer, debug)
+- Services layer for ML orchestration and model selection
+- Detectors implementing specific algorithms (Beat-Transformer, Chord-CNN-LSTM, etc.)
+- Utilities for model availability checks, logging, and path management
+- Extensions for CORS, rate limiting, and logging configuration
 
-**Related pages:** [Wiki Home](../Getting%20Started.md), [External Integrations](External%20Integrations.md), [Flask Application Architecture](Flask%20Application%20Architecture.md), [API Reference](../API%20Reference/API%20Reference.md), [Troubleshooting](../Troubleshooting%20and%20FAQ.md).
-<!-- WIKI-CONTEXT:END -->
+```mermaid
+graph TB
+A["Flask App Factory<br/>create_app()"] --> B["Extensions<br/>CORS, Limiter, Logging"]
+A --> C["Blueprints<br/>health, docs, beats, chords, lyrics, songformer, debug"]
+A --> D["Service Container<br/>services['beat_detection','chord_recognition','lyrics','songformer']"]
+D --> E["Beat Detection Service"]
+D --> F["Chord Recognition Service"]
+D --> G["Lyrics Orchestrator"]
+E --> H["Detectors<br/>BeatTransformer, Madmom, Librosa"]
+F --> I["Detectors<br/>Chord-CNN-LSTM, BTC-SL, BTC-PL"]
+F --> J["Spleeter Service"]
+K["Config Module<br/>Config, DevelopmentConfig, ProductionConfig, TestingConfig"] --> A
+L["Error Handlers<br/>register_error_handlers(), custom exceptions"] --> A
+```
 
-<!-- SECTION-GUIDE:START -->
-## Section guide
-This page is the map for the **Backend Services** section. Start here when you are not sure which deeper page owns the detail you need.
+**Diagram sources**
+- [app_factory.py:27-65](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/app_factory.py#L27-L65)
+- [extensions.py:81-92](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/extensions.py#L81-L92)
+- [config.py:16-215](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/config.py#L16-L215)
+- [error_handlers.py:13-93](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/error_handlers.py#L13-L93)
 
-### Pages in this section
-| Page | Use it for |
-| --- | --- |
-| [Blueprint Services/Audio Blueprint](Blueprint%20Services/Audio%20Blueprint.md) | Understand route ownership, validators, request handling, and service handoff for this backend blueprint |
-| [Blueprint Services/Beats Blueprint](Blueprint%20Services/Beats%20Blueprint.md) | Understand route ownership, validators, request handling, and service handoff for this backend blueprint |
-| [Blueprint Services/Blueprint Services](Blueprint%20Services/Blueprint%20Services.md) | Section map for blueprint services, with links to deeper pages and source-of-truth boundaries |
-| [Blueprint Services/Chords Blueprint](Blueprint%20Services/Chords%20Blueprint.md) | Understand route ownership, validators, request handling, and service handoff for this backend blueprint |
-| [Blueprint Services/Docs Blueprint](Blueprint%20Services/Docs%20Blueprint.md) | Understand route ownership, validators, request handling, and service handoff for this backend blueprint |
-| [Blueprint Services/Health Blueprint](Blueprint%20Services/Health%20Blueprint.md) | Understand route ownership, validators, request handling, and service handoff for this backend blueprint |
-| [Blueprint Services/Lyrics Blueprint](Blueprint%20Services/Lyrics%20Blueprint.md) | Understand route ownership, validators, request handling, and service handoff for this backend blueprint |
-| [Blueprint Services/SongFormer Blueprint](Blueprint%20Services/SongFormer%20Blueprint.md) | Understand route ownership, validators, request handling, and service handoff for this backend blueprint |
-| [Blueprint Services/YouTube Blueprint](Blueprint%20Services/YouTube%20Blueprint.md) | Understand route ownership, validators, request handling, and service handoff for this backend blueprint |
-| [External Integrations](External%20Integrations.md) | Change service-layer orchestration, external calls, or cross-module behavior |
-| [Flask Application Architecture](Flask%20Application%20Architecture.md) | Understand ownership boundaries, dependencies, and design choices before changing implementation |
-| [Machine Learning Services/Audio Processing Services](Machine%20Learning%20Services/Audio%20Processing%20Services.md) | Change service-layer orchestration, external calls, or cross-module behavior |
-| [Machine Learning Services/Detector Implementations](Machine%20Learning%20Services/Detector%20Implementations.md) | Change service-layer orchestration, external calls, or cross-module behavior |
-| [Machine Learning Services/Machine Learning Services](Machine%20Learning%20Services/Machine%20Learning%20Services.md) | Section map for machine learning services, with links to deeper pages and source-of-truth boundaries |
-| [Machine Learning Services/Model Management](Machine%20Learning%20Services/Model%20Management.md) | Change service-layer orchestration, external calls, or cross-module behavior |
-| [Machine Learning Services/Performance Optimization](Machine%20Learning%20Services/Performance%20Optimization.md) | Change service-layer orchestration, external calls, or cross-module behavior |
+**Section sources**
+- [app_factory.py:27-162](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/app_factory.py#L27-L162)
+- [config.py:16-215](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/config.py#L16-L215)
+- [extensions.py:17-93](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/extensions.py#L17-L93)
+- [error_handlers.py:13-161](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/error_handlers.py#L13-L161)
 
-### Reading paths
-- New contributor: start with this section guide, then read the highest-level overview page before opening implementation-specific pages.
-- Feature work: find the page that names the feature or subsystem, then follow its source references into `src/`, `python_backend/`, `SongFormer/`, or `sheetsage/`.
-- Debugging: pair the topic page with [Troubleshooting](../Troubleshooting%20and%20FAQ.md) and the relevant API or service page.
+## Core Components
+- Application Factory: Creates and configures the Flask app, initializes extensions, registers blueprints, and sets up a simple service container.
+- Configuration Management: Centralized configuration classes with environment detection, CORS origins, rate limits, feature toggles, timeouts, and file size limits.
+- Extensions: Centralized initialization of CORS, rate limiting, and logging.
+- Error Handlers: Standardized JSON error responses and custom exception classes for application-specific errors.
+- Blueprints: Modular routing for health, docs, beats, chords, lyrics, songformer, and debug endpoints.
+- Services: Orchestration services for beat detection and chord recognition, including detector selection, fallback strategies, and metadata enrichment.
+- Detectors: Wrappers around specific ML models with normalized interfaces and availability checks.
+- Lyrics Orchestrator: Unified interface coordinating Genius and LRClib with fallback strategies.
+- Model Utilities: Availability checks for Spleeter, Beat-Transformer, Chord-CNN-LSTM, Genius, BTC models, PyTorch, TensorFlow, and model directory introspection.
 
-### Scope boundary
-Use this section for Python runtime behavior. Architecture and Design keeps the cross-system picture; API Reference keeps route contracts.
+**Section sources**
+- [app_factory.py:27-162](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/app_factory.py#L27-L162)
+- [config.py:16-215](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/config.py#L16-L215)
+- [extensions.py:17-93](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/extensions.py#L17-L93)
+- [error_handlers.py:96-161](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/error_handlers.py#L96-L161)
+- [services/audio/beat_detection_service.py:20-348](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/services/audio/beat_detection_service.py#L20-L348)
+- [services/audio/chord_recognition_service.py:25-322](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/services/audio/chord_recognition_service.py#L25-L322)
+- [services/detectors/beat_transformer_detector.py:15-163](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/services/detectors/beat_transformer_detector.py#L15-L163)
+- [services/detectors/chord_cnn_lstm_detector.py:17-249](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/services/detectors/chord_cnn_lstm_detector.py#L17-L249)
+- [services/lyrics/orchestrator.py:14-184](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/services/lyrics/orchestrator.py#L14-L184)
+- [utils/model_utils.py:12-326](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/utils/model_utils.py#L12-L326)
 
-### Source-of-truth anchors
-Keep this section aligned with `python_backend/app_factory.py`, `python_backend/blueprints/`, `python_backend/services/`, `docs/api/flask-backend.md`.
-<!-- SECTION-GUIDE:END -->
+## Architecture Overview
+The backend follows a layered architecture:
+- Presentation Layer: Flask blueprints define endpoints and apply rate limiting.
+- Service Layer: Services encapsulate business logic, model selection, and orchestration.
+- Detector Layer: Pluggable detectors implement specific algorithms with normalized interfaces.
+- External Integrations: Lyrics providers, YouTube extraction, and audio separation via Spleeter.
+- Infrastructure: Configuration, logging, CORS, rate limiting, and error handling.
 
-ChordMiniApp’s backend work is split between the Next.js API layer and a Flask application in `python_backend/`.
+```mermaid
+graph TB
+subgraph "Presentation"
+BP1["Beats Routes"]
+BP2["Chords Routes"]
+BP3["Lyrics Routes"]
+end
+subgraph "Service"
+S1["BeatDetectionService"]
+S2["ChordRecognitionService"]
+S3["LyricsOrchestrator"]
+end
+subgraph "Detectors"
+D1["BeatTransformerDetectorService"]
+D2["ChordCNNLSTMDetectorService"]
+end
+subgraph "External"
+EXT1["Genius API"]
+EXT2["LRClib API"]
+EXT3["YouTube (yt-dlp/pytube)"]
+EXT4["Spleeter"]
+end
+BP1 --> S1
+BP2 --> S2
+BP3 --> S3
+S1 --> D1
+S2 --> D2
+S2 --> EXT4
+S3 --> EXT1
+S3 --> EXT2
+```
 
-This page focuses on the Flask side, because that is where the heavier audio-analysis services live.
+**Diagram sources**
+- [blueprints/beats/routes.py:40-521](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/blueprints/beats/routes.py#L40-L521)
+- [blueprints/chords/routes.py:43-440](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/blueprints/chords/routes.py#L43-L440)
+- [blueprints/lyrics/routes.py:22-126](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/blueprints/lyrics/routes.py#L22-L126)
+- [services/audio/beat_detection_service.py:20-348](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/services/audio/beat_detection_service.py#L20-L348)
+- [services/audio/chord_recognition_service.py:25-322](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/services/audio/chord_recognition_service.py#L25-L322)
+- [services/detectors/beat_transformer_detector.py:15-163](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/services/detectors/beat_transformer_detector.py#L15-L163)
+- [services/detectors/chord_cnn_lstm_detector.py:17-249](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/services/detectors/chord_cnn_lstm_detector.py#L17-L249)
+- [services/lyrics/orchestrator.py:14-184](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/services/lyrics/orchestrator.py#L14-L184)
 
-## Flask application structure
+## Detailed Component Analysis
 
-The current backend entry points are:
+### Application Factory and Configuration
+- Application Factory: Applies compatibility patches, loads configuration, initializes extensions, registers blueprints, and builds a service container with optional dummy services if models are unavailable.
+- Configuration: Provides base and environment-specific classes with CORS origins, rate limits, timeouts, file size limits, and feature toggles. Supports environment detection and custom origins via environment variables.
 
-- `python_backend/app.py` — startup entry
-- `python_backend/app_factory.py` — application factory and service registration
+```mermaid
+sequenceDiagram
+participant Client as "Client"
+participant App as "Flask App"
+participant Ext as "Extensions"
+participant Cfg as "Config"
+participant Svc as "Service Container"
+Client->>App : Start server
+App->>Ext : init_extensions(app, config)
+App->>Cfg : get_config(config_name)
+App->>App : register_blueprints(app, config)
+App->>Svc : init_services(app, config)
+App-->>Client : Ready
+```
 
-The app factory is the most important architectural file.
+**Diagram sources**
+- [app_factory.py:27-162](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/app_factory.py#L27-L162)
+- [extensions.py:81-92](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/extensions.py#L81-L92)
+- [config.py:195-215](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/config.py#L195-L215)
 
-## Blueprint registration
+**Section sources**
+- [app_factory.py:27-162](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/app_factory.py#L27-L162)
+- [config.py:16-215](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/config.py#L16-L215)
+- [extensions.py:17-93](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/extensions.py#L17-L93)
 
-`python_backend/app_factory.py` currently registers these blueprints:
+### Beat Detection Service
+- Responsibilities: Orchestrates detector selection, enforces file size limits, validates audio files, normalizes results, enriches with metadata, and logs beat-per-measure statistics.
+- Detector Selection: Prefers models based on file size and availability; falls back to alternatives when constraints are exceeded.
+- Interfaces: Normalized result format across detectors, including beats, downbeats, BPM, time signature, duration, and processing time.
 
-- `health`
-- `docs`
-- `beats`
-- `chords`
-- `lyrics`
-- `SongFormer`
-- `debug` (only when not in production mode)
+```mermaid
+classDiagram
+class BeatDetectionService {
++get_available_detectors() str[]
++select_detector(requested_detector, file_size_mb, force) str
++detect_beats(file_path, detector, force) Dict
++get_detector_info() Dict
+}
+class BeatTransformerDetectorService {
++is_available() bool
++detect_beats(file_path) Dict
++get_device_info() Dict
+}
+BeatDetectionService --> BeatTransformerDetectorService : "uses"
+```
 
-## Service container
+**Diagram sources**
+- [services/audio/beat_detection_service.py:20-348](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/services/audio/beat_detection_service.py#L20-L348)
+- [services/detectors/beat_transformer_detector.py:15-163](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/services/detectors/beat_transformer_detector.py#L15-L163)
 
-The Flask app stores initialized services in:
+**Section sources**
+- [services/audio/beat_detection_service.py:20-348](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/services/audio/beat_detection_service.py#L20-L348)
+- [services/detectors/beat_transformer_detector.py:15-163](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/services/detectors/beat_transformer_detector.py#L15-L163)
 
-- `app.extensions['services']`
+### Chord Recognition Service
+- Responsibilities: Manages detector selection, chord dictionary validation, optional Spleeter-based vocal separation, and result normalization.
+- Detector Selection: Considers file size and availability; prefers Chord-CNN-LSTM for larger files and BTC models for smaller files.
+- Spleeter Integration: Optional audio separation to improve recognition quality when available.
 
-Current service keys initialized by the factory:
+```mermaid
+classDiagram
+class ChordRecognitionService {
++get_available_detectors() str[]
++select_detector(requested_detector, file_size_mb, force) str
++recognize_chords(file_path, detector, chord_dict, force, use_spleeter) Dict
++get_detector_info() Dict
+}
+class ChordCNNLSTMDetectorService {
++is_available() bool
++recognize_chords(file_path, chord_dict) Dict
++get_model_info() Dict
+}
+ChordRecognitionService --> ChordCNNLSTMDetectorService : "uses"
+ChordRecognitionService --> SpleeterService : "optional"
+```
 
-- `beat_detection`
-- `chord_recognition`
-- `lyrics`
-- `SongFormer`
+**Diagram sources**
+- [services/audio/chord_recognition_service.py:25-322](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/services/audio/chord_recognition_service.py#L25-L322)
+- [services/detectors/chord_cnn_lstm_detector.py:17-249](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/services/detectors/chord_cnn_lstm_detector.py#L17-L249)
 
-The factory is defensive: if a service fails to initialize, it stores `None` rather than crashing startup outright.
+**Section sources**
+- [services/audio/chord_recognition_service.py:25-322](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/services/audio/chord_recognition_service.py#L25-L322)
+- [services/detectors/chord_cnn_lstm_detector.py:17-249](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/services/detectors/chord_cnn_lstm_detector.py#L17-L249)
 
-## Backend directories worth knowing
+### Lyrics Orchestrator
+- Responsibilities: Coordinates Genius and LRClib, provides fallback strategies, and normalizes results with provider metadata.
+- Availability: Checks Genius availability and reports LRClib as always available.
 
-### Blueprints
+```mermaid
+classDiagram
+class LyricsOrchestrator {
++fetch_from_genius(artist, title, search_query) Dict
++fetch_from_lrclib(artist, title, search_query) Dict
++fetch_with_fallback(artist, title, search_query, preferred_provider) Dict
++get_available_providers() Dict
++get_provider_info() Dict
+}
+```
 
-- `python_backend/blueprints/beats`
-- `python_backend/blueprints/chords`
-- `python_backend/blueprints/lyrics`
-- `python_backend/blueprints/songformer`
-- `python_backend/blueprints/health`
-- `python_backend/blueprints/debug`
+**Diagram sources**
+- [services/lyrics/orchestrator.py:14-184](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/services/lyrics/orchestrator.py#L14-L184)
 
-### Services
+**Section sources**
+- [services/lyrics/orchestrator.py:14-184](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/services/lyrics/orchestrator.py#L14-L184)
 
-- `python_backend/services/audio/beat_detection_service.py`
-- `python_backend/services/audio/chord_recognition_service.py`
-- `python_backend/services/audio/songformer_service.py`
-- `python_backend/services/audio/time_signature.py`
-- `python_backend/services/lyrics/orchestrator.py`
-- `python_backend/services/lyrics/genius_service.py`
-- `python_backend/services/lyrics/lrclib_service.py`
+### API Endpoints
 
-## What the backend is responsible for
+#### Beat Detection Endpoints
+- POST /api/detect-beats: Detect beats from uploaded file or existing server path; supports detector selection and force flag.
+- POST /api/detect-beats-firebase: Detect beats from Firebase Storage URL.
+- GET /api/model-info: Information about available beat detection models and defaults.
+- GET /api/test-beat-transformer, /api/test-madmom, /api/test-librosa: Availability and version checks.
+- GET /api/test-all-models: Comprehensive model availability report.
+- GET /api/test-dbn-isolation: Isolation and testing of DBN components for Madmom.
 
-### Beat detection
+```mermaid
+sequenceDiagram
+participant Client as "Client"
+participant Routes as "Beats Routes"
+participant Service as "BeatDetectionService"
+participant Detector as "Detector"
+Client->>Routes : POST /api/detect-beats
+Routes->>Routes : validate_beat_detection_request()
+Routes->>Service : detect_beats(file_path, detector, force)
+Service->>Detector : detect_beats(file_path)
+Detector-->>Service : normalized result
+Service-->>Routes : enriched result
+Routes-->>Client : JSON response
+```
 
-The beat blueprint exposes beat-oriented routes and diagnostics. The corresponding service layer handles model-backed beat analysis and time-signature related logic.
+**Diagram sources**
+- [blueprints/beats/routes.py:40-120](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/blueprints/beats/routes.py#L40-L120)
+- [services/audio/beat_detection_service.py:163-311](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/services/audio/beat_detection_service.py#L163-L311)
 
-### Chord recognition
+**Section sources**
+- [blueprints/beats/routes.py:40-521](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/blueprints/beats/routes.py#L40-L521)
+- [services/audio/beat_detection_service.py:20-348](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/services/audio/beat_detection_service.py#L20-L348)
 
-Chord recognition routes and services live under the `chords` blueprint and `services/audio/chord_recognition_service.py`.
+#### Chord Recognition Endpoints
+- POST /api/recognize-chords: Recognize chords from uploaded file, server path, or JSON audioUrl; supports detector selection, chord dictionary, force flag, and Spleeter.
+- POST /api/recognize-chords-firebase: Recognize chords from Firebase Storage URL.
+- GET /api/chord-model-info: Flask chord-model discovery with available chord recognition models and dictionaries.
+- GET /api/test-chord-cnn-lstm, /api/test-btc-sl, /api/test-btc-pl: Model availability and info.
+- GET /api/test-all-chord-models: Comprehensive chord model availability report.
 
-### Lyrics sources and orchestration
+```mermaid
+sequenceDiagram
+participant Client as "Client"
+participant Routes as "Chords Routes"
+participant Service as "ChordRecognitionService"
+participant Detector as "ChordCNNLSTMDetectorService"
+participant Spleeter as "SpleeterService"
+Client->>Routes : POST /api/recognize-chords
+Routes->>Routes : validate_chord_recognition_request()
+alt use_spleeter
+Routes->>Spleeter : extract_vocals(file_path)
+Spleeter-->>Routes : vocals_path
+end
+Routes->>Service : recognize_chords(vocals_path or file_path, detector, chord_dict, force)
+Service->>Detector : recognize_chords(audio_file, chord_dict)
+Detector-->>Service : normalized result
+Service-->>Routes : enriched result
+Routes-->>Client : JSON response
+```
 
-The Flask backend still owns lyrics-source orchestration such as Genius / LRCLib retrieval and related helpers, while the Next.js layer owns Music.AI transcription and translation flows.
+**Diagram sources**
+- [blueprints/chords/routes.py:43-220](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/blueprints/chords/routes.py#L43-L220)
+- [services/audio/chord_recognition_service.py:173-296](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/services/audio/chord_recognition_service.py#L173-L296)
+- [services/detectors/chord_cnn_lstm_detector.py:78-182](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/services/detectors/chord_cnn_lstm_detector.py#L78-L182)
 
-### SongFormer segmentation
+**Section sources**
+- [blueprints/chords/routes.py:43-440](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/blueprints/chords/routes.py#L43-L440)
+- [services/audio/chord_recognition_service.py:25-322](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/services/audio/chord_recognition_service.py#L25-L322)
 
-The Flask backend includes a `SongFormer` blueprint with `/api/songformer/segment` and `/api/songformer/info`.
+#### Lyrics Endpoints
+- POST /api/genius-lyrics: Fetch lyrics from Genius.com with fallback metadata.
+- POST /api/lrclib-lyrics: Fetch synchronized lyrics from LRClib.net.
 
-The service adapter in `python_backend/services/audio/songformer_service.py` expects a SongFormer runtime path and can:
+```mermaid
+sequenceDiagram
+participant Client as "Client"
+participant Routes as "Lyrics Routes"
+participant Orchestrator as "LyricsOrchestrator"
+participant Genius as "GeniusService"
+participant LRCLib as "LRCLibService"
+Client->>Routes : POST /api/genius-lyrics
+Routes->>Orchestrator : fetch_from_genius(...)
+Orchestrator->>Genius : fetch_lyrics(...)
+Genius-->>Orchestrator : result
+Orchestrator-->>Routes : normalized result
+Routes-->>Client : JSON response
+```
 
-- segment `/audio/...` inputs,
-- download remote `http(s)` audio,
-- invoke the packaged SongFormer runtime.
+**Diagram sources**
+- [blueprints/lyrics/routes.py:22-126](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/blueprints/lyrics/routes.py#L22-L126)
+- [services/lyrics/orchestrator.py:33-93](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/services/lyrics/orchestrator.py#L33-L93)
 
-This means segmentation is **not just a frontend concern**. The Next.js route is the UI-facing gateway, but the actual segmentation work is backed by Flask-side SongFormer service code.
+**Section sources**
+- [blueprints/lyrics/routes.py:22-126](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/blueprints/lyrics/routes.py#L22-L126)
+- [services/lyrics/orchestrator.py:14-184](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/services/lyrics/orchestrator.py#L14-L184)
 
-## Startup and environment behavior
+### Error Handling Strategies
+- Standard HTTP error handlers for 400, 404, 413, 429, 500 with JSON responses.
+- Generic exception handler logs full traceback for debugging.
+- Custom exceptions for application-specific scenarios (ModelUnavailableError, FileTooLargeError, AudioProcessingError, ExternalServiceError).
+- Custom error handlers convert custom exceptions to JSON with appropriate status codes.
 
-- Compatibility patches are applied early for NumPy / SciPy / librosa / madmom issues.
-- Model availability is checked lazily where possible.
-- Debug routes are intentionally skipped in production.
-- The backend is built to survive partial ML-service availability during startup.
+```mermaid
+flowchart TD
+Start(["Request Received"]) --> Validate["Validate Request"]
+Validate --> Valid{"Valid?"}
+Valid --> |No| Return400["Return 400 JSON"]
+Valid --> |Yes| Process["Process Service"]
+Process --> Success{"Success?"}
+Success --> |No| ReturnError["Return Error JSON<br/>Log Traceback"]
+Success --> |Yes| Return200["Return 200 JSON"]
+```
 
-## Relationship to the Next.js API layer
+**Diagram sources**
+- [error_handlers.py:13-93](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/error_handlers.py#L13-L93)
+- [error_handlers.py:142-161](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/error_handlers.py#L142-L161)
 
-The frontend generally does **not** call Flask directly from browser components. Instead:
+**Section sources**
+- [error_handlers.py:13-161](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/error_handlers.py#L13-L161)
 
-1. browser components call Next.js route handlers,
-2. Next.js route handlers validate / reshape requests,
-3. those handlers call Flask routes when ML or backend-owned behavior is needed.
+### Request Validation and Rate Limiting
+- Validation: Blueprint validators enforce presence and format of required parameters (file uploads, URLs, detector choices, force flags).
+- Rate Limiting: Flask-Limiter configured with environment-specific limits keyed by endpoint categories (health, docs, heavy_processing, moderate_processing, light_processing, debug, test). Limits are loaded from configuration.
 
-Examples:
+```mermaid
+flowchart TD
+A["Incoming Request"] --> B["Apply Rate Limit"]
+B --> C{"Within Limit?"}
+C --> |No| D["429 Rate Limited"]
+C --> |Yes| E["Run Validator"]
+E --> F{"Valid?"}
+F --> |No| G["400 Bad Request"]
+F --> |Yes| H["Invoke Handler"]
+```
 
-- `/api/extract-and-analyze` forwards to the Flask backend
-- beat/chord routes proxy or coordinate backend analysis
-- `/api/segmentation` calls the SongFormer backend route and normalizes the response for the UI
+**Diagram sources**
+- [config.py:47-60](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/config.py#L47-L60)
+- [extensions.py:41-59](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/extensions.py#L41-L59)
 
-## What is not fully local to this repo
+**Section sources**
+- [config.py:47-103](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/config.py#L47-L103)
+- [extensions.py:41-59](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/extensions.py#L41-L59)
 
-The SongFormer adapter expects a runtime path (`SONGFORMER_ROOT`) and references a `SongFormer` directory at the repository root by default. In other words, segmentation support may depend on local environment setup beyond the main Next.js and Flask services.
+### Integration with External Services
+- YouTube: Integrated via yt-dlp and pytube for audio extraction and metadata retrieval.
+- Genius: Lyrics retrieval via lyricsgenius library with availability checks.
+- LRClib: Synchronized lyrics retrieval without API keys.
+- Spleeter: Optional audio separation for improved chord recognition.
 
-## Best starting points for backend contributors
+**Section sources**
+- [requirements.txt:108-112](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/requirements.txt#L108-L112)
+- [utils/model_utils.py:74-88](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/utils/model_utils.py#L74-L88)
+- [services/lyrics/orchestrator.py:149-184](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/services/lyrics/orchestrator.py#L149-L184)
 
-- App wiring: `python_backend/app_factory.py`
-- HTTP entry: `python_backend/app.py`
-- Beat endpoints: `python_backend/blueprints/beats/routes.py`
-- Chord endpoints: `python_backend/blueprints/chords/routes.py`
-- Lyrics source endpoints: `python_backend/blueprints/lyrics/routes.py`
-- Segmentation endpoints: `python_backend/blueprints/songformer/routes.py`
+### Audio Processing Pipeline, Formats, and Storage
+- Audio Processing: Uses librosa, soundfile, audioread, resampy, soxr, and pydub for ingestion, resampling, and manipulation.
+- Formats: Supports MP3 and other formats handled by underlying libraries; temporary files are used for processing.
+- Storage: Local filesystem for audio assets; Firebase Storage URLs supported for ingestion via streaming download.
+- Metadata: Duration and file size are computed and returned; beat-per-measure statistics are logged for diagnostics.
+
+**Section sources**
+- [requirements.txt:27-35](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/requirements.txt#L27-L35)
+- [blueprints/beats/routes.py:30-38](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/blueprints/beats/routes.py#L30-L38)
+- [services/audio/beat_detection_service.py:178-224](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/services/audio/beat_detection_service.py#L178-L224)
+
+### Deployment Considerations and Environment Configuration
+- Environment Detection: Production mode inferred from FLASK_ENV or PORT; development and testing modes adjust rate limits and debug features.
+- CORS Origins: Configurable via environment variable; defaults include localhost, Docker networks, and Vercel domains.
+- Rate Limiting: Redis URL enables distributed rate limiting; otherwise in-memory storage is used.
+- Model Availability: Deferred checks at runtime; services fall back gracefully with dummy implementations when models are unavailable.
+- Logging: Configured via configuration class with level and format; extensions initialize logging for the app.
+
+**Section sources**
+- [config.py:16-98](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/config.py#L16-L98)
+- [config.py:186-215](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/config.py#L186-L215)
+- [extensions.py:61-79](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/extensions.py#L61-L79)
+- [app_factory.py:103-162](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/app_factory.py#L103-L162)
+
+## Dependency Analysis
+The backend exhibits low coupling and high cohesion:
+- Blueprints depend on configuration and extensions for rate limiting and CORS.
+- Services depend on detectors and optional external services (Spleeter).
+- Detectors depend on model directories and libraries; availability is checked without importing heavy modules.
+- Model utilities centralize availability checks for all components.
+
+```mermaid
+graph TB
+Cfg["Config"] --> Ext["Extensions"]
+Ext --> App["Flask App"]
+App --> BP["Blueprints"]
+BP --> Svc["Services"]
+Svc --> Det["Detectors"]
+Svc --> Utils["Model Utils"]
+Svc --> Ext4["Spleeter"]
+Svc --> Ext5["Lyrics Providers"]
+```
+
+**Diagram sources**
+- [config.py:16-215](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/config.py#L16-L215)
+- [extensions.py:17-93](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/extensions.py#L17-L93)
+- [app_factory.py:68-101](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/app_factory.py#L68-L101)
+- [utils/model_utils.py:12-326](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/utils/model_utils.py#L12-L326)
+
+**Section sources**
+- [config.py:16-215](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/config.py#L16-L215)
+- [extensions.py:17-93](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/extensions.py#L17-L93)
+- [app_factory.py:68-101](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/app_factory.py#L68-L101)
+- [utils/model_utils.py:12-326](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/utils/model_utils.py#L12-L326)
+
+## Performance Considerations
+- Detector Selection: Services prefer optimal detectors based on file size and availability to balance accuracy and speed.
+- Temporary Files: Streaming downloads and temporary files minimize memory overhead; cleanup is performed after processing.
+- Logging: Beat-per-measure statistics provide insights without altering response payloads.
+- Rate Limiting: Category-based limits prevent overload on heavy-processing endpoints.
+- Model Availability: Deferred imports and availability checks reduce startup latency.
+
+[No sources needed since this section provides general guidance]
+
+## Troubleshooting Guide
+- Beat Detection Failures: Verify detector availability via test endpoints; check file size limits and audio validity; review logs for detailed errors.
+- Chord Recognition Failures: Confirm detector availability and supported chord dictionaries; enable Spleeter if available; inspect logs for model-specific errors.
+- Lyrics Retrieval Failures: Check Genius availability and API key configuration; fallback to LRClib; review orchestrator logs for provider errors.
+- Rate Limiting: Adjust category-specific limits in configuration; ensure Redis is configured for distributed rate limiting in production.
+- Model Availability: Use model info endpoints to confirm availability; verify model directories and required files; check PyTorch/TensorFlow/GPU availability.
+
+**Section sources**
+- [blueprints/beats/routes.py:252-521](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/blueprints/beats/routes.py#L252-L521)
+- [blueprints/chords/routes.py:260-440](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/blueprints/chords/routes.py#L260-L440)
+- [blueprints/lyrics/routes.py:22-126](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/blueprints/lyrics/routes.py#L22-L126)
+- [utils/model_utils.py:285-326](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/utils/model_utils.py#L285-L326)
+
+## Conclusion
+The ChordMiniApp Python backend employs a clean, modular architecture centered on the Flask application factory pattern and blueprint organization. Services encapsulate ML orchestration with pluggable detectors, robust error handling, and environment-aware configuration. The design supports extensibility through standardized detector interfaces and service containers, enabling easy addition of new models and providers. With comprehensive validation, rate limiting, and logging, the backend is production-ready and maintainable.
+
+[No sources needed since this section summarizes without analyzing specific files]
+
+## Appendices
+
+### API Definitions Overview
+- Beat Detection
+  - POST /api/detect-beats: multipart/form-data or audio_path; detector selection; force flag.
+  - POST /api/detect-beats-firebase: firebase_url; detector selection.
+  - GET /api/model-info: model availability and defaults.
+  - GET /api/test-beat-transformer, /api/test-madmom, /api/test-librosa: availability/version checks.
+  - GET /api/test-all-models, /api/test-dbn-isolation: comprehensive diagnostics.
+
+- Chord Recognition
+  - POST /api/recognize-chords: file or audio_path; detector, chord_dict, force, use_spleeter.
+  - POST /api/recognize-chords-firebase: firebase_url; detector, chord_dict.
+  - GET /api/chord-model-info: Flask chord-model info and dictionaries.
+  - GET /api/test-chord-cnn-lstm, /api/test-btc-sl, /api/test-btc-pl, /api/test-all-chord-models: availability and info.
+
+- Lyrics
+  - POST /api/genius-lyrics: artist/title or search_query.
+  - POST /api/lrclib-lyrics: artist/title or search_query.
+
+**Section sources**
+- [blueprints/beats/routes.py:40-521](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/blueprints/beats/routes.py#L40-L521)
+- [blueprints/chords/routes.py:43-440](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/blueprints/chords/routes.py#L43-L440)
+- [blueprints/lyrics/routes.py:22-126](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/blueprints/lyrics/routes.py#L22-L126)
+
+### Environment Variables and Configuration Keys
+- FLASK_ENV: Environment mode (development/production/testing).
+- PORT: Production port binding.
+- SECRET_KEY: Flask secret key.
+- CORS_ORIGINS: Comma-separated list of allowed origins.
+- REDIS_URL: Rate limiting storage backend.
+- FLASK_MAX_CONTENT_LENGTH_MB: Maximum upload size.
+- EXTERNAL_API_TIMEOUT, YOUTUBE_API_TIMEOUT, AUDIO_EXTRACTION_TIMEOUT: Timeout values for external calls.
+- USE_* toggles: Feature flags for models (Beat-Transformer, Chord-CNN-LSTM, Spleeter, Genius, BTC).
+
+**Section sources**
+- [config.py:19-98](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/config.py#L19-L98)
+- [config.py:186-215](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/config.py#L186-L215)

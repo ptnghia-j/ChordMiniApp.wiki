@@ -1,137 +1,214 @@
 # Getting Started
 
-<!-- WIKI-CONTEXT:START -->
-## Wiki context
-**Page role:** This is a topic guide for understanding the Project Overview area: product purpose, feature tour, technology stack, architecture summary, and contributor quick start.
+## Table of Contents
+1. [Introduction](#introduction)
+2. [Prerequisites](#prerequisites)
+3. [Quick Start](#quick-start)
+4. [Development Environment](#development-environment)
+5. [Production Environment](#production-environment)
+6. [Environment Configuration](#environment-configuration)
+7. [Backend Installation](#backend-installation)
+8. [Frontend Startup](#frontend-startup)
+9. [Optional Backends](#optional-backends)
+10. [Verification](#verification)
+11. [Relationship Between Frontend and Backend](#relationship-between-frontend-and-backend)
+12. [Troubleshooting](#troubleshooting)
+13. [Performance Considerations](#performance-considerations)
+14. [Conclusion](#conclusion)
 
-**Use this page when:** Use it when you need to understand the Project Overview area: product purpose, feature tour, technology stack, architecture summary, and contributor quick start.
-
-**Keep in sync with:** `README.md`, `docs/README.md`, `docs/architecture/system-overview.md`, `docs/workflows/core-workflows.md`.
-
-**Related pages:** [Wiki Home](../Getting%20Started.md), [Project Overview home](Project%20Overview.md), [Architecture Overview](Architecture%20Overview.md), [Feature Showcase](Feature%20Showcase.md), [Project Overview](Project%20Overview.md), [Technology Stack](Technology%20Stack.md), [API Reference](../API%20Reference/API%20Reference.md), [Troubleshooting](../Troubleshooting%20and%20FAQ.md).
-<!-- WIKI-CONTEXT:END -->
-
-This page describes the current local-development setup for ChordMiniApp.
+## Introduction
+This guide helps you set up ChordMiniApp quickly for development and production. It covers prerequisites, step-by-step installation, environment configuration, backend and frontend startup, optional services, verification steps, and troubleshooting. The project consists of:
+- A Next.js frontend (TypeScript) that communicates with a Python Flask backend for ML/audio processing.
+- Optional standalone services for advanced features (SongFormer segmentation and Sheet Sage melody transcription).
 
 ## Prerequisites
+Ensure your system meets the following requirements before starting:
+- Node.js 20.9+ and npm 10+
+- Python 3.10.x (3.10.16 recommended)
+- Docker (recommended for optional services and production)
+- Git LFS (required for large model files)
+- Firebase account (free tier)
+- Gemini API key (free tier)
 
-### Frontend
+These prerequisites are documented in the repository’s quick setup section.
 
-- Node.js and npm
-- A working browser for the Next.js UI
+**Section sources**
+- [README.md:47-54](https://github.com/ptnghia-j/ChordMiniApp/blob/main/README.md#L47-L54)
 
-### Python backend
+## Quick Start
+Follow these steps to get the app running locally:
 
-- Python 3
-- Virtual environment support
-- Native / ML dependencies required by `python_backend/requirements.txt`
+1. Clone the repository with submodules and pull Git LFS objects.
+2. Install frontend dependencies.
+3. Configure environment variables.
+4. Start the Python backend in a virtual environment.
+5. Start the Next.js frontend.
+6. Optionally start optional backends (SongFormer and/or Sheet Sage).
+7. Open the application in your browser.
 
-### Optional but commonly needed
+For detailed steps, refer to the sections below.
 
-- Firebase project credentials for cache-backed flows
-- Gemini API access for chatbot and translation features
-- Music.AI API access for fresh lyrics transcription
-- Local or remote SongFormer runtime access for segmentation
+**Section sources**
+- [README.md:55-189](https://github.com/ptnghia-j/ChordMiniApp/blob/main/README.md#L55-L189)
 
-## Repository areas you will use first
+## Development Environment
+Set up a local development environment with the frontend and backend running concurrently.
 
-- Frontend app: `src/app`
-- Frontend API routes: `src/app/api`
-- Python backend: `python_backend`
-- Tests: `__tests__`
+- Frontend runs on port 3000.
+- Backend runs on port 5001 to avoid macOS AirTunes/AirPlay conflicts.
 
-## Frontend setup
+**Section sources**
+- [README.md:165-168](https://github.com/ptnghia-j/ChordMiniApp/blob/main/README.md#L165-L168)
+- [README.md:344-348](https://github.com/ptnghia-j/ChordMiniApp/blob/main/README.md#L344-L348)
 
-From the repository root:
+## Production Environment
+For production, use Docker Compose with pre-built images. The production stack includes:
+- Frontend (Next.js)
+- Backend (Python Flask)
+- Optional: Redis for rate limiting
 
-```bash
-npm install
-npm run dev
+Important notes:
+- The published images are linux/arm64; on Windows/x86_64, build local linux/amd64 images instead.
+- Configure environment variables via .env.docker.
+
+**Section sources**
+- [README.md:192-238](https://github.com/ptnghia-j/ChordMiniApp/blob/main/README.md#L192-L238)
+- [docker-compose.prod.yml:1-102](https://github.com/ptnghia-j/ChordMiniApp/blob/main/docker-compose.prod.yml#L1-L102)
+- [.env.docker.example:1-119](https://github.com/ptnghia-j/ChordMiniApp/blob/main/.env.docker.example#L1-L119)
+
+## Environment Configuration
+Create and edit environment files for your setup.
+
+- Local development: copy .env.example to .env.local and configure Firebase, YouTube, Gemini, Genius, and optional local backend URLs.
+- Production: copy .env.docker.example to .env.docker and configure all required variables.
+
+Key variables include:
+- Firebase public keys and project identifiers
+- YouTube, Gemini, Genius API keys
+- Backend URLs (PYTHON_API_URL, SONGFORMER_API_URL, SHEETSAGE_API_URL)
+- Audio strategy and streaming flags
+
+**Section sources**
+- [README.md:99-131](https://github.com/ptnghia-j/ChordMiniApp/blob/main/README.md#L99-L131)
+- [.env.docker.example:1-119](https://github.com/ptnghia-j/ChordMiniApp/blob/main/.env.docker.example#L1-L119)
+
+## Backend Installation
+Install and run the Python backend in a virtual environment.
+
+Steps:
+1. Navigate to the python_backend directory.
+2. Create a virtual environment.
+3. Upgrade pip and install required packages (including Cython and numpy pinned to specific versions).
+4. Install madmom from a specific Git source.
+5. Install the rest of the requirements.
+6. Start the Flask app on port 5001.
+
+If dependency resolution fails (common on Windows), use WSL2/Ubuntu or Docker. You can also skip spleeter if you are not testing Beat-Transformer.
+
+**Section sources**
+- [README.md:136-164](https://github.com/ptnghia-j/ChordMiniApp/blob/main/README.md#L136-L164)
+- [python_backend/requirements.txt:1-131](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/requirements.txt#L1-L131)
+- [scripts/start_python_backend.sh:1-68](https://github.com/ptnghia-j/ChordMiniApp/blob/main/scripts/start_python_backend.sh#L1-L68)
+
+## Frontend Startup
+Start the Next.js frontend in development mode.
+
+- The frontend connects to the backend using the PYTHON_API_URL configured in .env.local.
+- The frontend handles Firebase configuration dynamically via /api/config.
+
+**Section sources**
+- [README.md:165-168](https://github.com/ptnghia-j/ChordMiniApp/blob/main/README.md#L165-L168)
+- [src/config/api.ts:13-25](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/config/api.ts#L13-L25)
+- [src/config/firebase.ts:57-67](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/config/firebase.ts#L57-L67)
+
+## Optional Backends
+Optionally run additional services:
+
+- SongFormer segmentation backend: build and run a Docker container exposing port 8080. The frontend will use LOCAL_SONGFORMER_API_URL if configured.
+- Sheet Sage melody backend: build and run a Docker container exposing port 8082. The frontend will use LOCAL_SHEETSAGE_API_URL if configured.
+
+**Section sources**
+- [README.md:170-184](https://github.com/ptnghia-j/ChordMiniApp/blob/main/README.md#L170-L184)
+- [SongFormer/requirements.txt:1-26](https://github.com/ptnghia-j/ChordMiniApp/blob/main/SongFormer/requirements.txt#L1-L26)
+
+## Verification
+After starting the services, verify the setup:
+
+- Confirm the backend responds to health checks on port 5001.
+- Ensure the frontend is reachable at http://localhost:3000.
+- Validate Firebase configuration is loaded by the frontend.
+- Test API routes for ML features (e.g., recognize chords) via the frontend.
+
+**Section sources**
+- [README.md:409-423](https://github.com/ptnghia-j/ChordMiniApp/blob/main/README.md#L409-L423)
+- [src/config/api.ts:96-125](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/config/api.ts#L96-L125)
+
+## Relationship Between Frontend and Backend
+The frontend and backend communicate as follows:
+- The frontend is a Next.js app that proxies ML/audio processing endpoints to the Python backend.
+- API routes are centralized and distinguish between internal frontend endpoints and external backend endpoints.
+- Firebase configuration is loaded at runtime from /api/config to support Docker deployments.
+
+```mermaid
+graph TB
+FE["Next.js Frontend<br/>Port 3000"] --> API["API Routes<br/>src/config/api.ts"]
+API --> PB["Python Backend<br/>Flask App<br/>Port 5001"]
+FE --> FB["Firebase Config<br/>Runtime Load<br/>src/config/firebase.ts"]
+PB --> Models["ML Models<br/>Beat/Chord/Lyrics"]
+FE --> |Optional| SF["SongFormer Backend<br/>Port 8080"]
+FE --> |Optional| SS["Sheet Sage Backend<br/>Port 8082"]
 ```
 
-The main app runs on port `3000` by default.
+**Diagram sources**
+- [src/config/api.ts:13-51](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/config/api.ts#L13-L51)
+- [python_backend/app.py:180-186](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/app.py#L180-L186)
+- [src/config/firebase.ts:57-67](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/config/firebase.ts#L57-L67)
 
-## Python backend setup
+**Section sources**
+- [src/config/api.ts:13-51](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/config/api.ts#L13-L51)
+- [python_backend/app.py:180-186](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/app.py#L180-L186)
+- [src/config/firebase.ts:57-67](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/config/firebase.ts#L57-L67)
 
-From `python_backend/`:
+## Troubleshooting
+Common issues and resolutions:
 
-```bash
-python -m venv .venv
-source .venv/bin/activate
-pip install -r requirements.txt
-python app.py
-```
+- Git LFS pull failures:
+  - Ensure Git LFS is installed and initialized.
+  - Re-run git lfs pull after cloning or updating submodules.
+  - Verify that large model files were downloaded.
 
-The frontend expects the Python backend at `http://localhost:5001` unless overridden.
+- Dependency resolution problems (Windows):
+  - Native Windows backend installs are unreliable due to conflicting dependencies.
+  - Use WSL2/Ubuntu or Docker for the backend.
+  - If you must use Windows, consider skipping spleeter or installing dependencies with relaxed constraints as described in the repository.
 
-## Important environment variables
+- Backend connectivity:
+  - Verify the backend is running on port 5001.
+  - Check for port conflicts (macOS AirTunes/AirPlay on port 5000).
+  - Confirm PYTHON_API_URL in .env.local points to http://localhost:5001.
 
-### Frontend / server-side Next.js
+- Frontend connection errors:
+  - Restart both frontend and backend terminals.
+  - Ensure CORS origins include http://localhost:3000.
 
-- `PYTHON_API_URL` — URL for the Flask backend
-- `SONGFORMER_API_URL` — SongFormer backend URL
-- `LOCAL_SONGFORMER_API_URL` — local SongFormer URL used outside production
-- `NEXT_PUBLIC_BASE_URL` — frontend base URL for server-generated links
-- `GEMINI_API_KEY` — server-side fallback key for chatbot / translation routes
+- Production Docker images on Windows/x86_64:
+  - Published images are linux/arm64; build local linux/amd64 images instead.
+  - Update docker-compose.prod.yml to use your local images.
 
-### Firebase
+**Section sources**
+- [README.md:73-82](https://github.com/ptnghia-j/ChordMiniApp/blob/main/README.md#L73-L82)
+- [README.md:148-149](https://github.com/ptnghia-j/ChordMiniApp/blob/main/README.md#L148-L149)
+- [README.md:447-490](https://github.com/ptnghia-j/ChordMiniApp/blob/main/README.md#L447-L490)
+- [README.md:229-237](https://github.com/ptnghia-j/ChordMiniApp/blob/main/README.md#L229-L237)
 
-At minimum, the current Firebase initializer expects the standard public config values such as:
+## Performance Considerations
+- Use Docker for production to ensure consistent environments and avoid platform-specific dependency issues.
+- Pin Python versions and dependencies as specified in requirements.txt to maintain reproducibility.
+- Consider Redis for rate limiting in production deployments.
 
-- `NEXT_PUBLIC_FIREBASE_API_KEY`
-- `NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN`
-- `NEXT_PUBLIC_FIREBASE_PROJECT_ID`
-- `NEXT_PUBLIC_FIREBASE_STORAGE_BUCKET`
+[No sources needed since this section provides general guidance]
 
-If these are missing, the app will still render, but Firebase-backed cache features will degrade or no-op.
+## Conclusion
+You now have the essentials to set up ChordMiniApp locally and in production. Start with the prerequisites, clone with submodules, configure environment variables, install and run the backend in a virtual environment, then start the frontend. Use Docker for production and refer to the troubleshooting section for common issues.
 
-### Music.AI
-
-Fresh lyrics transcription requires a `musicAiApiKey` in the request path today; in practice this is provided through the app settings flow rather than a hard-coded server environment dependency.
-
-## First local smoke test
-
-Once the frontend and Python backend are both running:
-
-1. Open `/`
-2. Search for a YouTube song
-3. Open an analysis page at `/analyze/[videoId]`
-4. Confirm audio extraction works
-5. Run analysis and verify beat / chord results appear
-
-If Firebase is configured, you should also see cache-backed behavior when you repeat the same analysis.
-
-## Useful development commands
-
-From the repository root:
-
-```bash
-npm run dev
-npm run lint
-npm test
-npm run test:e2e
-npm run build
-```
-
-`npm run build` is the most useful final sanity check for frontend changes.
-
-## Test commands
-
-The committed test files live under `__tests__/unit`, `__tests__/integration`, and `__tests__/e2e`.
-
-Useful commands:
-
-- `npm run test:unit`
-- `npm run test:integration`
-- `npm run test:e2e`
-- `npm run test:e2e:ui`
-
-## Common startup issues
-
-- **Frontend works but analysis routes fail:** `PYTHON_API_URL` is missing or backend is not running
-- **Segmentation unavailable:** SongFormer backend/runtime is unavailable or inaccessible
-- **Lyrics transcription unavailable:** no Music.AI key provided
-- **Chatbot / translation unavailable:** no usable Gemini key
-- **Caches silently disabled:** Firebase initialization failed or Firestore access was blocked
-
-See [Troubleshooting and FAQ](../Troubleshooting%20and%20FAQ.md) for more detail.
+[No sources needed since this section summarizes without analyzing specific files]

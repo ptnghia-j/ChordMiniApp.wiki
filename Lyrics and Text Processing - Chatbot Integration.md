@@ -1,16 +1,5 @@
 # Chatbot Integration
 
-<!-- WIKI-CONTEXT:START -->
-## Wiki context
-**Page role:** This is a topic guide for debugging lyric lookup, transcription, synchronization, translation, or chatbot context.
-
-**Use this page when:** Use it when you need to debug lyric lookup, transcription, synchronization, translation, or chatbot context.
-
-**Keep in sync with:** `src/services/lyrics/`, `src/components/lyrics/`, `src/app/api/transcribe-lyrics/route.ts`, `python_backend/services/lyrics/`.
-
-**Related pages:** [Wiki Home](../Getting%20Started.md), [Lyrics and Text Processing home](Lyrics%20and%20Text%20Processing.md), [Lyrics Services](Lyrics%20Services.md), [Lyrics and Text Processing](Lyrics%20and%20Text%20Processing.md), [Text Processing Pipeline](Text%20Processing%20Pipeline.md), [API Reference](../API%20Reference/API%20Reference.md), [Troubleshooting](../Troubleshooting%20and%20FAQ.md).
-<!-- WIKI-CONTEXT:END -->
-
 ## Table of Contents
 1. [Introduction](#introduction)
 2. [Project Structure](#project-structure)

@@ -1,45 +1,5 @@
 # Blueprint Services
 
-<!-- WIKI-CONTEXT:START -->
-## Wiki context
-**Page role:** This is a section landing for Blueprint Services. It maps the child pages and clarifies source-of-truth boundaries.
-
-**Use this page when:** Use it first when entering this folder. It tells you which child page to read next and how this section avoids overlap with nearby sections.
-
-**Keep in sync with:** `python_backend/app_factory.py`, `python_backend/blueprints/`, `python_backend/services/`, `docs/api/flask-backend.md`.
-**Boundary note:** Use this section for Python runtime behavior. Architecture and Design keeps the cross-system picture; API Reference keeps route contracts.
-
-**Related pages:** [Wiki Home](../../Getting%20Started.md), [Backend Services home](../Backend%20Services.md), [Audio Blueprint](Audio%20Blueprint.md), [Beats Blueprint](Beats%20Blueprint.md), [Chords Blueprint](Chords%20Blueprint.md), [Docs Blueprint](Docs%20Blueprint.md), [Health Blueprint](Health%20Blueprint.md), [Lyrics Blueprint](Lyrics%20Blueprint.md), [API Reference](../../API%20Reference/API%20Reference.md), [Troubleshooting](../../Troubleshooting%20and%20FAQ.md).
-<!-- WIKI-CONTEXT:END -->
-
-<!-- SECTION-GUIDE:START -->
-## Section guide
-This page is the map for the **Blueprint Services** section. Start here when you are not sure which deeper page owns the detail you need.
-
-### Pages in this section
-| Page | Use it for |
-| --- | --- |
-| [Audio Blueprint](Audio%20Blueprint.md) | Understand route ownership, validators, request handling, and service handoff for this backend blueprint |
-| [Beats Blueprint](Beats%20Blueprint.md) | Understand route ownership, validators, request handling, and service handoff for this backend blueprint |
-| [Chords Blueprint](Chords%20Blueprint.md) | Understand route ownership, validators, request handling, and service handoff for this backend blueprint |
-| [Docs Blueprint](Docs%20Blueprint.md) | Understand route ownership, validators, request handling, and service handoff for this backend blueprint |
-| [Health Blueprint](Health%20Blueprint.md) | Understand route ownership, validators, request handling, and service handoff for this backend blueprint |
-| [Lyrics Blueprint](Lyrics%20Blueprint.md) | Understand route ownership, validators, request handling, and service handoff for this backend blueprint |
-| [SongFormer Blueprint](SongFormer%20Blueprint.md) | Understand route ownership, validators, request handling, and service handoff for this backend blueprint |
-| [YouTube Blueprint](YouTube%20Blueprint.md) | Understand route ownership, validators, request handling, and service handoff for this backend blueprint |
-
-### Reading paths
-- New contributor: start with this section guide, then read the highest-level overview page before opening implementation-specific pages.
-- Feature work: find the page that names the feature or subsystem, then follow its source references into `src/`, `python_backend/`, `SongFormer/`, or `sheetsage/`.
-- Debugging: pair the topic page with [Troubleshooting](../../Troubleshooting%20and%20FAQ.md) and the relevant API or service page.
-
-### Scope boundary
-Use this section for Python runtime behavior. Architecture and Design keeps the cross-system picture; API Reference keeps route contracts.
-
-### Source-of-truth anchors
-Keep this section aligned with `python_backend/app_factory.py`, `python_backend/blueprints/`, `python_backend/services/`, `docs/api/flask-backend.md`.
-<!-- SECTION-GUIDE:END -->
-
 ## Table of Contents
 1. [Introduction](#introduction)
 2. [Project Structure](#project-structure)
@@ -163,12 +123,12 @@ CheckPath --> |"/health"| Health["Return {status: healthy}"]
 - Purpose: Beat detection, model availability tests, and model info.
 - Routes:
   - POST /api/detect-beats: Detect beats from uploaded file or path; supports detector selection and force override.
-  - POST /api/detect-beats-Firebase: Detect beats from Firebase Storage URL.
+  - POST /api/detect-beats-firebase: Detect beats from Firebase Storage URL.
   - GET /api/model-info: Available detectors and defaults.
   - GET /api/test-beat-transformer, /api/test-madmom, /api/test-librosa, /api/test-all-models, /api/test-dbn-isolation: Model availability and diagnostics.
 - Validators:
   - validate_beat_detection_request(): Validates file or path, detector, force.
-  - validate_Firebase_beat_detection_request(): Validates Firebase URL and detector.
+  - validate_firebase_beat_detection_request(): Validates Firebase URL and detector.
   - validate_file_size(): Enforces per-detector size limits unless force is true.
 - Service integration: Uses BeatDetectionService from app.extensions.
 
@@ -214,12 +174,12 @@ R-->>C : JSON result
 - Purpose: Chord recognition across multiple models and model info/testing.
 - Routes:
   - POST /api/recognize-chords: Recognize chords from file, path, or JSON audioUrl; supports detector selection, chord dictionaries, force, and Spleeter.
-  - POST /api/recognize-chords-Firebase: Recognize chords from Firebase URL.
+  - POST /api/recognize-chords-firebase: Recognize chords from Firebase URL.
   - GET /api/chord-model-info: Flask chord-model discovery with available chord models and defaults.
   - GET /api/test-chord-cnn-lstm, /api/test-btc-sl, /api/test-btc-pl, /api/test-all-chord-models: Model availability and diagnostics.
 - Validators:
   - validate_chord_recognition_request(): Validates inputs, detector, force, use_spleeter, chord_dict.
-  - validate_Firebase_chord_recognition_request(): Validates Firebase URL and detector.
+  - validate_firebase_chord_recognition_request(): Validates Firebase URL and detector.
   - validate_file_size(): Enforces per-detector size limits unless force is true.
   - normalize_audio_url_to_path(): Converts relative URLs to absolute paths.
 - Service integration: Uses ChordRecognitionService from app.extensions.

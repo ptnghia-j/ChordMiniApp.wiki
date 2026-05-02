@@ -1,16 +1,5 @@
 # Security and Privacy
 
-<!-- WIKI-CONTEXT:START -->
-## Wiki context
-**Page role:** This is the security and privacy guide for API keys, App Check, Firebase rules, CORS, rate limits, and user-facing privacy boundaries.
-
-**Use this page when:** Review this before changing authentication, request validation, Firebase access, proxy behavior, or legal/privacy pages.
-
-**Keep in sync with:** `src/config/firebase.ts`, `src/app/api/`, `python_backend/config.py`, `firebase/firestore.rules`, `firebase/storage.rules`, and `src/app/privacy/page.tsx`.
-
-**Related pages:** [Wiki Home](Getting%20Started.md), [API Reference](API%20Reference/API%20Reference.md), [Backend Services](Backend%20Services/Backend%20Services.md), [Database and Storage](Database%20and%20Storage/Database%20and%20Storage.md), [Troubleshooting and FAQ](Troubleshooting%20and%20FAQ.md).
-<!-- WIKI-CONTEXT:END -->
-
 ## Table of Contents
 1. [Introduction](#introduction)
 2. [Project Structure](#project-structure)
@@ -113,7 +102,7 @@ The security architecture integrates client-side Firebase App Check, server-side
 sequenceDiagram
 participant Client as "Browser Client"
 participant FE as "Frontend API Service<br/>apiService.ts"
-participant FB as "Firebase App Check<br/>Firebase.ts"
+participant FB as "Firebase App Check<br/>firebase.ts"
 participant BE as "Backend Flask App<br/>app.py"
 participant SVR as "Server App Check Verifier<br/>serverAppCheck.ts"
 Client->>FE : "Send request with optional App Check token"
@@ -215,7 +204,7 @@ API->>API : "Attach header if token"
 - [src/services/api/apiService.ts:1-407](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/services/api/apiService.ts#L1-L407)
 
 ### Server-Side App Check Verification
-- The server verifies the X-Firebase-AppCheck header using Firebase-admin/app-check.
+- The server verifies the X-Firebase-AppCheck header using firebase-admin/app-check.
 - Behavior varies by environment and enforcement flag:
   - Non-production always allows.
   - Monitor mode logs failures but allows.
@@ -357,7 +346,7 @@ Security components depend on:
 
 ```mermaid
 graph LR
-FE_API["apiService.ts"] --> FE_FB["Firebase.ts"]
+FE_API["apiService.ts"] --> FE_FB["firebase.ts"]
 FE_API --> BE_CFG["config.py"]
 FE_API --> BE_EXT["extensions.py"]
 BE_EXT --> BE_APP["app.py"]

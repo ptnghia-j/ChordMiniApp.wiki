@@ -1,44 +1,5 @@
 # API Integration and Service Layer
 
-<!-- WIKI-CONTEXT:START -->
-## Wiki context
-**Page role:** This is a section landing for API Integration and Service Layer. It maps the child pages and clarifies source-of-truth boundaries.
-
-**Use this page when:** Use it first when entering this folder. It tells you which child page to read next and how this section avoids overlap with nearby sections.
-
-**Keep in sync with:** `src/app/`, `src/components/`, `src/hooks/`, `src/stores/`, `src/services/`.
-**Boundary note:** Use this section for React, App Router, hooks, stores, and browser/BFF service composition. Visualization and UI pages focus on user-facing analysis surfaces.
-
-**Related pages:** [Wiki Home](../../Getting%20Started.md), [Frontend Application home](../Frontend%20Application.md), [Audio Processing Service](Audio%20Processing%20Service.md), [Chord Analysis Service](Chord%20Analysis%20Service.md), [Chord Playback Service](Chord%20Playback%20Service.md), [Core API Service](Core%20API%20Service.md), [Firebase Service](Firebase%20Service.md), [Lyrics Service](Lyrics%20Service.md), [API Reference](../../API%20Reference/API%20Reference.md), [Troubleshooting](../../Troubleshooting%20and%20FAQ.md).
-<!-- WIKI-CONTEXT:END -->
-
-<!-- SECTION-GUIDE:START -->
-## Section guide
-This page is the map for the **API Integration and Service Layer** section. Start here when you are not sure which deeper page owns the detail you need.
-
-### Pages in this section
-| Page | Use it for |
-| --- | --- |
-| [Audio Processing Service](Audio%20Processing%20Service.md) | Trace a request or response contract across the frontend BFF, Flask backend, or optional services |
-| [Chord Analysis Service](Chord%20Analysis%20Service.md) | Trace a request or response contract across the frontend BFF, Flask backend, or optional services |
-| [Chord Playback Service](Chord%20Playback%20Service.md) | Trace a request or response contract across the frontend BFF, Flask backend, or optional services |
-| [Core API Service](Core%20API%20Service.md) | Trace a request or response contract across the frontend BFF, Flask backend, or optional services |
-| [Firebase Service](Firebase%20Service.md) | Trace a request or response contract across the frontend BFF, Flask backend, or optional services |
-| [Lyrics Service](Lyrics%20Service.md) | Trace a request or response contract across the frontend BFF, Flask backend, or optional services |
-| [Parallel Pipeline Service](Parallel%20Pipeline%20Service.md) | Trace a request or response contract across the frontend BFF, Flask backend, or optional services |
-
-### Reading paths
-- New contributor: start with this section guide, then read the highest-level overview page before opening implementation-specific pages.
-- Feature work: find the page that names the feature or subsystem, then follow its source references into `src/`, `python_backend/`, `SongFormer/`, or `sheetsage/`.
-- Debugging: pair the topic page with [Troubleshooting](../../Troubleshooting%20and%20FAQ.md) and the relevant API or service page.
-
-### Scope boundary
-Use this section for React, App Router, hooks, stores, and browser/BFF service composition. Visualization and UI pages focus on user-facing analysis surfaces.
-
-### Source-of-truth anchors
-Keep this section aligned with `src/app/`, `src/components/`, `src/hooks/`, `src/stores/`, `src/services/`.
-<!-- SECTION-GUIDE:END -->
-
 ## Table of Contents
 1. [Introduction](#introduction)
 2. [Project Structure](#project-structure)
@@ -69,7 +30,7 @@ D["asyncJobService.ts<br/>Long-running job polling"]
 E["lyricsService.ts<br/>Lyrics orchestration"]
 F["lrclibService.ts<br/>LRClib client"]
 G["customMusicAiClient.ts<br/>Music.ai client"]
-H["Firebase.ts<br/>Firebase config & App Check"]
+H["firebase.ts<br/>Firebase config & App Check"]
 I["streamingFirebaseUpload.ts<br/>Streaming upload"]
 J["api.ts<br/>Endpoint routing"]
 end
@@ -102,7 +63,7 @@ K --> L
 - [lyricsService.ts:1-197](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/services/lyrics/lyricsService.ts#L1-L197)
 - [lrclibService.ts:1-266](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/services/lyrics/lrclibService.ts#L1-L266)
 - [customMusicAiClient.ts:1-711](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/services/api/customMusicAiClient.ts#L1-L711)
-- [Firebase.ts:1-537](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/config/firebase.ts#L1-L537)
+- [firebase.ts:1-537](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/config/firebase.ts#L1-L537)
 - [streamingFirebaseUpload.ts:1-563](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/services/firebase/streamingFirebaseUpload.ts#L1-L563)
 - [api.ts:1-158](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/config/api.ts#L1-L158)
 - [app.py:1-186](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/app.py#L1-L186)
@@ -130,7 +91,7 @@ K --> L
 - [parallelPipelineService.ts:34-350](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/services/api/parallelPipelineService.ts#L34-L350)
 - [asyncJobService.ts:30-211](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/services/api/asyncJobService.ts#L30-L211)
 - [lyricsService.ts:72-197](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/services/lyrics/lyricsService.ts#L72-L197)
-- [Firebase.ts:475-537](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/config/firebase.ts#L475-L537)
+- [firebase.ts:475-537](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/config/firebase.ts#L475-L537)
 - [streamingFirebaseUpload.ts:273-431](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/services/firebase/streamingFirebaseUpload.ts#L273-L431)
 - [error_handlers.py:13-161](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/error_handlers.py#L13-L161)
 
@@ -157,7 +118,7 @@ API-->>FE : "Unified ApiResponse"
 **Diagram sources**
 - [apiService.ts:56-241](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/services/api/apiService.ts#L56-L241)
 - [rateLimiting.ts:210-266](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/utils/rateLimiting.ts#L210-L266)
-- [Firebase.ts:522-536](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/config/firebase.ts#L522-L536)
+- [firebase.ts:522-536](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/config/firebase.ts#L522-L536)
 - [app.py:87-186](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/app.py#L87-L186)
 
 ## Detailed Component Analysis
@@ -340,7 +301,7 @@ Firebase configuration initializes App Check and provides streaming upload utili
 ```mermaid
 sequenceDiagram
 participant FE as "Frontend"
-participant FB as "Firebase.ts"
+participant FB as "firebase.ts"
 participant API as "apiService.ts"
 participant BE as "Backend"
 FE->>FB : "initializeFirebase()"
@@ -354,11 +315,11 @@ API-->>FE : "ApiResponse"
 ```
 
 **Diagram sources**
-- [Firebase.ts:475-537](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/config/firebase.ts#L475-L537)
+- [firebase.ts:475-537](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/config/firebase.ts#L475-L537)
 - [apiService.ts:106-121](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/services/api/apiService.ts#L106-L121)
 
 **Section sources**
-- [Firebase.ts:475-537](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/config/firebase.ts#L475-L537)
+- [firebase.ts:475-537](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/config/firebase.ts#L475-L537)
 - [streamingFirebaseUpload.ts:273-431](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/services/firebase/streamingFirebaseUpload.ts#L273-L431)
 
 ### Backend Error Handling
@@ -415,7 +376,7 @@ class CustomMusicAiClient {
 ```mermaid
 graph TB
 API["apiService.ts"] --> RL["rateLimiting.ts"]
-API --> FB["Firebase.ts"]
+API --> FB["firebase.ts"]
 API --> RT["api.ts"]
 LYR["lyricsService.ts"] --> API
 LYR --> LR["lrclibService.ts"]
@@ -428,7 +389,7 @@ APP["app.py"] --> EH["error_handlers.py"]
 **Diagram sources**
 - [apiService.ts:1-407](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/services/api/apiService.ts#L1-L407)
 - [rateLimiting.ts:1-266](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/utils/rateLimiting.ts#L1-L266)
-- [Firebase.ts:1-537](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/config/firebase.ts#L1-L537)
+- [firebase.ts:1-537](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/config/firebase.ts#L1-L537)
 - [api.ts:1-158](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/config/api.ts#L1-L158)
 - [lyricsService.ts:1-197](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/services/lyrics/lyricsService.ts#L1-L197)
 - [lrclibService.ts:1-266](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/services/lyrics/lrclibService.ts#L1-L266)

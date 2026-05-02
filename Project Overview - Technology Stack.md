@@ -1,16 +1,5 @@
 # Technology Stack
 
-<!-- WIKI-CONTEXT:START -->
-## Wiki context
-**Page role:** This is a topic guide for understanding the Project Overview area: product purpose, feature tour, technology stack, architecture summary, and contributor quick start.
-
-**Use this page when:** Use it when you need to understand the Project Overview area: product purpose, feature tour, technology stack, architecture summary, and contributor quick start.
-
-**Keep in sync with:** `README.md`, `docs/README.md`, `docs/architecture/system-overview.md`, `docs/workflows/core-workflows.md`.
-
-**Related pages:** [Wiki Home](../Getting%20Started.md), [Project Overview home](Project%20Overview.md), [Architecture Overview](Architecture%20Overview.md), [Feature Showcase](Feature%20Showcase.md), [Getting Started](Getting%20Started.md), [Project Overview](Project%20Overview.md), [API Reference](../API%20Reference/API%20Reference.md), [Troubleshooting](../Troubleshooting%20and%20FAQ.md).
-<!-- WIKI-CONTEXT:END -->
-
 ## Table of Contents
 1. [Introduction](#introduction)
 2. [Project Structure](#project-structure)

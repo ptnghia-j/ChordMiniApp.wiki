@@ -1,16 +1,5 @@
 # Chord Analysis Components
 
-<!-- WIKI-CONTEXT:START -->
-## Wiki context
-**Page role:** This is a topic guide for modifying React components or understand how a visible UI surface is assembled.
-
-**Use this page when:** Use it when you need to modify React components or understand how a visible UI surface is assembled.
-
-**Keep in sync with:** `src/app/`, `src/components/`, `src/hooks/`, `src/stores/`, `src/services/`.
-
-**Related pages:** [Wiki Home](../../Getting%20Started.md), [Component Library and UI System home](Component%20Library%20and%20UI%20System.md), [Analysis Interface Components](Analysis%20Interface%20Components.md), [Chatbot Interface Component](Chatbot%20Interface%20Component.md), [Chord Playback Components](Chord%20Playback%20Components.md), [Common Components](Common%20Components.md), [Component Library and UI System](Component%20Library%20and%20UI%20System.md), [Homepage and Landing Components](Homepage%20and%20Landing%20Components.md), [API Reference](../../API%20Reference/API%20Reference.md), [Troubleshooting](../../Troubleshooting%20and%20FAQ.md).
-<!-- WIKI-CONTEXT:END -->
-
 ## Table of Contents
 1. [Introduction](#introduction)
 2. [Project Structure](#project-structure)

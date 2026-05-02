@@ -1,16 +1,5 @@
 # Context Providers and React Hooks
 
-<!-- WIKI-CONTEXT:START -->
-## Wiki context
-**Page role:** This is a topic guide for changing state ownership, derived data, or synchronization behavior in the analysis experience.
-
-**Use this page when:** Use it when you need to change state ownership, derived data, or synchronization behavior in the analysis experience.
-
-**Keep in sync with:** `src/app/`, `src/components/`, `src/hooks/`, `src/stores/`, `src/services/`.
-
-**Related pages:** [Wiki Home](../../Getting%20Started.md), [State Management and Data Flow home](State%20Management%20and%20Data%20Flow.md), [Data Flow and State Synchronization](Data%20Flow%20and%20State%20Synchronization.md), [Global State Stores](Global%20State%20Stores.md), [State Management and Data Flow](State%20Management%20and%20Data%20Flow.md), [API Reference](../../API%20Reference/API%20Reference.md), [Troubleshooting](../../Troubleshooting%20and%20FAQ.md).
-<!-- WIKI-CONTEXT:END -->
-
 ## Table of Contents
 1. [Introduction](#introduction)
 2. [Project Structure](#project-structure)

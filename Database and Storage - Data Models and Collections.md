@@ -1,16 +1,5 @@
 # Data Models and Collections
 
-<!-- WIKI-CONTEXT:START -->
-## Wiki context
-**Page role:** This is a topic guide for working with model selection, loading, inference, training, or detector behavior.
-
-**Use this page when:** Use it when you need to work with model selection, loading, inference, training, or detector behavior.
-
-**Keep in sync with:** `src/services/firebase/`, `src/config/firebase.ts`, `Firebase/`, `docs/database/`.
-
-**Related pages:** [Wiki Home](../Getting%20Started.md), [Database and Storage home](Database%20and%20Storage.md), [Database and Storage](Database%20and%20Storage.md), [Firebase Integration](Firebase%20Integration.md), [Storage Management](Storage%20Management.md), [API Reference](../API%20Reference/API%20Reference.md), [Troubleshooting](../Troubleshooting%20and%20FAQ.md).
-<!-- WIKI-CONTEXT:END -->
-
 ## Table of Contents
 1. [Introduction](#introduction)
 2. [Project Structure](#project-structure)
@@ -45,7 +34,7 @@ SegSvc["segmentationJobService.ts"]
 end
 subgraph "Firestore"
 Rules["firestore.rules"]
-Idx["Firestore.indexes.json"]
+Idx["firestore.indexes.json"]
 Trans["transcriptions"]
 Melody["melody"]
 Jobs["segmentationJobs"]
@@ -94,11 +83,11 @@ Backfill2 --> Trans
 - [segmentationJobService.ts:189-336](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/services/firebase/segmentationJobService.ts#L189-L336)
 - [route.ts:81-92](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/app/api/melody-cache/route.ts#L81-L92)
 - [sheetSageCacheClient.ts:1-17](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/services/sheetsage/sheetSageCacheClient.ts#L1-L17)
-- [Firestore.indexes.json:1-38](https://github.com/ptnghia-j/ChordMiniApp/blob/main/firebase/firestore.indexes.json#L1-L38)
+- [firestore.indexes.json:1-38](https://github.com/ptnghia-j/ChordMiniApp/blob/main/firebase/firestore.indexes.json#L1-L38)
 - [firestore.rules:124-140](https://github.com/ptnghia-j/ChordMiniApp/blob/main/firebase/firestore.rules#L124-L140)
 
 **Section sources**
-- [Firestore.indexes.json:1-38](https://github.com/ptnghia-j/ChordMiniApp/blob/main/firebase/firestore.indexes.json#L1-L38)
+- [firestore.indexes.json:1-38](https://github.com/ptnghia-j/ChordMiniApp/blob/main/firebase/firestore.indexes.json#L1-L38)
 - [firestore.rules:1-289](https://github.com/ptnghia-j/ChordMiniApp/blob/main/firebase/firestore.rules#L1-L289)
 
 ## Core Collections and Schemas
@@ -151,7 +140,7 @@ Indexes:
 - [firestoreService.ts:203-248](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/services/firebase/firestoreService.ts#L203-L248)
 - [firestoreService.ts:324-380](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/services/firebase/firestoreService.ts#L324-L380)
 - [firestoreService.ts:688-747](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/services/firebase/firestoreService.ts#L688-L747)
-- [Firestore.indexes.json:3-34](https://github.com/ptnghia-j/ChordMiniApp/blob/main/firebase/firestore.indexes.json#L3-L34)
+- [firestore.indexes.json:3-34](https://github.com/ptnghia-j/ChordMiniApp/blob/main/firebase/firestore.indexes.json#L3-L34)
 - [firestore.rules:39-50](https://github.com/ptnghia-j/ChordMiniApp/blob/main/firebase/firestore.rules#L39-L50)
 
 ### Transcription Cache
@@ -399,10 +388,10 @@ number usageCount
 ```
 
 **Diagram sources**
-- [Firestore.indexes.json:3-34](https://github.com/ptnghia-j/ChordMiniApp/blob/main/firebase/firestore.indexes.json#L3-L34)
+- [firestore.indexes.json:3-34](https://github.com/ptnghia-j/ChordMiniApp/blob/main/firebase/firestore.indexes.json#L3-L34)
 
 **Section sources**
-- [Firestore.indexes.json:1-38](https://github.com/ptnghia-j/ChordMiniApp/blob/main/firebase/firestore.indexes.json#L1-L38)
+- [firestore.indexes.json:1-38](https://github.com/ptnghia-j/ChordMiniApp/blob/main/firebase/firestore.indexes.json#L1-L38)
 
 ### Caching Policies
 - Transcriptions: SmartFirebaseCache with normalization and eviction
@@ -487,7 +476,7 @@ ADM --> ML
 ADM --> SJ
 ADM --> KEYS
 ADM --> LYR
-IDX["Firestore.indexes.json"] --> TR
+IDX["firestore.indexes.json"] --> TR
 RULE["firestore.rules"] --> TR
 RULE --> ML
 RULE --> SJ
@@ -503,14 +492,14 @@ RULE --> TRL
 - [sheetSageCacheClient.ts:1-17](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/services/sheetsage/sheetSageCacheClient.ts#L1-L17)
 - [segmentationJobService.ts:189-336](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/services/firebase/segmentationJobService.ts#L189-L336)
 - [firestoreAdminService.ts:243-312](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/services/firebase/firestoreAdminService.ts#L243-L312)
-- [Firestore.indexes.json:1-38](https://github.com/ptnghia-j/ChordMiniApp/blob/main/firebase/firestore.indexes.json#L1-L38)
+- [firestore.indexes.json:1-38](https://github.com/ptnghia-j/ChordMiniApp/blob/main/firebase/firestore.indexes.json#L1-L38)
 - [firestore.rules:124-140](https://github.com/ptnghia-j/ChordMiniApp/blob/main/firebase/firestore.rules#L124-L140)
 
 **Section sources**
 - [firestoreService.ts:250-254](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/services/firebase/firestoreService.ts#L250-L254)
 - [segmentationJobService.ts:189-336](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/services/firebase/segmentationJobService.ts#L189-L336)
 - [firestoreAdminService.ts:243-312](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/services/firebase/firestoreAdminService.ts#L243-L312)
-- [Firestore.indexes.json:1-38](https://github.com/ptnghia-j/ChordMiniApp/blob/main/firebase/firestore.indexes.json#L1-L38)
+- [firestore.indexes.json:1-38](https://github.com/ptnghia-j/ChordMiniApp/blob/main/firebase/firestore.indexes.json#L1-L38)
 - [firestore.rules:124-140](https://github.com/ptnghia-j/ChordMiniApp/blob/main/firebase/firestore.rules#L124-L140)
 
 ## Performance Considerations

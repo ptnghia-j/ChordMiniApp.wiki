@@ -1,17 +1,5 @@
 # Adding New Models
 
-<!-- WIKI-CONTEXT:START -->
-## Wiki context
-**Page role:** This is a topic guide for working with model selection, loading, inference, training, or detector behavior.
-
-**Use this page when:** Use it when you need to work with model selection, loading, inference, training, or detector behavior.
-
-**Keep in sync with:** `python_backend/models/`, `python_backend/services/detectors/`, `docs/models/ml-models-and-persistence.md`.
-**Boundary note:** Use this section for model families and training/evaluation context. Audio Processing pages explain how model output becomes product behavior.
-
-**Related pages:** [Wiki Home](../Getting%20Started.md), [Machine Learning Models home](Machine%20Learning%20Models.md), [Machine Learning Models](Machine%20Learning%20Models.md), [Model Management](Model%20Management.md), [Model Training and Evaluation](Model%20Training%20and%20Evaluation.md), [API Reference](../API%20Reference/API%20Reference.md), [Troubleshooting](../Troubleshooting%20and%20FAQ.md).
-<!-- WIKI-CONTEXT:END -->
-
 ## Introduction
 This guide explains the reusable pattern for adding a new machine learning model to ChordMiniApp. The pattern is model-agnostic: it applies to beat detectors, chord recognizers, segmentation models, melody transcription services, or future audio/text models. After the general workflow, this page includes a concrete chord-recognition example using exact files from the current codebase.
 
@@ -212,3 +200,4 @@ When adding any model, update the relevant wiki pages:
 - Machine learning model docs for model capabilities and limitations.
 - Frontend model selector docs if users can choose the model.
 - Troubleshooting docs for missing checkpoints, package errors, timeout behavior, and production availability.
+

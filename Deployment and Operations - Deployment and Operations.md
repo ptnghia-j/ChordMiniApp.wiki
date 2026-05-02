@@ -1,39 +1,5 @@
 # Deployment and Operations
 
-<!-- WIKI-CONTEXT:START -->
-## Wiki context
-**Page role:** This is a section landing for Deployment and Operations. It maps the child pages and clarifies source-of-truth boundaries.
-
-**Use this page when:** Use it first when entering this folder. It tells you which child page to read next and how this section avoids overlap with nearby sections.
-
-**Keep in sync with:** `Dockerfile`, `docker-compose.prod.yml`, `docker/`, `.env.example`, `.env.docker.example`.
-
-**Related pages:** [Wiki Home](../Getting%20Started.md), [Docker Configuration](Docker%20Configuration.md), [Operational Procedures](Operational%20Procedures.md), [Production Deployment](Production%20Deployment.md), [API Reference](../API%20Reference/API%20Reference.md), [Troubleshooting](../Troubleshooting%20and%20FAQ.md).
-<!-- WIKI-CONTEXT:END -->
-
-<!-- SECTION-GUIDE:START -->
-## Section guide
-This page is the map for the **Deployment and Operations** section. Start here when you are not sure which deeper page owns the detail you need.
-
-### Pages in this section
-| Page | Use it for |
-| --- | --- |
-| [Docker Configuration](Docker%20Configuration.md) | Configure runtime environments, containers, ports, service URLs, or production operations |
-| [Operational Procedures](Operational%20Procedures.md) | Configure runtime environments, containers, ports, service URLs, or production operations |
-| [Production Deployment](Production%20Deployment.md) | Configure runtime environments, containers, ports, service URLs, or production operations |
-
-### Reading paths
-- New contributor: start with this section guide, then read the highest-level overview page before opening implementation-specific pages.
-- Feature work: find the page that names the feature or subsystem, then follow its source references into `src/`, `python_backend/`, `SongFormer/`, or `sheetsage/`.
-- Debugging: pair the topic page with [Troubleshooting](../Troubleshooting%20and%20FAQ.md) and the relevant API or service page.
-
-### Scope boundary
-Keep this section focused on its named responsibility and link to nearby sections rather than duplicating their details.
-
-### Source-of-truth anchors
-Keep this section aligned with `Dockerfile`, `docker-compose.prod.yml`, `docker/`, `.env.example`, `.env.docker.example`.
-<!-- SECTION-GUIDE:END -->
-
 ## Table of Contents
 1. [Introduction](#introduction)
 2. [Project Structure](#project-structure)
@@ -81,7 +47,7 @@ GA_Deps[".github/workflows/dependency-update.yml"]
 end
 subgraph "Runtime Config"
 PubCfg["publicConfig.ts"]
-FBInit["Firebase.ts"]
+FBInit["firebase.ts"]
 end
 FE_Docker --> FE_ComposeDev
 FE_Docker --> FE_ComposeProd
@@ -120,7 +86,7 @@ FBInit --> FE_Docker
 - Backend Dockerfile: Multi-stage build for Python 3.10 slim, system dependencies for ML, virtual environment, pre-downloaded Spleeter models, health check, and Gunicorn runtime.
 - Docker Compose: Local dev/stage/prod orchestration with environment variables, health checks, and optional Redis for rate limiting.
 - Runtime configuration: Client-side publicConfig.ts loads NEXT_PUBLIC_* variables from /api/config at runtime, supporting Docker “build once, run anywhere.”
-- Firebase integration: Firebase.ts initializes Firebase with runtime config and robust anonymous auth with retry logic and cold-start handling.
+- Firebase integration: firebase.ts initializes Firebase with runtime config and robust anonymous auth with retry logic and cold-start handling.
 
 **Section sources**
 - [Dockerfile:1-87](https://github.com/ptnghia-j/ChordMiniApp/blob/main/Dockerfile#L1-L87)
@@ -239,7 +205,7 @@ FP --> BP
 - publicConfig.ts:
   - Loads NEXT_PUBLIC_* variables from /api/config at runtime (client) or process.env (server).
   - Provides caching and fallback mechanisms.
-- Firebase.ts:
+- firebase.ts:
   - Initializes Firebase with runtime config, sets up App Check (reCAPTCHA v3), anonymous auth with retry/backoff, and cold-start resilience.
 
 ```mermaid
@@ -339,7 +305,7 @@ GH->>Rel : create release with notes + assets
 - Staging/Production:
   - docker-compose.prod.yml uses pre-built images and environment variables for configuration.
 - Runtime configuration:
-  - publicConfig.ts loads NEXT_PUBLIC_* from /api/config; Firebase.ts initializes with runtime config.
+  - publicConfig.ts loads NEXT_PUBLIC_* from /api/config; firebase.ts initializes with runtime config.
 
 **Section sources**
 - [docker/docker-compose.dev.yml:1-116](https://github.com/ptnghia-j/ChordMiniApp/blob/main/docker/docker-compose.dev.yml#L1-L116)
@@ -375,7 +341,7 @@ GH->>Rel : create release with notes + assets
 - Backend dependencies:
   - Flask stack, Gunicorn, librosa/tensorflow/torch, spleeter, yt-dlp, and pinned versions for stability.
 - Runtime configuration:
-  - publicConfig.ts and Firebase.ts decouple build-time and runtime configuration.
+  - publicConfig.ts and firebase.ts decouple build-time and runtime configuration.
 
 ```mermaid
 graph TB
@@ -385,7 +351,7 @@ BE["Backend Image"] --> Flask["Flask + Gunicorn"]
 BE --> ML["TensorFlow + Torch + librosa"]
 BE --> Audio["Spleeter + yt-dlp"]
 FE --> API["/api/config (publicConfig.ts)"]
-API --> FB["Firebase Config (Firebase.ts)"]
+API --> FB["Firebase Config (firebase.ts)"]
 ```
 
 **Diagram sources**
@@ -440,7 +406,7 @@ ChordMiniApp’s deployment and operations rely on robust multi-stage Docker bui
 - Backend (compose):
   - FLASK_ENV, FLASK_DEBUG, PYTHONUNBUFFERED, PYTHONDONTWRITEBYTECODE, DEFAULT_BEAT_MODEL, DEFAULT_CHORD_MODEL, MAX_CONTENT_LENGTH, UPLOAD_TIMEOUT.
 - Runtime config:
-  - publicConfig.ts loads NEXT_PUBLIC_* from /api/config; Firebase.ts initializes with runtime config.
+  - publicConfig.ts loads NEXT_PUBLIC_* from /api/config; firebase.ts initializes with runtime config.
 
 **Section sources**
 - [docker/docker-compose.yml:17-49](https://github.com/ptnghia-j/ChordMiniApp/blob/main/docker/docker-compose.yml#L17-L49)

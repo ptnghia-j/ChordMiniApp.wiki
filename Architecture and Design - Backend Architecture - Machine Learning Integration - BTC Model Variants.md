@@ -1,16 +1,5 @@
 # BTC Model Variants
 
-<!-- WIKI-CONTEXT:START -->
-## Wiki context
-**Page role:** This is a topic guide for understanding ownership boundaries, dependencies, and design choices before changing implementation.
-
-**Use this page when:** Use it when you need to understand ownership boundaries, dependencies, and design choices before changing implementation.
-
-**Keep in sync with:** `docs/architecture/system-overview.md`, `docs/architecture/runtime-and-deployment.md`, `src/app/api/`, `python_backend/app_factory.py`, `python_backend/blueprints/`, `python_backend/services/`.
-
-**Related pages:** [Wiki Home](../../../Getting%20Started.md), [Machine Learning Integration home](Machine%20Learning%20Integration.md), [Beat-Transformer Model](Beat-Transformer%20Model.md), [Chord-CNN-LSTM Model](Chord-CNN-LSTM%20Model.md), [Machine Learning Integration](Machine%20Learning%20Integration.md), [Model Loading and Initialization](Model%20Loading%20and%20Initialization.md), [API Reference](../../../API%20Reference/API%20Reference.md), [Troubleshooting](../../../Troubleshooting%20and%20FAQ.md).
-<!-- WIKI-CONTEXT:END -->
-
 ## Table of Contents
 1. [Introduction](#introduction)
 2. [Project Structure](#project-structure)

@@ -1,40 +1,5 @@
 # Song Segmentation
 
-<!-- WIKI-CONTEXT:START -->
-## Wiki context
-**Page role:** This is a section landing for Song Segmentation. It maps the child pages and clarifies source-of-truth boundaries.
-
-**Use this page when:** Use it first when entering this folder. It tells you which child page to read next and how this section avoids overlap with nearby sections.
-
-**Keep in sync with:** `SongFormer/`, `sheetsage/`, `src/app/api/segmentation/`, `src/app/api/transcribe-sheetsage/route.ts`, `python_backend/blueprints/songformer/`.
-**Boundary note:** Use this section for optional or evolving systems. Production-critical setup still belongs in Deployment and Operations.
-
-**Related pages:** [Wiki Home](../../Getting%20Started.md), [Experimental Features home](../Experimental%20Features.md), [Job Management](Job%20Management.md), [Segmentation Algorithm](Segmentation%20Algorithm.md), [SongFormer Integration](SongFormer%20Integration.md), [API Reference](../../API%20Reference/API%20Reference.md), [Troubleshooting](../../Troubleshooting%20and%20FAQ.md).
-<!-- WIKI-CONTEXT:END -->
-
-<!-- SECTION-GUIDE:START -->
-## Section guide
-This page is the map for the **Song Segmentation** section. Start here when you are not sure which deeper page owns the detail you need.
-
-### Pages in this section
-| Page | Use it for |
-| --- | --- |
-| [Job Management](Job%20Management.md) | Understand the experimental features area: optional and evolving capabilities such as SongFormer segmentation and Sheet Sage melody transcription |
-| [Segmentation Algorithm](Segmentation%20Algorithm.md) | Understand the experimental features area: optional and evolving capabilities such as SongFormer segmentation and Sheet Sage melody transcription |
-| [SongFormer Integration](SongFormer%20Integration.md) | Understand the experimental features area: optional and evolving capabilities such as SongFormer segmentation and Sheet Sage melody transcription |
-
-### Reading paths
-- New contributor: start with this section guide, then read the highest-level overview page before opening implementation-specific pages.
-- Feature work: find the page that names the feature or subsystem, then follow its source references into `src/`, `python_backend/`, `SongFormer/`, or `sheetsage/`.
-- Debugging: pair the topic page with [Troubleshooting](../../Troubleshooting%20and%20FAQ.md) and the relevant API or service page.
-
-### Scope boundary
-Use this section for optional or evolving systems. Production-critical setup still belongs in Deployment and Operations.
-
-### Source-of-truth anchors
-Keep this section aligned with `SongFormer/`, `sheetsage/`, `src/app/api/segmentation/`, `src/app/api/transcribe-sheetsage/route.ts`, `python_backend/blueprints/songformer/`.
-<!-- SECTION-GUIDE:END -->
-
 ## Table of Contents
 1. [Introduction](#introduction)
 2. [Project Structure](#project-structure)

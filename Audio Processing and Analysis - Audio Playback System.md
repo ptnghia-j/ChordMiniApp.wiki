@@ -1,16 +1,5 @@
 # Audio Playback System
 
-<!-- WIKI-CONTEXT:START -->
-## Wiki context
-**Page role:** This is a topic guide for changing audio playback, chord playback, metronome, pitch shift, or timing behavior.
-
-**Use this page when:** Use it when you need to change audio playback, chord playback, metronome, pitch shift, or timing behavior.
-
-**Keep in sync with:** `src/services/audio/`, `src/hooks/audio/`, `python_backend/services/audio/`, `src/utils/chordSynchronization.ts`.
-
-**Related pages:** [Wiki Home](../Getting%20Started.md), [Audio Processing and Analysis home](Audio%20Processing%20and%20Analysis.md), [Audio Pipeline](Audio%20Pipeline.md), [Audio Processing and Analysis](Audio%20Processing%20and%20Analysis.md), [Real-time Audio Analysis](Real-time%20Audio%20Analysis.md), [YouTube Integration](YouTube%20Integration.md), [API Reference](../API%20Reference/API%20Reference.md), [Troubleshooting](../Troubleshooting%20and%20FAQ.md).
-<!-- WIKI-CONTEXT:END -->
-
 ## Update Summary
 **Changes Made**
 - Updated synchronization architecture to reflect the new unified master clock system with enhanced scrub detection
@@ -250,7 +239,7 @@ participant Store as PlaybackStore
 participant YouTube as YouTube Player
 UI->>Hook : Toggle Pitch Shift
 Hook->>Service : initializePitchShift()
-Service->>Service : loadAudio(FirebaseAudioUrl)
+Service->>Service : loadAudio(firebaseAudioUrl)
 Service->>Service : setPitch(semitones)
 Service->>Service : setPlaybackRate(rate)
 Hook->>Master : setReAnchorListener()

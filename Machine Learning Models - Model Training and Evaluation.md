@@ -1,17 +1,5 @@
 # Model Training and Evaluation
 
-<!-- WIKI-CONTEXT:START -->
-## Wiki context
-**Page role:** This is a topic guide for working with model selection, loading, inference, training, or detector behavior.
-
-**Use this page when:** Use it when you need to work with model selection, loading, inference, training, or detector behavior.
-
-**Keep in sync with:** `python_backend/models/`, `python_backend/services/detectors/`, `docs/models/ml-models-and-persistence.md`.
-**Boundary note:** Use this section for model families and training/evaluation context. Audio Processing pages explain how model output becomes product behavior.
-
-**Related pages:** [Wiki Home](../Getting%20Started.md), [Machine Learning Models home](Machine%20Learning%20Models.md), [Adding New Models](Adding%20New%20Models.md), [Machine Learning Models](Machine%20Learning%20Models.md), [Model Management](Model%20Management.md), [API Reference](../API%20Reference/API%20Reference.md), [Troubleshooting](../Troubleshooting%20and%20FAQ.md).
-<!-- WIKI-CONTEXT:END -->
-
 ## Table of Contents
 1. [Introduction](#introduction)
 2. [Project Structure](#project-structure)
@@ -62,7 +50,7 @@ CV --> CCL
 - [chordnet_ismir_naive.py:1-120](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/models/Chord-CNN-LSTM/chordnet_ismir_naive.py#L1-L120)
 
 **Section sources**
-- [README.md:1-1](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/models/ChordMini/README.md#L1-L1)
+- [README.md:1-1](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/models/ChordMini/README.MD#L1-L1)
 - [README.md:1-75](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/models/Beat-Transformer/README.md#L1-L75)
 - [README.md:1-64](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/models/Chord-CNN-LSTM/README.MD#L1-L64)
 

@@ -1,17 +1,5 @@
 # Flask Application Architecture
 
-<!-- WIKI-CONTEXT:START -->
-## Wiki context
-**Page role:** This is a topic guide for understanding ownership boundaries, dependencies, and design choices before changing implementation.
-
-**Use this page when:** Use it when you need to understand ownership boundaries, dependencies, and design choices before changing implementation.
-
-**Keep in sync with:** `python_backend/app_factory.py`, `python_backend/blueprints/`, `python_backend/services/`, `docs/api/flask-backend.md`.
-**Boundary note:** Use this section for Python runtime behavior. Architecture and Design keeps the cross-system picture; API Reference keeps route contracts.
-
-**Related pages:** [Wiki Home](../Getting%20Started.md), [Backend Services home](Backend%20Services.md), [Backend Services](Backend%20Services.md), [External Integrations](External%20Integrations.md), [API Reference](../API%20Reference/API%20Reference.md), [Troubleshooting](../Troubleshooting%20and%20FAQ.md).
-<!-- WIKI-CONTEXT:END -->
-
 ## Table of Contents
 1. [Introduction](#introduction)
 2. [Project Structure](#project-structure)
@@ -35,7 +23,7 @@ The Python backend is organized around a modular Flask application:
 - Error handling: error_handlers.py
 - Compatibility patches: compat/ subpackage
 - Utilities: utils/ (import_utils.py, logging.py)
-- Blueprints: blueprints/ (beats/, chords/, docs/, health/, lyrics/, SongFormer/, debug/)
+- Blueprints: blueprints/ (beats/, chords/, docs/, health/, lyrics/, songformer/, debug/)
 
 ```mermaid
 graph TB
@@ -90,7 +78,7 @@ The application follows a layered architecture:
 - Bootstrap layer: Loads environment variables, applies compatibility patches, and creates the app via the factory.
 - Configuration layer: Selects environment-specific configuration and sets Flask app.config.
 - Extension layer: Initializes CORS, rate limiting, and logging.
-- Routing layer: Blueprints encapsulate feature domains (beats, chords, lyrics, docs, health, SongFormer, debug).
+- Routing layer: Blueprints encapsulate feature domains (beats, chords, lyrics, docs, health, songformer, debug).
 - Services layer: A simple dependency container holds service instances lazily initialized at runtime.
 - Error handling layer: Centralized handlers for HTTP and application-specific exceptions.
 
@@ -234,7 +222,7 @@ class Config {
 +str AUDIO_DIR
 +str LOG_LEVEL
 +str LOG_FORMAT
-+get_CORS_origins() str[]
++get_cors_origins() str[]
 +get_rate_limit(endpoint_type) str
 }
 class DevelopmentConfig {
@@ -274,7 +262,7 @@ The extensions module initializes:
 ```mermaid
 flowchart TD
 Start(["init_extensions(app, config)"]) --> Log["init_logging(app, config)"]
-Log --> Cors["init_CORS(app, config)"]
+Log --> Cors["init_cors(app, config)"]
 Cors --> Limiter["init_limiter(app, config)"]
 Limiter --> Done(["Extensions ready"])
 ```
@@ -386,8 +374,8 @@ Fallback --> End
 
 ### Blueprints and Routes
 Key routes demonstrate rate limiting, validation, and service orchestration:
-- Beats routes: detect-beats, detect-beats-Firebase, model-info, and model availability tests
-- Chords routes: recognize-chords, recognize-chords-Firebase, model-info, and model availability tests
+- Beats routes: detect-beats, detect-beats-firebase, model-info, and model availability tests
+- Chords routes: recognize-chords, recognize-chords-firebase, model-info, and model availability tests
 
 Both sets of routes:
 - Use limiter limits from configuration

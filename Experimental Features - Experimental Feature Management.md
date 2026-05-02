@@ -1,17 +1,5 @@
 # Experimental Feature Management
 
-<!-- WIKI-CONTEXT:START -->
-## Wiki context
-**Page role:** This is a topic guide for understanding the Experimental Features area: optional and evolving capabilities such as SongFormer segmentation and Sheet Sage melody transcription.
-
-**Use this page when:** Use it when you need to understand the Experimental Features area: optional and evolving capabilities such as SongFormer segmentation and Sheet Sage melody transcription.
-
-**Keep in sync with:** `SongFormer/`, `sheetsage/`, `src/app/api/segmentation/`, `src/app/api/transcribe-sheetsage/route.ts`.
-**Boundary note:** Use this section for optional or evolving systems. Production-critical setup still belongs in Deployment and Operations.
-
-**Related pages:** [Wiki Home](../Getting%20Started.md), [Experimental Features home](Experimental%20Features.md), [Experimental Features](Experimental%20Features.md), [API Reference](../API%20Reference/API%20Reference.md), [Troubleshooting](../Troubleshooting%20and%20FAQ.md).
-<!-- WIKI-CONTEXT:END -->
-
 ## Table of Contents
 1. [Introduction](#introduction)
 2. [Project Structure](#project-structure)
@@ -42,7 +30,7 @@ PC["publicConfig.ts<br/>Runtime Config Loader"]
 CFGAPI["/api/config<br/>GET route.ts"]
 PM["performanceMonitor.ts<br/>Metrics Collector"]
 PMX["PerformanceMonitor.tsx<br/>Core Web Vitals"]
-ERR["CORSErrorSuppression.ts<br/>Noise Filtering"]
+ERR["corsErrorSuppression.ts<br/>Noise Filtering"]
 UI["ProcessingBanners.tsx<br/>User Feedback"]
 TT["AppTooltip.tsx<br/>UX Guidance"]
 end
@@ -76,7 +64,7 @@ DEP2 --> CFGAPI
 - [route.ts:1-100](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/app/api/config/route.ts#L1-L100)
 - [performanceMonitor.ts:141-312](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/services/performance/performanceMonitor.ts#L141-L312)
 - [PerformanceMonitor.tsx:1-89](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/components/layout/PerformanceMonitor.tsx#L1-L89)
-- [CORSErrorSuppression.ts:74-138](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/utils/corsErrorSuppression.ts#L74-L138)
+- [corsErrorSuppression.ts:74-138](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/utils/corsErrorSuppression.ts#L74-L138)
 - [ProcessingBanners.tsx:1-104](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/components/analysis/ProcessingBanners.tsx#L1-L104)
 - [AppTooltip.tsx:1-43](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/components/common/AppTooltip.tsx#L1-L43)
 - [rateLimiting.ts:56-115](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/utils/rateLimiting.ts#L56-L115)
@@ -102,7 +90,7 @@ DEP2 --> CFGAPI
 - [route.ts:29-80](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/app/api/config/route.ts#L29-L80)
 - [performanceMonitor.ts:158-200](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/services/performance/performanceMonitor.ts#L158-L200)
 - [PerformanceMonitor.tsx:17-89](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/components/layout/PerformanceMonitor.tsx#L17-L89)
-- [CORSErrorSuppression.ts:108-138](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/utils/corsErrorSuppression.ts#L108-L138)
+- [corsErrorSuppression.ts:108-138](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/utils/corsErrorSuppression.ts#L108-L138)
 - [ProcessingBanners.tsx:46-100](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/components/analysis/ProcessingBanners.tsx#L46-L100)
 - [rateLimiting.ts:59-115](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/utils/rateLimiting.ts#L59-L115)
 - [environmentUtils.ts:63-84](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/utils/environmentUtils.ts#L63-L84)
@@ -255,14 +243,14 @@ Fallback --> Done
 
 **Diagram sources**
 - [publicConfig.ts:97-105](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/config/publicConfig.ts#L97-L105)
-- [CORSErrorSuppression.ts:108-138](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/utils/corsErrorSuppression.ts#L108-L138)
+- [corsErrorSuppression.ts:108-138](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/utils/corsErrorSuppression.ts#L108-L138)
 - [rateLimiting.ts:78-100](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/utils/rateLimiting.ts#L78-L100)
 - [environmentUtils.ts:63-84](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/utils/environmentUtils.ts#L63-L84)
 - [segmentationAsyncService.ts:87-99](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/services/api/segmentationAsyncService.ts#L87-L99)
 
 **Section sources**
 - [publicConfig.ts:97-105](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/config/publicConfig.ts#L97-L105)
-- [CORSErrorSuppression.ts:74-138](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/utils/corsErrorSuppression.ts#L74-L138)
+- [corsErrorSuppression.ts:74-138](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/utils/corsErrorSuppression.ts#L74-L138)
 - [rateLimiting.ts:56-115](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/utils/rateLimiting.ts#L56-L115)
 - [environmentUtils.ts:60-84](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/utils/environmentUtils.ts#L60-L84)
 - [segmentationAsyncService.ts:87-118](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/services/api/segmentationAsyncService.ts#L87-L118)

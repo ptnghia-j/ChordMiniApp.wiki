@@ -1,188 +1,401 @@
 # Architecture and Design
 
-<!-- WIKI-CONTEXT:START -->
-## Wiki context
-**Page role:** This is a section landing for Architecture and Design. It maps the child pages and clarifies source-of-truth boundaries.
+## Table of Contents
+1. [Introduction](#introduction)
+2. [Project Structure](#project-structure)
+3. [Core Components](#core-components)
+4. [Architecture Overview](#architecture-overview)
+5. [Detailed Component Analysis](#detailed-component-analysis)
+6. [Dependency Analysis](#dependency-analysis)
+7. [Performance Considerations](#performance-considerations)
+8. [Troubleshooting Guide](#troubleshooting-guide)
+9. [Conclusion](#conclusion)
+10. [Appendices](#appendices)
 
-**Use this page when:** Use it first when entering this folder. It tells you which child page to read next and how this section avoids overlap with nearby sections.
+## Introduction
+This document describes the ChordMiniApp system architecture, focusing on the separation between the Next.js frontend and the Python Flask backend, the microservices-style organization of machine learning capabilities, and the technology stack. It explains how the frontend communicates with backend services, how the backend orchestrates ML model inference, and how infrastructure and deployment topologies are organized. Cross-cutting concerns such as security, monitoring, and performance optimization are addressed, along with practical troubleshooting guidance.
 
-**Keep in sync with:** `docs/architecture/system-overview.md`, `docs/architecture/runtime-and-deployment.md`, `src/app/api/`, `python_backend/app_factory.py`.
-**Boundary note:** Use this section for explanations and design tradeoffs. Use API Reference for exact endpoints and Frontend Application or Backend Services for implementation ownership.
-
-**Related pages:** [Wiki Home](../Getting%20Started.md), [Deployment Architecture](Deployment%20Architecture.md), [API Reference](../API%20Reference/API%20Reference.md), [Troubleshooting](../Troubleshooting%20and%20FAQ.md).
-<!-- WIKI-CONTEXT:END -->
-
-<!-- SECTION-GUIDE:START -->
-## Section guide
-This page is the map for the **Architecture and Design** section. Start here when you are not sure which deeper page owns the detail you need.
-
-### Pages in this section
-| Page | Use it for |
-| --- | --- |
-| [Backend Architecture/Backend Architecture](Backend%20Architecture/Backend%20Architecture.md) | Section map for backend architecture, with links to deeper pages and source-of-truth boundaries |
-| [Backend Architecture/Blueprint Organization/Audio Blueprint](Backend%20Architecture/Blueprint%20Organization/Audio%20Blueprint.md) | Understand route ownership, validators, request handling, and service handoff for this backend blueprint |
-| [Backend Architecture/Blueprint Organization/Beats Blueprint](Backend%20Architecture/Blueprint%20Organization/Beats%20Blueprint.md) | Understand route ownership, validators, request handling, and service handoff for this backend blueprint |
-| [Backend Architecture/Blueprint Organization/Blueprint Organization](Backend%20Architecture/Blueprint%20Organization/Blueprint%20Organization.md) | Section map for blueprint organization, with links to deeper pages and source-of-truth boundaries |
-| [Backend Architecture/Blueprint Organization/Chords Blueprint](Backend%20Architecture/Blueprint%20Organization/Chords%20Blueprint.md) | Understand route ownership, validators, request handling, and service handoff for this backend blueprint |
-| [Backend Architecture/Blueprint Organization/Docs Blueprint](Backend%20Architecture/Blueprint%20Organization/Docs%20Blueprint.md) | Understand route ownership, validators, request handling, and service handoff for this backend blueprint |
-| [Backend Architecture/Blueprint Organization/Health Blueprint](Backend%20Architecture/Blueprint%20Organization/Health%20Blueprint.md) | Understand route ownership, validators, request handling, and service handoff for this backend blueprint |
-| [Backend Architecture/Blueprint Organization/Lyrics Blueprint](Backend%20Architecture/Blueprint%20Organization/Lyrics%20Blueprint.md) | Understand route ownership, validators, request handling, and service handoff for this backend blueprint |
-| [Backend Architecture/Blueprint Organization/YouTube Blueprint](Backend%20Architecture/Blueprint%20Organization/YouTube%20Blueprint.md) | Understand route ownership, validators, request handling, and service handoff for this backend blueprint |
-| [Backend Architecture/Error Handling and Logging](Backend%20Architecture/Error%20Handling%20and%20Logging.md) | Understand ownership boundaries, dependencies, and design choices before changing implementation |
-| [Backend Architecture/Flask Application Factory](Backend%20Architecture/Flask%20Application%20Factory.md) | Understand ownership boundaries, dependencies, and design choices before changing implementation |
-| [Backend Architecture/Machine Learning Integration/BTC Model Variants](Backend%20Architecture/Machine%20Learning%20Integration/BTC%20Model%20Variants.md) | Understand ownership boundaries, dependencies, and design choices before changing implementation |
-| [Backend Architecture/Machine Learning Integration/Beat-Transformer Model](Backend%20Architecture/Machine%20Learning%20Integration/Beat-Transformer%20Model.md) | Understand ownership boundaries, dependencies, and design choices before changing implementation |
-| [Backend Architecture/Machine Learning Integration/Chord-CNN-LSTM Model](Backend%20Architecture/Machine%20Learning%20Integration/Chord-CNN-LSTM%20Model.md) | Understand ownership boundaries, dependencies, and design choices before changing implementation |
-| [Backend Architecture/Machine Learning Integration/Machine Learning Integration](Backend%20Architecture/Machine%20Learning%20Integration/Machine%20Learning%20Integration.md) | Section map for machine learning integration, with links to deeper pages and source-of-truth boundaries |
-| [Backend Architecture/Machine Learning Integration/Model Loading and Initialization](Backend%20Architecture/Machine%20Learning%20Integration/Model%20Loading%20and%20Initialization.md) | Understand ownership boundaries, dependencies, and design choices before changing implementation |
-| [Backend Architecture/Service Layer Architecture/Audio Processing Services](Backend%20Architecture/Service%20Layer%20Architecture/Audio%20Processing%20Services.md) | Understand ownership boundaries, dependencies, and design choices before changing implementation |
-| [Backend Architecture/Service Layer Architecture/Detector Services](Backend%20Architecture/Service%20Layer%20Architecture/Detector%20Services.md) | Understand ownership boundaries, dependencies, and design choices before changing implementation |
-| [Backend Architecture/Service Layer Architecture/Lyrics Synchronization Services](Backend%20Architecture/Service%20Layer%20Architecture/Lyrics%20Synchronization%20Services.md) | Understand ownership boundaries, dependencies, and design choices before changing implementation |
-| [Backend Architecture/Service Layer Architecture/Service Layer Architecture](Backend%20Architecture/Service%20Layer%20Architecture/Service%20Layer%20Architecture.md) | Section map for service layer architecture, with links to deeper pages and source-of-truth boundaries |
-| [Backend Architecture/Service Layer Architecture/YouTube Integration Services](Backend%20Architecture/Service%20Layer%20Architecture/YouTube%20Integration%20Services.md) | Understand ownership boundaries, dependencies, and design choices before changing implementation |
-| [Deployment Architecture](Deployment%20Architecture.md) | Understand ownership boundaries, dependencies, and design choices before changing implementation |
-| [Frontend Architecture/App Router Configuration](Frontend%20Architecture/App%20Router%20Configuration.md) | Understand ownership boundaries, dependencies, and design choices before changing implementation |
-| [Frontend Architecture/Component Architecture](Frontend%20Architecture/Component%20Architecture.md) | Understand ownership boundaries, dependencies, and design choices before changing implementation |
-| [Frontend Architecture/Frontend Architecture](Frontend%20Architecture/Frontend%20Architecture.md) | Section map for frontend architecture, with links to deeper pages and source-of-truth boundaries |
-| [Frontend Architecture/Performance Optimization](Frontend%20Architecture/Performance%20Optimization.md) | Understand ownership boundaries, dependencies, and design choices before changing implementation |
-| [Frontend Architecture/State Management](Frontend%20Architecture/State%20Management.md) | Understand ownership boundaries, dependencies, and design choices before changing implementation |
-| [Frontend Architecture/TypeScript Configuration](Frontend%20Architecture/TypeScript%20Configuration.md) | Understand ownership boundaries, dependencies, and design choices before changing implementation |
-
-### Reading paths
-- New contributor: start with this section guide, then read the highest-level overview page before opening implementation-specific pages.
-- Feature work: find the page that names the feature or subsystem, then follow its source references into `src/`, `python_backend/`, `SongFormer/`, or `sheetsage/`.
-- Debugging: pair the topic page with [Troubleshooting](../Troubleshooting%20and%20FAQ.md) and the relevant API or service page.
-
-### Scope boundary
-Use this section for explanations and design tradeoffs. Use API Reference for exact endpoints and Frontend Application or Backend Services for implementation ownership.
-
-### Source-of-truth anchors
-Keep this section aligned with `docs/architecture/system-overview.md`, `docs/architecture/runtime-and-deployment.md`, `src/app/api/`, `python_backend/app_factory.py`.
-<!-- SECTION-GUIDE:END -->
-
-ChordMiniApp is a layered system with a browser UI, a Next.js BFF/API layer, a Python backend for heavier audio processing, and Firebase-backed persistence.
-
-## High-level system layout
+## Project Structure
+ChordMiniApp follows a clear separation of concerns:
+- Frontend: Next.js application under src/, responsible for UI, user interactions, and API orchestration.
+- Backend: Python Flask application under python_backend/, exposing REST endpoints and orchestrating ML services.
+- Infrastructure: Docker Compose configurations for local and development environments; Redis for rate limiting; Firebase for identity and storage.
 
 ```mermaid
-flowchart LR
-    A[Browser UI] --> B[Next.js App Router]
-    B --> C[Next.js API routes]
-    C --> D[Flask backend]
-    C --> E[Gemini / Music.AI / YouTube providers]
-    B --> F[Firebase Firestore + Storage]
-    D --> G[Beat, chord, lyrics, SongFormer services]
+graph TB
+subgraph "Frontend (Next.js)"
+FE_API["apiService.ts<br/>Client API layer"]
+FE_FB["firebase.ts<br/>Firebase client"]
+FE_CFG["serverBackend.ts<br/>Runtime backend URLs"]
+end
+subgraph "Backend (Flask)"
+APP["app.py<br/>Application entry"]
+FACT["app_factory.py<br/>Application factory"]
+EXT["extensions.py<br/>CORS/Limiter"]
+CFG["config.py<br/>Config classes"]
+BP_BEATS["blueprints/beats/routes.py"]
+BP_CHORDS["blueprints/chords/routes.py"]
+BP_LYRICS["blueprints/lyrics/routes.py"]
+SVC_BEAT["services/audio/beat_detection_service.py"]
+SVC_CHORD["services/audio/chord_recognition_service.py"]
+end
+subgraph "Infrastructure"
+DC["docker-compose.yml"]
+DCDEV["docker-compose.dev.yml"]
+REDIS["Redis (rate limiting)"]
+FIRE["Firebase (Auth/Storage/Firestore)"]
+end
+FE_API --> APP
+FE_CFG --> FE_API
+FE_FB --> FIRE
+APP --> EXT
+APP --> CFG
+APP --> FACT
+FACT --> BP_BEATS
+FACT --> BP_CHORDS
+FACT --> BP_LYRICS
+BP_BEATS --> SVC_BEAT
+BP_CHORDS --> SVC_CHORD
+SVC_BEAT --> REDIS
+SVC_CHORD --> REDIS
+DCDEV --> APP
+DC --> APP
 ```
 
-## Major layers
+**Diagram sources**
+- [app.py:180-186](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/app.py#L180-L186)
+- [app_factory.py:27-65](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/app_factory.py#L27-L65)
+- [extensions.py:81-93](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/extensions.py#L81-L93)
+- [config.py:195-215](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/config.py#L195-L215)
+- [routes.py (beats):40-120](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/blueprints/beats/routes.py#L40-L120)
+- [routes.py (chords):43-143](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/blueprints/chords/routes.py#L43-L143)
+- [routes.py (lyrics):22-72](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/blueprints/lyrics/routes.py#L22-L72)
+- [beat_detection_service.py:20-100](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/services/audio/beat_detection_service.py#L20-L100)
+- [chord_recognition_service.py:25-106](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/services/audio/chord_recognition_service.py#L25-L106)
+- [docker-compose.yml:10-115](https://github.com/ptnghia-j/ChordMiniApp/blob/main/docker/docker-compose.yml#L10-L115)
+- [docker-compose.dev.yml:6-116](https://github.com/ptnghia-j/ChordMiniApp/blob/main/docker/docker-compose.dev.yml#L6-L116)
 
-### 1. Next.js UI layer
+**Section sources**
+- [docker-compose.yml:10-115](https://github.com/ptnghia-j/ChordMiniApp/blob/main/docker/docker-compose.yml#L10-L115)
+- [docker-compose.dev.yml:6-116](https://github.com/ptnghia-j/ChordMiniApp/blob/main/docker/docker-compose.dev.yml#L6-L116)
 
-The UI lives under `src/app` and `src/components`.
+## Core Components
+- Frontend API Layer: The Next.js frontend uses a typed API service to communicate with backend endpoints, applying client-side rate limiting and robust error handling. It also integrates Firebase for authentication and App Check tokens for request attestation.
+- Backend Application Factory: The Flask application is bootstrapped via an application factory that initializes extensions, registers blueprints, and constructs a simple service container for ML services.
+- Microservices-style Blueprints: The backend organizes endpoints into focused blueprints (beats, chords, lyrics, docs, health, debug), each encapsulating domain-specific routes and validators.
+- ML Services: Dedicated services orchestrate model selection, file size policies, and inference across multiple ML models (Beat-Transformer, Madmom, Librosa, Chord-CNN-LSTM, BTC variants).
+- Infrastructure: Docker Compose defines multi-container environments for local development and production-like setups, with optional Redis for rate limiting.
 
-Important entry points:
+**Section sources**
+- [apiService.ts:29-407](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/services/api/apiService.ts#L29-L407)
+- [firebase.ts:400-464](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/config/firebase.ts#L400-L464)
+- [app_factory.py:27-65](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/app_factory.py#L27-L65)
+- [extensions.py:81-93](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/extensions.py#L81-L93)
+- [routes.py (beats):40-120](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/blueprints/beats/routes.py#L40-L120)
+- [routes.py (chords):43-143](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/blueprints/chords/routes.py#L43-L143)
+- [routes.py (lyrics):22-72](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/blueprints/lyrics/routes.py#L22-L72)
+- [beat_detection_service.py:20-100](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/services/audio/beat_detection_service.py#L20-L100)
+- [chord_recognition_service.py:25-106](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/services/audio/chord_recognition_service.py#L25-L106)
 
-- `src/app/page.tsx` — homepage / search entry
-- `src/app/analyze/[videoId]/page.tsx` — core analysis experience
-- `src/app/settings/page.tsx` — key / service configuration UI
-- `src/app/providers.tsx` — app-wide provider registration
+## Architecture Overview
+The system follows a client-server architecture:
+- The Next.js frontend renders the UI and manages user interactions. It delegates ML-heavy tasks to backend services via REST endpoints.
+- The Flask backend exposes domain-specific endpoints behind blueprints, applies rate limiting, and coordinates ML inference through dedicated services.
+- Firebase provides identity, storage, and Firestore access for the frontend, while App Check tokens are attached to backend-to-backend requests for attestation.
 
-### 2. Next.js API layer
+```mermaid
+graph TB
+Browser["Browser (Next.js App)"]
+API["apiService.ts"]
+FB["firebase.ts"]
+BFF["Flask App (app.py)"]
+EXT["Extensions (CORS/Limiter)"]
+CFG["Config (config.py)"]
+FAC["App Factory (app_factory.py)"]
+BP_BEAT["Beats Blueprint"]
+BP_CHORD["Chords Blueprint"]
+BP_LYRIC["Lyrics Blueprint"]
+SVC_BEAT["Beat Detection Service"]
+SVC_CHORD["Chord Recognition Service"]
+Browser --> API
+API --> BFF
+Browser --> FB
+BFF --> EXT
+BFF --> CFG
+BFF --> FAC
+FAC --> BP_BEAT
+FAC --> BP_CHORD
+FAC --> BP_LYRIC
+BP_BEAT --> SVC_BEAT
+BP_CHORD --> SVC_CHORD
+```
 
-`src/app/api` acts as a backend-for-frontend layer.
+**Diagram sources**
+- [apiService.ts:29-407](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/services/api/apiService.ts#L29-L407)
+- [firebase.ts:400-464](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/config/firebase.ts#L400-L464)
+- [app.py:180-186](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/app.py#L180-L186)
+- [extensions.py:81-93](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/extensions.py#L81-L93)
+- [config.py:195-215](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/config.py#L195-L215)
+- [app_factory.py:27-65](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/app_factory.py#L27-L65)
+- [routes.py (beats):40-120](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/blueprints/beats/routes.py#L40-L120)
+- [routes.py (chords):43-143](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/blueprints/chords/routes.py#L43-L143)
+- [routes.py (lyrics):22-72](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/blueprints/lyrics/routes.py#L22-L72)
+- [beat_detection_service.py:20-100](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/services/audio/beat_detection_service.py#L20-L100)
+- [chord_recognition_service.py:25-106](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/services/audio/chord_recognition_service.py#L25-L106)
 
-It does three kinds of work:
+## Detailed Component Analysis
 
-1. validate and normalize browser requests,
-2. proxy to the Python backend or third-party services,
-3. centralize UI-facing behavior such as translation, chatbot, lyrics transcription, and segmentation orchestration.
+### Frontend API Orchestration
+The frontend’s API layer encapsulates:
+- Base URL resolution for backend endpoints, supporting local and production environments.
+- Client-side rate limiting to avoid overwhelming backend endpoints.
+- Robust error handling, including network failures, timeouts, and rate-limit responses.
+- App Check token injection for backend requests to strengthen security.
 
-### 3. Python backend
+```mermaid
+sequenceDiagram
+participant UI as "Next.js UI"
+participant API as "apiService.ts"
+participant FB as "firebase.ts"
+participant BFF as "Flask Backend"
+UI->>API : "detectBeats(audioFile, options)"
+API->>FB : "getAppCheckTokenForApi()"
+FB-->>API : "App Check token"
+API->>BFF : "POST /api/detect-beats<br/>Headers : X-Firebase-AppCheck"
+BFF-->>API : "JSON result or error"
+API-->>UI : "Normalized response"
+```
 
-The Flask backend is created in `python_backend/app_factory.py`.
+**Diagram sources**
+- [apiService.ts:29-407](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/services/api/apiService.ts#L29-L407)
+- [firebase.ts:522-536](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/config/firebase.ts#L522-L536)
+- [routes.py (beats):40-120](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/blueprints/beats/routes.py#L40-L120)
 
-Current registered blueprint groups:
+**Section sources**
+- [serverBackend.ts:23-56](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/config/serverBackend.ts#L23-L56)
+- [apiService.ts:29-407](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/services/api/apiService.ts#L29-L407)
+- [firebase.ts:522-536](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/config/firebase.ts#L522-L536)
 
-- `health`
-- `docs`
-- `beats`
-- `chords`
-- `lyrics`
-- `SongFormer`
-- `debug` (non-production only)
+### Backend Application Factory and Blueprints
+The Flask application is created using an application factory that:
+- Applies compatibility patches.
+- Loads configuration and initializes extensions (CORS, rate limiter, logging).
+- Registers blueprints for health, docs, beats, chords, lyrics, and debug (conditional).
+- Initializes a simple service container with ML services.
 
-The app also initializes a service container under `app.extensions['services']`.
+```mermaid
+flowchart TD
+Start(["Startup"]) --> Patch["Apply compatibility patches"]
+Patch --> CreateApp["Create Flask app"]
+CreateApp --> LoadCfg["Load config (get_config)"]
+LoadCfg --> InitExt["init_extensions(app, config)"]
+InitExt --> RegBP["register_blueprints(app, config)"]
+RegBP --> InitSvc["init_services(app, config)"]
+InitSvc --> Ready(["Flask app ready"])
+```
 
-### 4. Firebase persistence layer
+**Diagram sources**
+- [app_factory.py:27-65](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/app_factory.py#L27-L65)
+- [extensions.py:81-93](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/extensions.py#L81-L93)
+- [config.py:195-215](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/config.py#L195-L215)
 
-Firebase is used for:
+**Section sources**
+- [app_factory.py:27-65](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/app_factory.py#L27-L65)
+- [app.py:86-87](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/app.py#L86-L87)
+- [extensions.py:81-93](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/extensions.py#L81-L93)
+- [config.py:195-215](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/config.py#L195-L215)
 
-- cached audio references,
-- cached analysis/transcription records,
-- cached lyrics,
-- cached lyric translations,
-- segmentation job persistence.
+### Beat Detection Workflow
+Beat detection routes accept audio files or Firebase URLs, validate inputs, and delegate to the Beat Detection Service. The service selects an appropriate detector based on availability and file size, then performs inference and returns normalized results.
 
-The analysis page both calls Next.js API routes **and** reads Firebase-backed caches directly through frontend services.
+```mermaid
+sequenceDiagram
+participant Client as "apiService.ts"
+participant BeatsBP as "beats/routes.py"
+participant BeatSvc as "beat_detection_service.py"
+participant Det as "Detectors (Beat-Transformer/Madmom/Librosa)"
+Client->>BeatsBP : "POST /api/detect-beats"
+BeatsBP->>BeatSvc : "detect_beats(file_path, detector, force)"
+BeatSvc->>Det : "Run selected detector"
+Det-->>BeatSvc : "Raw beats/downbeats/BPM"
+BeatSvc-->>BeatsBP : "Normalized result"
+BeatsBP-->>Client : "JSON result"
+```
 
-## The main request flow
+**Diagram sources**
+- [routes.py (beats):40-120](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/blueprints/beats/routes.py#L40-L120)
+- [beat_detection_service.py:163-200](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/services/audio/beat_detection_service.py#L163-L200)
+- [beat_transformer.py:121-186](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/models/beat_transformer.py#L121-L186)
 
-### Search to analysis
+**Section sources**
+- [routes.py (beats):40-120](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/blueprints/beats/routes.py#L40-L120)
+- [beat_detection_service.py:20-100](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/services/audio/beat_detection_service.py#L20-L100)
 
-1. The user searches from the homepage.
-2. `src/app/api/search-youtube/route.ts` chooses a development or production search strategy.
-3. The user opens `/analyze/[videoId]`.
-4. The analysis page checks Firebase-backed caches before extracting audio.
-5. Audio extraction is routed through `/api/extract-audio`.
-6. Beat / chord analysis runs through backend-facing routes or the combined extraction+analysis route.
-7. The UI computes derived views (grid layout, playback state, Roman numerals, lyrics alignment, segmentation state).
+### Chord Recognition Workflow
+Chord recognition routes similarly validate inputs, delegate to the Chord Recognition Service, and optionally use Spleeter for audio separation. The service selects a model based on availability and file size, runs inference, and returns normalized results.
 
-## Where the orchestration really lives
+```mermaid
+sequenceDiagram
+participant Client as "apiService.ts"
+participant ChordsBP as "chords/routes.py"
+participant ChordSvc as "chord_recognition_service.py"
+participant Spl as "SpleeterService"
+participant Det as "Detectors (Chord-CNN-LSTM/BTC)"
+Client->>ChordsBP : "POST /api/recognize-chords"
+ChordsBP->>ChordSvc : "recognize_chords(file_path, detector, chord_dict, use_spleeter)"
+ChordSvc->>Spl : "Optional audio separation"
+ChordSvc->>Det : "Run selected detector"
+Det-->>ChordSvc : "Raw chord events"
+ChordSvc-->>ChordsBP : "Normalized result"
+ChordsBP-->>Client : "JSON result"
+```
 
-The analysis page is the center of gravity for the product today:
+**Diagram sources**
+- [routes.py (chords):43-143](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/blueprints/chords/routes.py#L43-L143)
+- [chord_recognition_service.py:173-200](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/services/audio/chord_recognition_service.py#L173-L200)
 
-- `src/app/analyze/[videoId]/page.tsx`
+**Section sources**
+- [routes.py (chords):43-143](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/blueprints/chords/routes.py#L43-L143)
+- [chord_recognition_service.py:25-106](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/services/audio/chord_recognition_service.py#L25-L106)
 
-That page coordinates:
+### Lyrics Retrieval Workflow
+Lyrics routes integrate with Genius and LRClib providers. The frontend sends artist/title or a custom search query; the backend validates and fetches lyrics, returning normalized results.
 
-- cache checks,
-- extraction and analysis,
-- lyrics loading,
-- key detection / Roman numerals,
-- segmentation toggling,
-- playback and loop behavior,
-- dynamic loading of heavy UI panels.
+```mermaid
+sequenceDiagram
+participant Client as "apiService.ts"
+participant LyricsBP as "lyrics/routes.py"
+participant Orchestrator as "Lyrics Orchestrator (service)"
+Client->>LyricsBP : "POST /api/genius-lyrics or /api/lrclib-lyrics"
+LyricsBP->>Orchestrator : "fetch_from_genius/fetch_from_lrclib"
+Orchestrator-->>LyricsBP : "Lyrics data or error"
+LyricsBP-->>Client : "JSON result"
+```
 
-## State model
+**Diagram sources**
+- [routes.py (lyrics):22-72](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/blueprints/lyrics/routes.py#L22-L72)
 
-State is split across providers, page-local state, and Zustand stores.
+**Section sources**
+- [routes.py (lyrics):22-72](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/blueprints/lyrics/routes.py#L22-L72)
 
-### Providers
+### Security, Monitoring, and Performance
+- Security:
+  - Firebase App Check tokens are attached to backend requests for attestation.
+  - CORS is configured centrally with environment-aware origins.
+  - Rate limiting is enforced via Flask-Limiter, optionally backed by Redis.
+  - Request validation utilities sanitize and constrain inputs (e.g., YouTube search queries).
+- Monitoring:
+  - Centralized logging configuration with configurable levels.
+  - Health endpoints exposed via blueprints for readiness probes.
+- Performance:
+  - Client-side rate limiting reduces bursty requests.
+  - Model selection considers file size and availability to optimize throughput.
+  - Docker Compose supports Redis for rate limiting and caching.
 
-Registered in `src/app/providers.tsx`:
+**Section sources**
+- [firebase.ts:522-536](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/config/firebase.ts#L522-L536)
+- [extensions.py:22-93](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/extensions.py#L22-L93)
+- [config.py:47-103](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/config.py#L47-L103)
+- [validators.py (youtube):13-67](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/blueprints/youtube/validators.py#L13-L67)
 
-- `HeroUIProvider`
-- `ToastProvider`
-- `ProcessingProvider`
-- `ThemeProvider`
+## Dependency Analysis
+The backend exhibits clear modularity:
+- app_factory.py orchestrates initialization and service registration.
+- extensions.py centralizes CORS and rate limiting.
+- config.py provides environment-aware configuration.
+- blueprints isolate domain endpoints and validators.
+- services encapsulate ML orchestration and model selection.
 
-### Zustand stores
+```mermaid
+graph LR
+app_factory["app_factory.py"] --> extensions["extensions.py"]
+app_factory --> config["config.py"]
+app_factory --> beats_bp["blueprints/beats/routes.py"]
+app_factory --> chords_bp["blueprints/chords/routes.py"]
+app_factory --> lyrics_bp["blueprints/lyrics/routes.py"]
+beats_bp --> svc_beat["services/audio/beat_detection_service.py"]
+chords_bp --> svc_chord["services/audio/chord_recognition_service.py"]
+```
 
-- `src/stores/analysisStore.ts` — analysis, model, cache, lyrics, key state
-- `src/stores/playbackStore.ts` — playback time, beat indices, video-follow UI
-- `src/stores/uiStore.ts` — tabs, Roman numerals, segmentation toggle, loop state, pitch shift, panel state
+**Diagram sources**
+- [app_factory.py:68-101](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/app_factory.py#L68-L101)
+- [extensions.py:81-93](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/extensions.py#L81-L93)
+- [config.py:195-215](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/config.py#L195-L215)
+- [routes.py (beats):24](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/blueprints/beats/routes.py#L24)
+- [routes.py (chords):27](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/blueprints/chords/routes.py#L27)
+- [routes.py (lyrics):16](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/blueprints/lyrics/routes.py#L16)
+- [beat_detection_service.py:20-32](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/services/audio/beat_detection_service.py#L20-L32)
+- [chord_recognition_service.py:25-36](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/services/audio/chord_recognition_service.py#L25-L36)
 
-## Service boundaries worth remembering
+**Section sources**
+- [app_factory.py:68-101](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/app_factory.py#L68-L101)
+- [extensions.py:81-93](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/extensions.py#L81-L93)
+- [config.py:195-215](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/config.py#L195-L215)
+- [routes.py (beats):24](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/blueprints/beats/routes.py#L24)
+- [routes.py (chords):27](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/blueprints/chords/routes.py#L27)
+- [routes.py (lyrics):16](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/blueprints/lyrics/routes.py#L16)
+- [beat_detection_service.py:20-32](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/services/audio/beat_detection_service.py#L20-L32)
+- [chord_recognition_service.py:25-36](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/services/audio/chord_recognition_service.py#L25-L36)
 
-- **Beat / chord ML:** primarily delegated to Flask backend routes
-- **Key detection / Roman numerals:** handled in frontend services and cached back into transcription records
-- **Lyrics transcription:** Next.js route + Music.AI + Firestore cache
-- **Segmentation:** Next.js route normalizes results, SongFormer backend performs segmentation
-- **Chatbot / translation:** Next.js Gemini-based routes
+## Performance Considerations
+- Model Selection: Services choose detectors based on availability and file size to balance accuracy and latency.
+- Rate Limiting: Centralized Flask-Limiter with optional Redis backing prevents overload.
+- Client-side Throttling: Frontend enforces per-endpoint rate limits to reduce unnecessary load.
+- Caching: Redis volume mounts in Docker Compose support caching and rate limiting persistence.
+- Timeouts: Long-running ML operations are configured with generous timeouts in the frontend API.
 
-## Design implications for contributors
+[No sources needed since this section provides general guidance]
 
-- Many “frontend” features are actually cross-layer features.
-- Changes to analysis flows usually touch `src/app/analyze/[videoId]/page.tsx`, one or more hooks, and at least one API/service boundary.
-- Firebase failures are often handled gracefully, so “nothing happened” in the UI can still mean a cache path failed under the hood.
-- Not every backend in play is fully self-contained in this repo; SongFormer can depend on a separately available runtime path or deployment.
+## Troubleshooting Guide
+Common issues and remedies:
+- CORS Errors: Verify CORS origins in configuration and ensure frontend and backend share the same origin in development.
+- Rate Limiting: Inspect rate limit headers and adjust thresholds if necessary; consider Redis-backed limits for distributed environments.
+- Model Availability: Use test endpoints to confirm model readiness; fallback logic will select alternate detectors when unavailable.
+- Firebase Initialization: Confirm runtime configuration loading and App Check token availability; check anonymous authentication flow on cold starts.
+- Docker Health Checks: Ensure backend and Redis containers are healthy and reachable on internal networks.
+
+**Section sources**
+- [config.py:32-46](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/config.py#L32-L46)
+- [extensions.py:50-58](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/extensions.py#L50-L58)
+- [routes.py (beats):252-296](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/blueprints/beats/routes.py#L252-L296)
+- [routes.py (chords):260-375](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/blueprints/chords/routes.py#L260-L375)
+- [firebase.ts:400-464](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/config/firebase.ts#L400-L464)
+- [docker-compose.yml:55-90](https://github.com/ptnghia-j/ChordMiniApp/blob/main/docker/docker-compose.yml#L55-L90)
+- [docker-compose.dev.yml:29-80](https://github.com/ptnghia-j/ChordMiniApp/blob/main/docker/docker-compose.dev.yml#L29-L80)
+
+## Conclusion
+ChordMiniApp employs a clean separation between a modern Next.js frontend and a modular Flask backend. The backend’s application factory and blueprint-based organization enable scalable, maintainable ML services. With centralized configuration, rate limiting, and Firebase integration, the system balances performance, security, and developer experience. Docker Compose simplifies local and production deployments, while Redis enhances reliability for rate limiting and caching.
+
+[No sources needed since this section summarizes without analyzing specific files]
+
+## Appendices
+
+### Deployment Topology
+- Local Development: docker-compose.dev.yml builds and runs frontend and backend images, with Redis for rate limiting and caching volumes.
+- Production-like: docker-compose.yml defines a containerized environment with explicit environment variables for Firebase and API URLs.
+
+```mermaid
+graph TB
+subgraph "Local Dev"
+FE_DEV["frontend:3000"]
+BE_DEV["backend:8080"]
+R_DEV["redis:6379"]
+FE_DEV --> BE_DEV
+BE_DEV --> R_DEV
+end
+subgraph "Production-like"
+FE_PROD["frontend:3000"]
+BE_PROD["backend:8080"]
+R_PROD["redis:6379"]
+FE_PROD --> BE_PROD
+BE_PROD --> R_PROD
+end
+```
+
+**Diagram sources**
+- [docker-compose.dev.yml:6-116](https://github.com/ptnghia-j/ChordMiniApp/blob/main/docker/docker-compose.dev.yml#L6-L116)
+- [docker-compose.yml:10-115](https://github.com/ptnghia-j/ChordMiniApp/blob/main/docker/docker-compose.yml#L10-L115)
+
+**Section sources**
+- [docker-compose.dev.yml:6-116](https://github.com/ptnghia-j/ChordMiniApp/blob/main/docker/docker-compose.dev.yml#L6-L116)
+- [docker-compose.yml:10-115](https://github.com/ptnghia-j/ChordMiniApp/blob/main/docker/docker-compose.yml#L10-L115)

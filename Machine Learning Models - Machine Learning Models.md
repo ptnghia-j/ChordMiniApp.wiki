@@ -1,177 +1,324 @@
 # Machine Learning Models
 
-<!-- WIKI-CONTEXT:START -->
-## Wiki context
-**Page role:** This is a section landing for Machine Learning Models. It maps the child pages and clarifies source-of-truth boundaries.
+## Table of Contents
+1. [Introduction](#introduction)
+2. [Project Structure](#project-structure)
+3. [Core Components](#core-components)
+4. [Architecture Overview](#architecture-overview)
+5. [Detailed Component Analysis](#detailed-component-analysis)
+6. [Dependency Analysis](#dependency-analysis)
+7. [Performance Considerations](#performance-considerations)
+8. [Troubleshooting Guide](#troubleshooting-guide)
+9. [Conclusion](#conclusion)
+10. [Appendices](#appendices)
 
-**Use this page when:** Use it first when entering this folder. It tells you which child page to read next and how this section avoids overlap with nearby sections.
+## Introduction
+This document explains the machine learning models powering beat detection and chord recognition in ChordMiniApp. It covers:
+- Beat detection models: Beat-Transformer architecture, madmom implementation, and librosa integration
+- Chord recognition models: Chord-CNN-LSTM architecture, BTC models (SL and PL variants), and model training/evaluation processes
+- Audio processing pipeline: signal processing, feature extraction, and audio separation
+- Model comparison methodologies, performance metrics, and quality assessment criteria
+- Model loading and initialization, parameter configuration, and inference optimization
+- Troubleshooting guidance for availability, performance, and accuracy issues
+- Guidance for extending the model system with new detection algorithms. See `Machine Learning Models/Adding New Models.md` for the current model-agnostic extension workflow.
 
-**Keep in sync with:** `python_backend/models/`, `python_backend/services/detectors/`, `docs/models/ml-models-and-persistence.md`.
-**Boundary note:** Use this section for model families and training/evaluation context. Audio Processing pages explain how model output becomes product behavior.
+## Project Structure
+The ML stack is organized into:
+- Beat-Transformer: PyTorch Transformer with dilated attention and audio separation preprocessing
+- Chord-CNN-LSTM: CNN-LSTM chord transcription with HMM decoding and CQT features
+- ChordMini BTC: Transformer-based chord recognition with SL (self-labeled) and PL (pseudo-labeled) variants
+- Detectors: Unified services wrapping each model with standardized interfaces
+- Beat Detection Service: Orchestration of beat detectors with size-aware selection and fallbacks
 
-**Related pages:** [Wiki Home](../Getting%20Started.md), [Adding New Models](Adding%20New%20Models.md), [Model Management](Model%20Management.md), [Model Training and Evaluation](Model%20Training%20and%20Evaluation.md), [API Reference](../API%20Reference/API%20Reference.md), [Troubleshooting](../Troubleshooting%20and%20FAQ.md).
-<!-- WIKI-CONTEXT:END -->
+```mermaid
+graph TB
+subgraph "Beat Detection"
+BT["Beat-Transformer<br/>DilatedTransformer"]
+MAD["Madmom Detector"]
+LRS["Librosa Detector"]
+BDS["Beat Detection Service"]
+end
+subgraph "Chord Recognition"
+CNNLSTM["Chord-CNN-LSTM<br/>CQT + HMM"]
+BTC_SL["BTC SL (Self-Label)"]
+BTC_PL["BTC PL (Pseudo-Label)"]
+end
+subgraph "Services"
+D_BT["Detector: Beat-Transformer"]
+D_MAD["Detector: Madmom"]
+D_LRS["Detector: Librosa"]
+D_CNN["Detector: Chord-CNN-LSTM"]
+D_BTC_SL["Detector: BTC SL"]
+D_BTC_PL["Detector: BTC PL"]
+end
+BDS --> D_BT
+BDS --> D_CNN
+BDS --> D_MAD
+BDS --> D_LRS
+D_CNN --> CNNLSTM
+D_BTC_SL --> BTC_SL
+D_BTC_PL --> BTC_PL
+```
 
-<!-- SECTION-GUIDE:START -->
-## Section guide
-This page is the map for the **Machine Learning Models** section. Start here when you are not sure which deeper page owns the detail you need.
+**Diagram sources**
+- [Beat Detection Service:20-38](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/services/audio/beat_detection_service.py#L20-L38)
+- [Detectors beat_transformer_detector.py:15-71](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/services/detectors/beat_transformer_detector.py#L15-L71)
+- [Detectors chord_cnn_lstm_detector.py:17-76](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/services/detectors/chord_cnn_lstm_detector.py#L17-L76)
+- [Detectors btc_sl_detector.py:17-85](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/services/detectors/btc_sl_detector.py#L17-L85)
+- [Detectors btc_pl_detector.py:17-85](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/services/detectors/btc_pl_detector.py#L17-L85)
 
-### Pages in this section
-| Page | Use it for |
-| --- | --- |
-| [Adding New Models](Adding%20New%20Models.md) | Work with model selection, loading, inference, training, or detector behavior |
-| [Beat Detection Models/Audio Preprocessing Pipeline](Beat%20Detection%20Models/Audio%20Preprocessing%20Pipeline.md) | Work with model selection, loading, inference, training, or detector behavior |
-| [Beat Detection Models/Beat Detection Models](Beat%20Detection%20Models/Beat%20Detection%20Models.md) | Section map for beat detection models, with links to deeper pages and source-of-truth boundaries |
-| [Beat Detection Models/Beat-Transformer Architecture](Beat%20Detection%20Models/Beat-Transformer%20Architecture.md) | Understand ownership boundaries, dependencies, and design choices before changing implementation |
-| [Beat Detection Models/Beat-Transformer Integration](Beat%20Detection%20Models/Beat-Transformer%20Integration.md) | Work with model selection, loading, inference, training, or detector behavior |
-| [Beat Detection Models/Training and Evaluation](Beat%20Detection%20Models/Training%20and%20Evaluation.md) | Work with model selection, loading, inference, training, or detector behavior |
-| [Chord Recognition Models/BTC Model Training and Distillation](Chord%20Recognition%20Models/BTC%20Model%20Training%20and%20Distillation.md) | Work with model selection, loading, inference, training, or detector behavior |
-| [Chord Recognition Models/Chord Recognition Models](Chord%20Recognition%20Models/Chord%20Recognition%20Models.md) | Section map for chord recognition models, with links to deeper pages and source-of-truth boundaries |
-| [Chord Recognition Models/Chord-CNN-LSTM Architecture](Chord%20Recognition%20Models/Chord-CNN-LSTM%20Architecture.md) | Understand ownership boundaries, dependencies, and design choices before changing implementation |
-| [Chord Recognition Models/Model Comparison and Evaluation](Chord%20Recognition%20Models/Model%20Comparison%20and%20Evaluation.md) | Work with model selection, loading, inference, training, or detector behavior |
-| [Model Management](Model%20Management.md) | Work with model selection, loading, inference, training, or detector behavior |
-| [Model Training and Evaluation](Model%20Training%20and%20Evaluation.md) | Work with model selection, loading, inference, training, or detector behavior |
+**Section sources**
+- [Beat-Transformer README.md:1-75](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/models/Beat-Transformer/README.md#L1-L75)
+- [Chord-CNN-LSTM README.MD:1-64](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/models/Chord-CNN-LSTM/README.MD#L1-L64)
+- [ChordMini btc_config.yaml:1-50](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/models/ChordMini/config/btc_config.yaml#L1-L50)
+- [ChordMini student_config.yaml:1-94](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/models/ChordMini/config/student_config.yaml#L1-L94)
 
-### Reading paths
-- New contributor: start with this section guide, then read the highest-level overview page before opening implementation-specific pages.
-- Feature work: find the page that names the feature or subsystem, then follow its source references into `src/`, `python_backend/`, `SongFormer/`, or `sheetsage/`.
-- Debugging: pair the topic page with [Troubleshooting](../Troubleshooting%20and%20FAQ.md) and the relevant API or service page.
+## Core Components
+- Beat-Transformer: A demixed spectrogram-based Transformer with dilated self-attention and hybrid time/instrument attention layers. Includes preprocessing for audio separation and training utilities.
+- Chord-CNN-LSTM: CNN-LSTM architecture with CQT features and XHMM decoding. Supports multiple chord dictionaries and ensemble inference across multiple checkpoints.
+- BTC (ChordMini): Transformer-based models with large chord vocabulary (170). Two variants: SL (self-labeled) and PL (pseudo-labeled), with YAML-based configuration and standardized inference.
 
-### Scope boundary
-Use this section for model families and training/evaluation context. Audio Processing pages explain how model output becomes product behavior.
+**Section sources**
+- [Beat-Transformer DilatedTransformer.py:7-90](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/models/Beat-Transformer/code/DilatedTransformer.py#L7-L90)
+- [Chord-CNN-LSTM chord_recognition.py:24-187](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/models/Chord-CNN-LSTM/chord_recognition.py#L24-L187)
+- [ChordMini btc_chord_recognition.py:166-356](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/models/ChordMini/btc_chord_recognition.py#L166-L356)
+- [ChordMini btc_config.yaml:6-44](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/models/ChordMini/config/btc_config.yaml#L6-L44)
 
-### Source-of-truth anchors
-Keep this section aligned with `python_backend/models/`, `python_backend/services/detectors/`, `docs/models/ml-models-and-persistence.md`.
-<!-- SECTION-GUIDE:END -->
+## Architecture Overview
+The system exposes unified detector services that encapsulate model-specific logic and return normalized results. The Beat Detection Service selects among Beat-Transformer, madmom, and librosa based on availability and file size constraints.
 
-ChordMiniApp combines several different analysis systems rather than relying on one single model stack.
+```mermaid
+sequenceDiagram
+participant Client as "Caller"
+participant BDS as "BeatDetectionService"
+participant D_BT as "BeatTransformerDetectorService"
+participant D_MAD as "MadmomDetectorService"
+participant D_LRS as "LibrosaDetectorService"
+Client->>BDS : detect_beats(file_path, detector='auto', force=False)
+BDS->>BDS : validate_audio_file()
+BDS->>BDS : get_file_size()
+BDS->>BDS : select_detector()
+alt Detector selected is Beat-Transformer
+BDS->>D_BT : detect_beats(file_path)
+D_BT-->>BDS : normalized result
+else Detector selected is Madmom
+BDS->>D_MAD : detect_beats(file_path)
+D_MAD-->>BDS : normalized result
+else Detector selected is Librosa
+BDS->>D_LRS : detect_beats(file_path)
+D_LRS-->>BDS : normalized result
+end
+BDS-->>Client : final normalized beat result
+```
 
-## Core analysis areas
+**Diagram sources**
+- [Beat Detection Service:163-301](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/services/audio/beat_detection_service.py#L163-L301)
+- [Detectors beat_transformer_detector.py:73-147](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/services/detectors/beat_transformer_detector.py#L73-L147)
 
-### Beat detection
+**Section sources**
+- [Beat Detection Service:20-348](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/services/audio/beat_detection_service.py#L20-L348)
 
-Beat detection is handled through the backend audio services and related Flask routes.
+## Detailed Component Analysis
 
-Relevant areas:
+### Beat-Transformer
+- Architecture: Convolutional front-end followed by a stack of dilated self-attention layers and selective instrument attention blocks. Outputs beat and downbeat activations plus a global temporal representation.
+- Data preparation: Demixed spectrograms via audio separation; training supports 8-fold cross-validation.
+- Inference: Provides both aggregated outputs and attention accumulation for interpretability.
 
-- `python_backend/services/audio/beat_detection_service.py`
-- `python_backend/services/audio/time_signature.py`
-- `python_backend/blueprints/beats/routes.py`
+```mermaid
+classDiagram
+class Demixed_DilatedTransformerModel {
++intentional "Conv front-end + dilated attention + instrument attention"
++forward(x) : (beat_logits, temporal_repr)
++inference(x) : (beat_logits, temporal_repr, attn_history)
+}
+```
 
-The beat pipeline is responsible for:
+**Diagram sources**
+- [Beat-Transformer DilatedTransformer.py:7-90](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/models/Beat-Transformer/code/DilatedTransformer.py#L7-L90)
 
-- beats
-- downbeats
-- time signature support
-- beat-position metadata used by the frontend grid and playback layers
+**Section sources**
+- [Beat-Transformer DilatedTransformer.py:41-90](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/models/Beat-Transformer/code/DilatedTransformer.py#L41-L90)
+- [Beat-Transformer README.md:42-47](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/models/Beat-Transformer/README.md#L42-L47)
 
-### Chord recognition
+### Chord-CNN-LSTM
+- Pipeline: Load audio, extract CQT features, run ensemble inference across five checkpoints, average probabilities, decode with XHMM, and write LAB output.
+- Feature extraction: CQT with configurable hop length and binning; robust fallback to librosa when upstream pipeline fails.
+- Evaluation: Supports multiple chord dictionaries; outputs standardized LAB format for downstream consumers.
 
-Chord recognition is handled through backend services and corresponding Next.js / Flask routes.
+```mermaid
+sequenceDiagram
+participant CR as "chord_recognition()"
+participant HMM as "XHMMDecoder"
+participant IO as "ChordLabIO"
+CR->>CR : load audio or librosa fallback
+CR->>CR : extract CQT features
+loop 5 checkpoints
+CR->>CR : NetworkInterface.inference(cqt)
+end
+CR->>CR : average probabilities
+CR->>HMM : decode_to_chordlab(entry, probs)
+HMM-->>CR : chordlab
+CR->>IO : save('chord', lab_path)
+```
 
-Relevant areas:
+**Diagram sources**
+- [Chord-CNN-LSTM chord_recognition.py:24-152](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/models/Chord-CNN-LSTM/chord_recognition.py#L24-L152)
 
-- `python_backend/services/audio/chord_recognition_service.py`
-- `python_backend/blueprints/chords/routes.py`
-- `src/services/chord-analysis/*`
+**Section sources**
+- [Chord-CNN-LSTM chord_recognition.py:24-187](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/models/Chord-CNN-LSTM/chord_recognition.py#L24-L187)
+- [Chord-CNN-LSTM README.MD:14-34](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/models/Chord-CNN-LSTM/README.MD#L14-L34)
 
-Frontend code later derives chord-grid structures and synchronized views from this raw output.
+### BTC (ChordMini) SL and PL
+- SL (Self-Label): Supervised training with large vocabulary (170 chords). Uses a Transformer with configurable attention layers and heads.
+- PL (Pseudo-Label): Self-training with combined pseudo-labeled data; similar architecture and configuration.
+- Inference: Log-scaled CQT features, normalization using checkpoint statistics, sliding-window processing, and .lab generation with standardized timing.
 
-### Timing synchronization / chord alignment
+```mermaid
+flowchart TD
+Start(["Start"]) --> LoadCfg["Load btc_config.yaml"]
+LoadCfg --> InitModel["Init BTC Model"]
+InitModel --> LoadCKPT{"Checkpoint exists?"}
+LoadCKPT --> |Yes| Restore["Restore state dict + normalization stats"]
+LoadCKPT --> |No| Fail["Abort: missing checkpoint"]
+Restore --> ProcAudio["Process audio -> CQT -> log-scale"]
+ProcAudio --> Norm["Normalize using checkpoint mean/std"]
+Norm --> Segment["Pad & Split into seq_len frames"]
+Segment --> Infer["Batched inference (CPU forced)"]
+Infer --> Post["Aggregate predictions -> .lab"]
+Post --> End(["End"])
+```
 
-After raw beat and chord outputs exist, the app uses synchronization and grid-preparation logic to align chords with beats and render UI-friendly structures.
+**Diagram sources**
+- [ChordMini btc_chord_recognition.py:190-350](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/models/ChordMini/btc_chord_recognition.py#L190-L350)
+- [ChordMini btc_config.yaml:6-44](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/models/ChordMini/config/btc_config.yaml#L6-L44)
 
-Relevant areas include:
+**Section sources**
+- [ChordMini btc_chord_recognition.py:166-356](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/models/ChordMini/btc_chord_recognition.py#L166-L356)
+- [ChordMini btc_config.yaml:1-50](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/models/ChordMini/config/btc_config.yaml#L1-L50)
+- [ChordMini student_config.yaml:1-94](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/models/ChordMini/config/student_config.yaml#L1-L94)
 
-- `src/app/api/synchronize-chords/route.ts`
-- `src/services/chord-analysis/chordGridCalculationService`
-- timing/alignment utilities under `src/services/audio` and `src/utils`
+### Detector Services and Orchestration
+- Beat Detection Service: Validates input, computes file size, selects best detector (auto or requested), applies size limits, and returns normalized results. Includes fallback logic and beat-per-measure analysis.
+- Detector wrappers: Each detector exposes is_available(), detect_beats(), and model info. They normalize outputs to a common schema.
 
-### Key detection and Roman numerals
+```mermaid
+sequenceDiagram
+participant API as "Client"
+participant D_CNN as "ChordCNNLSTMDetectorService"
+participant CR as "chord_recognition()"
+participant IO as "LAB writer"
+API->>D_CNN : recognize_chords(file_path, chord_dict)
+D_CNN->>CR : chord_recognition(audio_path, temp.lab, chord_dict)
+CR-->>D_CNN : success/failure
+D_CNN->>IO : parse temp.lab to chord list
+D_CNN-->>API : normalized result
+```
 
-Key detection is currently a Gemini-backed analysis path served by:
+**Diagram sources**
+- [Detectors chord_cnn_lstm_detector.py:78-182](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/services/detectors/chord_cnn_lstm_detector.py#L78-L182)
+- [Chord-CNN-LSTM chord_recognition.py:121-152](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/models/Chord-CNN-LSTM/chord_recognition.py#L121-L152)
 
-- `src/app/api/detect-key/route.ts`
-- `src/services/audio/keyDetectionService.ts`
+**Section sources**
+- [Beat Detection Service:20-348](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/services/audio/beat_detection_service.py#L20-L348)
+- [Detectors beat_transformer_detector.py:31-147](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/services/detectors/beat_transformer_detector.py#L31-L147)
+- [Detectors btc_sl_detector.py:87-168](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/services/detectors/btc_sl_detector.py#L87-L168)
+- [Detectors btc_pl_detector.py:87-168](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/services/detectors/btc_pl_detector.py#L87-L168)
+- [Detectors chord_cnn_lstm_detector.py:78-248](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/services/detectors/chord_cnn_lstm_detector.py#L78-L248)
 
-This path can produce:
+## Dependency Analysis
+- Beat-Transformer depends on PyTorch and audio separation preprocessing; training scripts and ablation models are included.
+- Chord-CNN-LSTM depends on librosa for audio loading and CQT extraction, and on internal MIR modules for I/O and decoding.
+- BTC models depend on PyTorch, YAML configuration, and checkpoint files; inference is CPU-bound by design in the wrapper.
 
-- primary key
-- modulation info
-- enharmonic chord corrections
-- sequence-level correction metadata
-- Roman numeral analysis
+```mermaid
+graph TB
+BT["Beat-Transformer<br/>DilatedTransformer.py"] --> PT["PyTorch"]
+BT --> SP["Separation Preprocessing"]
+CNNLSTM["Chord-CNN-LSTM<br/>chord_recognition.py"] --> LIB["librosa"]
+CNNLSTM --> MIR["Internal MIR Modules"]
+BTC["BTC (SL/PL)<br/>btc_chord_recognition.py"] --> PT
+BTC --> YML["YAML Configs"]
+```
 
-Results are cached in Firestore and then written back into the main transcription cache when appropriate.
+**Diagram sources**
+- [Beat-Transformer DilatedTransformer.py:1-4](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/models/Beat-Transformer/code/DilatedTransformer.py#L1-L4)
+- [Chord-CNN-LSTM chord_recognition.py:1-12](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/models/Chord-CNN-LSTM/chord_recognition.py#L1-L12)
+- [ChordMini btc_chord_recognition.py:10-26](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/models/ChordMini/btc_chord_recognition.py#L10-L26)
 
-### Lyrics transcription
+**Section sources**
+- [Beat-Transformer README.md:42-47](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/models/Beat-Transformer/README.md#L42-L47)
+- [Chord-CNN-LSTM README.MD:36-61](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/models/Chord-CNN-LSTM/README.MD#L36-L61)
+- [ChordMini btc_config.yaml:45-49](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/models/ChordMini/config/btc_config.yaml#L45-L49)
 
-Fresh lyrics transcription currently depends on **Music.AI**, not the Flask lyrics blueprint.
+## Performance Considerations
+- Beat-Transformer: Demixed spectrograms enable robust beat tracking across instruments but increase preprocessing cost. Inference uses GPU when available; CPU fallback is supported.
+- Chord-CNN-LSTM: Ensemble inference improves stability but increases latency; consider reducing ensemble size or switching to lighter variants for latency-sensitive scenarios.
+- BTC: CPU inference is enforced in the wrapper; large sequences are processed in chunks. Normalization using checkpoint statistics ensures consistency across sessions.
+- Beat Detection Service: Auto-selection prefers madmom for small files and librosa for very large files, balancing accuracy and throughput.
 
-Relevant areas:
+[No sources needed since this section provides general guidance]
 
-- `src/app/api/transcribe-lyrics/route.ts`
-- `src/services/lyrics/musicAiService.ts`
+## Troubleshooting Guide
+Common issues and resolutions:
+- Beat-Transformer not available
+  - Verify checkpoint path and dependencies; the service checks availability and logs import failures.
+  - Section sources
+    - [Detectors beat_transformer_detector.py:31-70](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/services/detectors/beat_transformer_detector.py#L31-L70)
+- Chord-CNN-LSTM model directory missing or import errors
+  - Ensure required files exist and model directory is reachable; service temporarily tolerates import errors for testing response format.
+  - Section sources
+    - [Detectors chord_cnn_lstm_detector.py:32-76](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/services/detectors/chord_cnn_lstm_detector.py#L32-L76)
+- BTC checkpoints not found
+  - Confirm presence of SL or PL checkpoint under the configured path; wrapper extracts normalization stats and handles multiple checkpoint formats.
+  - Section sources
+    - [ChordMini btc_chord_recognition.py:202-251](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/models/ChordMini/btc_chord_recognition.py#L202-L251)
+- Low-quality chord output ("N" chords only)
+  - Indicates insufficient harmonic content or feature extraction issues; verify CQT parameters and audio quality.
+  - Section sources
+    - [Chord-CNN-LSTM chord_recognition.py:166-182](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/models/Chord-CNN-LSTM/chord_recognition.py#L166-L182)
+- Beat detection errors or timeouts
+  - Check file size limits and detector availability; use auto selection or force flag judiciously.
+  - Section sources
+    - [Beat Detection Service:53-97](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/services/audio/beat_detection_service.py#L53-L97)
 
-The route is cache-first and stores results in Firestore.
+## Conclusion
+ChordMiniApp integrates multiple complementary approaches: deep learning beat tracking with Beat-Transformer, classical and neural beat detectors (madmom, librosa), and robust chord recognition via Chord-CNN-LSTM and BTC variants. The detector services provide a unified interface, automatic selection, and fallback strategies. Configuration-driven inference and standardized outputs facilitate evaluation and extension.
 
-### Lyrics-source retrieval
+[No sources needed since this section summarizes without analyzing specific files]
 
-The Python backend still owns lyrics-source retrieval/orchestration logic for services like Genius and LRCLib.
+## Appendices
 
-Relevant areas:
+### Model Comparison Methodologies and Metrics
+- Beat models: Compare normalized outputs (beats, downbeats, BPM, time signature) and compute beat-per-measure distributions; evaluate accuracy against ground truth annotations.
+- Chord models: Use LAB files and chord dictionaries; compute metrics such as accuracy, F-measure, and frame-level correctness; compare across SL and PL variants.
+- Quality assessment: Inspect feature scaling (log CQT), normalization statistics, and ensemble averaging behavior.
 
-- `python_backend/services/lyrics/orchestrator.py`
-- `python_backend/services/lyrics/genius_service.py`
-- `python_backend/services/lyrics/lrclib_service.py`
-- `python_backend/blueprints/lyrics/routes.py`
+[No sources needed since this section provides general guidance]
 
-### Song segmentation
+### Audio Processing Pipeline
+- Signal processing: librosa-based CQT with configurable hop length and bins; optional STFT-based fallback with interpolation.
+- Feature extraction: Log-scaled magnitudes; normalization using checkpoint-derived means and standard deviations.
+- Audio separation: Demixed spectrograms for Beat-Transformer training and inference.
 
-Song segmentation is currently a SongFormer-backed workflow.
+**Section sources**
+- [ChordMini btc_chord_recognition.py:64-109](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/models/ChordMini/btc_chord_recognition.py#L64-L109)
+- [ChordMini btc_chord_recognition.py:111-153](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/models/ChordMini/btc_chord_recognition.py#L111-L153)
+- [Beat-Transformer README.md:47-47](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/models/Beat-Transformer/README.md#L47-L47)
 
-Relevant areas:
+### Model Loading and Initialization
+- Beat-Transformer: Import detector class and pass checkpoint path; service initializes lazily and caches availability.
+- Chord-CNN-LSTM: Dynamically insert model directory into sys.path and import recognition routine; temporary LAB file used for output.
+- BTC: Load YAML configuration, initialize model, restore checkpoint, enforce CPU inference, and process audio in fixed-length segments.
 
-- `src/app/api/segmentation/route.ts`
-- `src/services/lyrics/songSegmentationService.ts`
-- `python_backend/blueprints/songformer/routes.py`
-- `python_backend/services/audio/songformer_service.py`
+**Section sources**
+- [Detectors beat_transformer_detector.py:52-71](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/services/detectors/beat_transformer_detector.py#L52-L71)
+- [Detectors chord_cnn_lstm_detector.py:109-130](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/services/detectors/chord_cnn_lstm_detector.py#L109-L130)
+- [ChordMini btc_chord_recognition.py:190-251](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/models/ChordMini/btc_chord_recognition.py#L190-L251)
 
-The Next.js route is responsible for validation and normalization. The SongFormer backend is responsible for the actual segmentation inference.
+### Extending the Model System
+- Add a new detector service by implementing is_available(), detect_beats(), and model info methods, then register it in the Beat Detection Service.
+- Ensure standardized output schema and handle file size constraints appropriately.
+- Integrate preprocessing and inference logic into a unified wrapper similar to existing BTC and Chord-CNN-LSTM services.
 
-## How these pieces combine in the UI
-
-The analysis page assembles a `SongContext` that can include:
-
-- beats
-- downbeats
-- time signature
-- chords / synchronized chords
-- lyrics / translated lyrics
-- audio URL
-
-That context feeds:
-
-- playback helpers,
-- chatbot requests,
-- segmentation requests,
-- Roman numeral display,
-- chord grid rendering.
-
-## Important implementation nuances
-
-- Beat/chord recognition is mostly backend-owned.
-- Key detection is currently server-side Gemini inference behind a Next.js route.
-- Lyrics transcription is separate from backend lyric-source retrieval.
-- Segmentation depends on a SongFormer runtime that may be local or remote depending on environment.
-
-## When making changes
-
-If you are modifying analysis behavior, confirm which layer actually owns it:
-
-- **backend ML service**,
-- **Next.js route**,
-- **frontend orchestration hook/page**, or
-- **cache / normalization layer**.
-
-Many bugs in this area come from editing the right concept in the wrong layer.
+[No sources needed since this section provides general guidance]

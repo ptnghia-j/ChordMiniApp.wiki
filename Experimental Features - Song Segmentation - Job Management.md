@@ -1,16 +1,5 @@
 # Job Management
 
-<!-- WIKI-CONTEXT:START -->
-## Wiki context
-**Page role:** This is a topic guide for understanding the Experimental Features area: optional and evolving capabilities such as SongFormer segmentation and Sheet Sage melody transcription.
-
-**Use this page when:** Use it when you need to understand the Experimental Features area: optional and evolving capabilities such as SongFormer segmentation and Sheet Sage melody transcription.
-
-**Keep in sync with:** `SongFormer/`, `sheetsage/`, `src/app/api/segmentation/`, `src/app/api/transcribe-sheetsage/route.ts`, `python_backend/blueprints/songformer/`.
-
-**Related pages:** [Wiki Home](../../Getting%20Started.md), [Song Segmentation home](Song%20Segmentation.md), [Segmentation Algorithm](Segmentation%20Algorithm.md), [Song Segmentation](Song%20Segmentation.md), [SongFormer Integration](SongFormer%20Integration.md), [API Reference](../../API%20Reference/API%20Reference.md), [Troubleshooting](../../Troubleshooting%20and%20FAQ.md).
-<!-- WIKI-CONTEXT:END -->
-
 ## Table of Contents
 1. [Introduction](#introduction)
 2. [Project Structure](#project-structure)
@@ -64,14 +53,14 @@ FireConf --> JobSvc
 - [segmentationJobService.ts:1-336](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/services/firebase/segmentationJobService.ts#L1-L336)
 - [segmentationAccessService.ts:1-64](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/services/api/segmentationAccessService.ts#L1-L64)
 - [chatbotTypes.ts:1-126](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/types/chatbotTypes.ts#L1-L126)
-- [Firebase.ts:331-336](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/config/firebase.ts#L331-L336)
+- [firebase.ts:331-336](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/config/firebase.ts#L331-L336)
 - [routes.py:14-53](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/blueprints/songformer/routes.py#L14-L53)
 
 **Section sources**
 - [segmentationAsyncService.ts:101-261](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/services/api/segmentationAsyncService.ts#L101-L261)
 - [segmentationJobService.ts:29-60](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/services/firebase/segmentationJobService.ts#L29-L60)
 - [routes.py:14-53](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/blueprints/songformer/routes.py#L14-L53)
-- [Firebase.ts:331-336](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/config/firebase.ts#L331-L336)
+- [firebase.ts:331-336](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/config/firebase.ts#L331-L336)
 
 ## Core Components
 - Client-side job orchestration and polling:
@@ -250,7 +239,7 @@ Worker-->>Client : {success : true, data}
 graph LR
 Client["segmentationAsyncService.ts"] --> API["/api/segmentation/jobs"]
 Client --> Worker["/api/songformer/segment"]
-Client --> FireConf["Firebase.ts"]
+Client --> FireConf["firebase.ts"]
 FireConf --> JobSvc["segmentationJobService.ts"]
 Worker --> FireConf
 Worker --> JobSvc
@@ -261,7 +250,7 @@ API --> JobSvc
 **Diagram sources**
 - [segmentationAsyncService.ts:120-196](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/services/api/segmentationAsyncService.ts#L120-L196)
 - [routes.py:14-42](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/blueprints/songformer/routes.py#L14-L42)
-- [Firebase.ts:331-336](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/config/firebase.ts#L331-L336)
+- [firebase.ts:331-336](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/config/firebase.ts#L331-L336)
 - [segmentationJobService.ts:147-226](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/services/firebase/segmentationJobService.ts#L147-L226)
 
 **Section sources**
@@ -312,7 +301,7 @@ Common issues and remedies:
 **Section sources**
 - [segmentationAccessService.ts:9-64](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/services/api/segmentationAccessService.ts#L9-L64)
 - [segmentationJobService.ts:192-202](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/services/firebase/segmentationJobService.ts#L192-L202)
-- [Firebase.ts:475-536](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/config/firebase.ts#L475-L536)
+- [firebase.ts:475-536](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/config/firebase.ts#L475-L536)
 
 ## Conclusion
 The segmentation job management system combines a robust client-side orchestration layer with reliable backend inference and durable job persistence in Firestore. It supports adaptive polling, deduplication, and cleanup to maintain performance and reliability. Access control and secure token verification protect resources while enabling scalable, asynchronous processing of audio segmentation tasks.

@@ -1,16 +1,5 @@
 # Chord Playback Controls
 
-<!-- WIKI-CONTEXT:START -->
-## Wiki context
-**Page role:** This is a topic guide for changing audio playback, chord playback, metronome, pitch shift, or timing behavior.
-
-**Use this page when:** Use it when you need to change audio playback, chord playback, metronome, pitch shift, or timing behavior.
-
-**Keep in sync with:** `src/components/chord-analysis/`, `src/components/chord-playback/`, `src/components/piano-visualizer/`, `src/components/analysis/`.
-
-**Related pages:** [Wiki Home](../Getting%20Started.md), [Visualization and User Interface home](Visualization%20and%20User%20Interface.md), [Chord Analysis Interface](Chord%20Analysis%20Interface.md), [Piano Visualizer](Piano%20Visualizer.md), [Sheet Music Display](Sheet%20Music%20Display.md), [Visualization and User Interface](Visualization%20and%20User%20Interface.md), [API Reference](../API%20Reference/API%20Reference.md), [Troubleshooting](../Troubleshooting%20and%20FAQ.md).
-<!-- WIKI-CONTEXT:END -->
-
 ## Update Summary
 **Changes Made**
 - Enhanced pitch shift audio system with improved scrub detection mechanism featuring 0.75-second threshold-based seek operations
@@ -300,7 +289,7 @@ participant UI as "PitchShiftAudioManager"
 participant Hook as "usePitchShiftAudio"
 participant GPS as "GrainPlayerPitchShiftService"
 participant YMC as "YoutubeMasterClock"
-UI->>Hook : "Initialize with youtubePlayer, audioRef, FirebaseAudioUrl"
+UI->>Hook : "Initialize with youtubePlayer, audioRef, firebaseAudioUrl"
 Hook->>GPS : "loadAudio(url, semitones, playbackRate)"
 Hook-->>UI : "isPitchShiftReady"
 Hook->>GPS : "setPlaybackRate(r), seek(t), play()"

@@ -1,57 +1,5 @@
 # Backend Architecture
 
-<!-- WIKI-CONTEXT:START -->
-## Wiki context
-**Page role:** This is a section landing for Backend Architecture. It maps the child pages and clarifies source-of-truth boundaries.
-
-**Use this page when:** Use it first when entering this folder. It tells you which child page to read next and how this section avoids overlap with nearby sections.
-
-**Keep in sync with:** `docs/architecture/system-overview.md`, `docs/architecture/runtime-and-deployment.md`, `src/app/api/`, `python_backend/app_factory.py`, `python_backend/blueprints/`, `python_backend/services/`.
-**Boundary note:** Use this section for explanations and design tradeoffs. Use API Reference for exact endpoints and Frontend Application or Backend Services for implementation ownership.
-
-**Related pages:** [Wiki Home](../../Getting%20Started.md), [Architecture and Design home](../Architecture%20and%20Design.md), [Error Handling and Logging](Error%20Handling%20and%20Logging.md), [Flask Application Factory](Flask%20Application%20Factory.md), [API Reference](../../API%20Reference/API%20Reference.md), [Troubleshooting](../../Troubleshooting%20and%20FAQ.md).
-<!-- WIKI-CONTEXT:END -->
-
-<!-- SECTION-GUIDE:START -->
-## Section guide
-This page is the map for the **Backend Architecture** section. Start here when you are not sure which deeper page owns the detail you need.
-
-### Pages in this section
-| Page | Use it for |
-| --- | --- |
-| [Blueprint Organization/Audio Blueprint](Blueprint%20Organization/Audio%20Blueprint.md) | Understand route ownership, validators, request handling, and service handoff for this backend blueprint |
-| [Blueprint Organization/Beats Blueprint](Blueprint%20Organization/Beats%20Blueprint.md) | Understand route ownership, validators, request handling, and service handoff for this backend blueprint |
-| [Blueprint Organization/Blueprint Organization](Blueprint%20Organization/Blueprint%20Organization.md) | Section map for blueprint organization, with links to deeper pages and source-of-truth boundaries |
-| [Blueprint Organization/Chords Blueprint](Blueprint%20Organization/Chords%20Blueprint.md) | Understand route ownership, validators, request handling, and service handoff for this backend blueprint |
-| [Blueprint Organization/Docs Blueprint](Blueprint%20Organization/Docs%20Blueprint.md) | Understand route ownership, validators, request handling, and service handoff for this backend blueprint |
-| [Blueprint Organization/Health Blueprint](Blueprint%20Organization/Health%20Blueprint.md) | Understand route ownership, validators, request handling, and service handoff for this backend blueprint |
-| [Blueprint Organization/Lyrics Blueprint](Blueprint%20Organization/Lyrics%20Blueprint.md) | Understand route ownership, validators, request handling, and service handoff for this backend blueprint |
-| [Blueprint Organization/YouTube Blueprint](Blueprint%20Organization/YouTube%20Blueprint.md) | Understand route ownership, validators, request handling, and service handoff for this backend blueprint |
-| [Error Handling and Logging](Error%20Handling%20and%20Logging.md) | Understand ownership boundaries, dependencies, and design choices before changing implementation |
-| [Flask Application Factory](Flask%20Application%20Factory.md) | Understand ownership boundaries, dependencies, and design choices before changing implementation |
-| [Machine Learning Integration/BTC Model Variants](Machine%20Learning%20Integration/BTC%20Model%20Variants.md) | Understand ownership boundaries, dependencies, and design choices before changing implementation |
-| [Machine Learning Integration/Beat-Transformer Model](Machine%20Learning%20Integration/Beat-Transformer%20Model.md) | Understand ownership boundaries, dependencies, and design choices before changing implementation |
-| [Machine Learning Integration/Chord-CNN-LSTM Model](Machine%20Learning%20Integration/Chord-CNN-LSTM%20Model.md) | Understand ownership boundaries, dependencies, and design choices before changing implementation |
-| [Machine Learning Integration/Machine Learning Integration](Machine%20Learning%20Integration/Machine%20Learning%20Integration.md) | Section map for machine learning integration, with links to deeper pages and source-of-truth boundaries |
-| [Machine Learning Integration/Model Loading and Initialization](Machine%20Learning%20Integration/Model%20Loading%20and%20Initialization.md) | Understand ownership boundaries, dependencies, and design choices before changing implementation |
-| [Service Layer Architecture/Audio Processing Services](Service%20Layer%20Architecture/Audio%20Processing%20Services.md) | Understand ownership boundaries, dependencies, and design choices before changing implementation |
-| [Service Layer Architecture/Detector Services](Service%20Layer%20Architecture/Detector%20Services.md) | Understand ownership boundaries, dependencies, and design choices before changing implementation |
-| [Service Layer Architecture/Lyrics Synchronization Services](Service%20Layer%20Architecture/Lyrics%20Synchronization%20Services.md) | Understand ownership boundaries, dependencies, and design choices before changing implementation |
-| [Service Layer Architecture/Service Layer Architecture](Service%20Layer%20Architecture/Service%20Layer%20Architecture.md) | Section map for service layer architecture, with links to deeper pages and source-of-truth boundaries |
-| [Service Layer Architecture/YouTube Integration Services](Service%20Layer%20Architecture/YouTube%20Integration%20Services.md) | Understand ownership boundaries, dependencies, and design choices before changing implementation |
-
-### Reading paths
-- New contributor: start with this section guide, then read the highest-level overview page before opening implementation-specific pages.
-- Feature work: find the page that names the feature or subsystem, then follow its source references into `src/`, `python_backend/`, `SongFormer/`, or `sheetsage/`.
-- Debugging: pair the topic page with [Troubleshooting](../../Troubleshooting%20and%20FAQ.md) and the relevant API or service page.
-
-### Scope boundary
-Use this section for explanations and design tradeoffs. Use API Reference for exact endpoints and Frontend Application or Backend Services for implementation ownership.
-
-### Source-of-truth anchors
-Keep this section aligned with `docs/architecture/system-overview.md`, `docs/architecture/runtime-and-deployment.md`, `src/app/api/`, `python_backend/app_factory.py`, `python_backend/blueprints/`, `python_backend/services/`.
-<!-- SECTION-GUIDE:END -->
-
 ## Table of Contents
 1. [Introduction](#introduction)
 2. [Project Structure](#project-structure)
@@ -236,7 +184,7 @@ class Config {
 +str AUDIO_DIR
 +str LOG_LEVEL
 +str LOG_FORMAT
-+get_CORS_origins() str[]
++get_cors_origins() str[]
 +get_rate_limit(endpoint_type) str
 }
 class DevelopmentConfig {
@@ -275,7 +223,7 @@ Config <|-- TestingConfig
 ```mermaid
 flowchart TD
 Start(["init_extensions(app, config)"]) --> Log["init_logging(app, config)"]
-Log --> CORS["init_CORS(app, config)"]
+Log --> CORS["init_cors(app, config)"]
 CORS --> Limiter["init_limiter(app, config)"]
 Limiter --> End(["Extensions ready"])
 ```

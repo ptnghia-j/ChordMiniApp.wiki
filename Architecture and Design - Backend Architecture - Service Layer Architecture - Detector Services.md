@@ -1,16 +1,5 @@
 # Detector Services
 
-<!-- WIKI-CONTEXT:START -->
-## Wiki context
-**Page role:** This is a topic guide for understanding ownership boundaries, dependencies, and design choices before changing implementation.
-
-**Use this page when:** Use it when you need to understand ownership boundaries, dependencies, and design choices before changing implementation.
-
-**Keep in sync with:** `docs/architecture/system-overview.md`, `docs/architecture/runtime-and-deployment.md`, `src/app/api/`, `python_backend/app_factory.py`, `python_backend/blueprints/`, `python_backend/services/`.
-
-**Related pages:** [Wiki Home](../../../Getting%20Started.md), [Service Layer Architecture home](Service%20Layer%20Architecture.md), [Audio Processing Services](Audio%20Processing%20Services.md), [Lyrics Synchronization Services](Lyrics%20Synchronization%20Services.md), [Service Layer Architecture](Service%20Layer%20Architecture.md), [YouTube Integration Services](YouTube%20Integration%20Services.md), [API Reference](../../../API%20Reference/API%20Reference.md), [Troubleshooting](../../../Troubleshooting%20and%20FAQ.md).
-<!-- WIKI-CONTEXT:END -->
-
 ## Table of Contents
 1. [Introduction](#introduction)
 2. [Project Structure](#project-structure)

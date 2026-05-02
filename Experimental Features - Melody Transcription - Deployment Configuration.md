@@ -1,16 +1,5 @@
 # Deployment Configuration
 
-<!-- WIKI-CONTEXT:START -->
-## Wiki context
-**Page role:** This is a topic guide for configuring runtime environments, containers, ports, service URLs, or production operations.
-
-**Use this page when:** Use it when you need to configure runtime environments, containers, ports, service URLs, or production operations.
-
-**Keep in sync with:** `SongFormer/`, `sheetsage/`, `src/app/api/segmentation/`, `src/app/api/transcribe-sheetsage/route.ts`, `src/services/sheetsage/`.
-
-**Related pages:** [Wiki Home](../../Getting%20Started.md), [Melody Transcription home](Melody%20Transcription.md), [API Integration](API%20Integration.md), [Melody Transcription](Melody%20Transcription.md), [Sheet Sage Algorithm](Sheet%20Sage%20Algorithm.md), [API Reference](../../API%20Reference/API%20Reference.md), [Troubleshooting](../../Troubleshooting%20and%20FAQ.md).
-<!-- WIKI-CONTEXT:END -->
-
 ## Table of Contents
 1. [Introduction](#introduction)
 2. [Project Structure](#project-structure)
@@ -109,7 +98,7 @@ CR --> GPU["Optional GPU Devices"]
 - Base OS and tools: Ubuntu 18.04 with Python 3, FFmpeg, FluidSynth, and build essentials.
 - Dependencies: Includes specific versions for Cython, NumPy, Numba, Resampy, SciPy, and others.
 - Build-time assets: Downloads and compiles Melisma key extraction tool from CMU.
-- Runtime: Exposes the configured PORT (8082 locally, 8080 on the current Cloud Run service); runs Gunicorn with 1 worker and 4 threads; container command timeout is 900 seconds while the current Cloud Run request timeout is 300 seconds.
+- Runtime: Exposes port 8082; runs Gunicorn with 1 worker and 4 threads; timeout set to 900 seconds.
 - Environment variables: PORT, SHEETSAGE_PRELOAD, SHEETSAGE_CACHE_DIR.
 
 ```mermaid
@@ -118,8 +107,8 @@ Start(["Build Image"]) --> Base["Install Ubuntu Packages<br/>Python, FFmpeg, Flu
 Base --> Deps["Install Python Dependencies<br/>Cython, NumPy, Numba, Resampy, etc."]
 Deps --> Assets["Download and Compile Melisma"]
 Assets --> Workdir["Set Working Directory and Cache"]
-Workdir --> Expose["Expose Configured PORT<br/>8082 local / 8080 Cloud Run"]
-Expose --> CMD["Run Gunicorn with Workers and Threads<br/>Command Timeout 900s"]
+Workdir --> Expose["Expose Port 8082"]
+Expose --> CMD["Run Gunicorn with Workers and Threads<br/>Timeout 900s"]
 CMD --> End(["Container Ready"])
 ```
 
@@ -285,7 +274,7 @@ API --> FB["Firebase Functions/Hosting"]
 
 ## Performance Considerations
 - Resource allocation:
-  - Sheetsage container exposes the configured PORT and runs with 1 worker and 4 threads; current Cloud Run resources are gen2, 4 vCPUs, 8Gi memory, concurrency 1, and 300 second request timeout.
+  - Sheetsage container exposes port 8082 and runs with 1 worker and 4 threads; timeout configured to 900 seconds.
   - Backend container sets upload timeout to 600 seconds and content length limit suitable for large audio files.
 - Scaling:
   - Cloud Run supports automatic scaling; configure concurrency and max instances per revision based on workload.

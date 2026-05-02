@@ -1,16 +1,5 @@
 # Sheet Music Display
 
-<!-- WIKI-CONTEXT:START -->
-## Wiki context
-**Page role:** This is a topic guide for understanding the Visualization and User Interface area: analysis UI, chord grid, playback controls, guitar diagrams, piano visualizer, and sheet music surfaces.
-
-**Use this page when:** Use it when you need to understand the Visualization and User Interface area: analysis UI, chord grid, playback controls, guitar diagrams, piano visualizer, and sheet music surfaces.
-
-**Keep in sync with:** `src/components/chord-analysis/`, `src/components/chord-playback/`, `src/components/piano-visualizer/`, `src/components/analysis/`.
-
-**Related pages:** [Wiki Home](../Getting%20Started.md), [Visualization and User Interface home](Visualization%20and%20User%20Interface.md), [Chord Analysis Interface](Chord%20Analysis%20Interface.md), [Chord Playback Controls](Chord%20Playback%20Controls.md), [Piano Visualizer](Piano%20Visualizer.md), [Visualization and User Interface](Visualization%20and%20User%20Interface.md), [API Reference](../API%20Reference/API%20Reference.md), [Troubleshooting](../Troubleshooting%20and%20FAQ.md).
-<!-- WIKI-CONTEXT:END -->
-
 ## Update Summary
 **Changes Made**
 - Updated key signature processing section to reflect the extraction of key signature logic into dedicated `useSheetMusicModel key-section processing` utility function

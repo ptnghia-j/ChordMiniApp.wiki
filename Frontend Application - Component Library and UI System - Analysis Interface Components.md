@@ -1,16 +1,5 @@
 # Analysis Interface Components
 
-<!-- WIKI-CONTEXT:START -->
-## Wiki context
-**Page role:** This is a topic guide for modifying React components or understand how a visible UI surface is assembled.
-
-**Use this page when:** Use it when you need to modify React components or understand how a visible UI surface is assembled.
-
-**Keep in sync with:** `src/app/`, `src/components/`, `src/hooks/`, `src/stores/`, `src/services/`.
-
-**Related pages:** [Wiki Home](../../Getting%20Started.md), [Component Library and UI System home](Component%20Library%20and%20UI%20System.md), [Chatbot Interface Component](Chatbot%20Interface%20Component.md), [Chord Analysis Components](Chord%20Analysis%20Components.md), [Chord Playback Components](Chord%20Playback%20Components.md), [Common Components](Common%20Components.md), [Component Library and UI System](Component%20Library%20and%20UI%20System.md), [Homepage and Landing Components](Homepage%20and%20Landing%20Components.md), [API Reference](../../API%20Reference/API%20Reference.md), [Troubleshooting](../../Troubleshooting%20and%20FAQ.md).
-<!-- WIKI-CONTEXT:END -->
-
 ## Update Summary
 **Changes Made**
 - Enhanced cache pipeline system documentation with new `applyCachedTranscriptionIfAvailable` function
@@ -68,8 +57,8 @@ UAO["useAnalyzePageOrchestrator"]
 end
 subgraph "Enhanced Cache Pipeline"
 CTI["applyCachedTranscriptionIfAvailable"]
-FSC["FirestoreService"]
-FSS["FirebaseStorageSimplified"]
+FSC["firestoreService"]
+FSS["firebaseStorageSimplified"]
 AES["audioExtractionSimplified"]
 end
 subgraph "Services"
@@ -390,7 +379,7 @@ HeroUIChordModelSelector --> modelFiltering : "uses"
 - [modelFiltering.ts:1-179](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/utils/modelFiltering.ts#L1-L179)
 
 ### State Management Integration
-State management spans hooks, Zustand store, and orchestration:
+State management spans hooks, zustand store, and orchestration:
 - useModelState: Initializes and persists model selections, exposes refs for latest values.
 - analysisStore: Centralized state for analysis results, processing flags, cache state, and actions.
 - useAnalyzePageOrchestrator: Coordinates extraction, cache checks, and analysis execution, updating store accordingly.
@@ -520,8 +509,8 @@ PB --> EN["ExtractionNotification"]
 HBMS --> MF["modelFiltering"]
 HCMS --> MF
 UAO["useAnalyzePageOrchestrator"] --> CTI["applyCachedTranscriptionIfAvailable"]
-CTI --> FSC["FirestoreService"]
-CTI --> FSS["FirebaseStorageSimplified"]
+CTI --> FSC["firestoreService"]
+CTI --> FSS["firebaseStorageSimplified"]
 AES["audioExtractionSimplified"] --> FSS
 UAO --> AAS["audioAnalysisService"]
 AAS --> CRS["chordRecognitionService"]

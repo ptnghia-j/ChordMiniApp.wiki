@@ -1,17 +1,5 @@
 # Model Management
 
-<!-- WIKI-CONTEXT:START -->
-## Wiki context
-**Page role:** This is a topic guide for working with model selection, loading, inference, training, or detector behavior.
-
-**Use this page when:** Use it when you need to work with model selection, loading, inference, training, or detector behavior.
-
-**Keep in sync with:** `python_backend/models/`, `python_backend/services/detectors/`, `docs/models/ml-models-and-persistence.md`.
-**Boundary note:** Use this section for model families and training/evaluation context. Audio Processing pages explain how model output becomes product behavior.
-
-**Related pages:** [Wiki Home](../Getting%20Started.md), [Machine Learning Models home](Machine%20Learning%20Models.md), [Adding New Models](Adding%20New%20Models.md), [Machine Learning Models](Machine%20Learning%20Models.md), [Model Training and Evaluation](Model%20Training%20and%20Evaluation.md), [API Reference](../API%20Reference/API%20Reference.md), [Troubleshooting](../Troubleshooting%20and%20FAQ.md).
-<!-- WIKI-CONTEXT:END -->
-
 ## Table of Contents
 1. [Introduction](#introduction)
 2. [Project Structure](#project-structure)
@@ -270,7 +258,7 @@ class SongFormerService {
 +string model_name
 +string checkpoint
 +string config_path
-+Path SongFormer_root
++Path songformer_root
 -Any _module
 -bool _initialized
 -Lock _lock

@@ -1,16 +1,5 @@
 # Sheet Sage Algorithm
 
-<!-- WIKI-CONTEXT:START -->
-## Wiki context
-**Page role:** This is a topic guide for understanding the Experimental Features area: optional and evolving capabilities such as SongFormer segmentation and Sheet Sage melody transcription.
-
-**Use this page when:** Use it when you need to understand the Experimental Features area: optional and evolving capabilities such as SongFormer segmentation and Sheet Sage melody transcription.
-
-**Keep in sync with:** `SongFormer/`, `sheetsage/`, `src/app/api/segmentation/`, `src/app/api/transcribe-sheetsage/route.ts`, `src/services/sheetsage/`.
-
-**Related pages:** [Wiki Home](../../Getting%20Started.md), [Melody Transcription home](Melody%20Transcription.md), [API Integration](API%20Integration.md), [Deployment Configuration](Deployment%20Configuration.md), [Melody Transcription](Melody%20Transcription.md), [API Reference](../../API%20Reference/API%20Reference.md), [Troubleshooting](../../Troubleshooting%20and%20FAQ.md).
-<!-- WIKI-CONTEXT:END -->
-
 ## Table of Contents
 1. [Introduction](#introduction)
 2. [Project Structure](#project-structure)

@@ -1,16 +1,5 @@
 # Data Flow and State Synchronization
 
-<!-- WIKI-CONTEXT:START -->
-## Wiki context
-**Page role:** This is a topic guide for changing state ownership, derived data, or synchronization behavior in the analysis experience.
-
-**Use this page when:** Use it when you need to change state ownership, derived data, or synchronization behavior in the analysis experience.
-
-**Keep in sync with:** `src/app/`, `src/components/`, `src/hooks/`, `src/stores/`, `src/services/`.
-
-**Related pages:** [Wiki Home](../../Getting%20Started.md), [State Management and Data Flow home](State%20Management%20and%20Data%20Flow.md), [Context Providers and React Hooks](Context%20Providers%20and%20React%20Hooks.md), [Global State Stores](Global%20State%20Stores.md), [State Management and Data Flow](State%20Management%20and%20Data%20Flow.md), [API Reference](../../API%20Reference/API%20Reference.md), [Troubleshooting](../../Troubleshooting%20and%20FAQ.md).
-<!-- WIKI-CONTEXT:END -->
-
 ## Update Summary
 **Changes Made**
 - Updated master clock architecture documentation to reflect the new unified time synchronization approach

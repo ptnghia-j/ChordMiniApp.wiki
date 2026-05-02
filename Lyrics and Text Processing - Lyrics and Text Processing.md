@@ -1,39 +1,5 @@
 # Lyrics and Text Processing
 
-<!-- WIKI-CONTEXT:START -->
-## Wiki context
-**Page role:** This is a section landing for Lyrics and Text Processing. It maps the child pages and clarifies source-of-truth boundaries.
-
-**Use this page when:** Use it first when entering this folder. It tells you which child page to read next and how this section avoids overlap with nearby sections.
-
-**Keep in sync with:** `src/services/lyrics/`, `src/components/lyrics/`, `src/app/api/transcribe-lyrics/route.ts`, `python_backend/services/lyrics/`.
-
-**Related pages:** [Wiki Home](../Getting%20Started.md), [Chatbot Integration](Chatbot%20Integration.md), [Lyrics Services](Lyrics%20Services.md), [Text Processing Pipeline](Text%20Processing%20Pipeline.md), [API Reference](../API%20Reference/API%20Reference.md), [Troubleshooting](../Troubleshooting%20and%20FAQ.md).
-<!-- WIKI-CONTEXT:END -->
-
-<!-- SECTION-GUIDE:START -->
-## Section guide
-This page is the map for the **Lyrics and Text Processing** section. Start here when you are not sure which deeper page owns the detail you need.
-
-### Pages in this section
-| Page | Use it for |
-| --- | --- |
-| [Chatbot Integration](Chatbot%20Integration.md) | Debug lyric lookup, transcription, synchronization, translation, or chatbot context |
-| [Lyrics Services](Lyrics%20Services.md) | Change service-layer orchestration, external calls, or cross-module behavior |
-| [Text Processing Pipeline](Text%20Processing%20Pipeline.md) | Debug lyric lookup, transcription, synchronization, translation, or chatbot context |
-
-### Reading paths
-- New contributor: start with this section guide, then read the highest-level overview page before opening implementation-specific pages.
-- Feature work: find the page that names the feature or subsystem, then follow its source references into `src/`, `python_backend/`, `SongFormer/`, or `sheetsage/`.
-- Debugging: pair the topic page with [Troubleshooting](../Troubleshooting%20and%20FAQ.md) and the relevant API or service page.
-
-### Scope boundary
-Keep this section focused on its named responsibility and link to nearby sections rather than duplicating their details.
-
-### Source-of-truth anchors
-Keep this section aligned with `src/services/lyrics/`, `src/components/lyrics/`, `src/app/api/transcribe-lyrics/route.ts`, `python_backend/services/lyrics/`.
-<!-- SECTION-GUIDE:END -->
-
 ## Table of Contents
 1. [Introduction](#introduction)
 2. [Project Structure](#project-structure)

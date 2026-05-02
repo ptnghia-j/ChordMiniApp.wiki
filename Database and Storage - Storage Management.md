@@ -1,16 +1,5 @@
 # Storage Management
 
-<!-- WIKI-CONTEXT:START -->
-## Wiki context
-**Page role:** This is a topic guide for debugging cached audio, Firestore documents, Firebase Storage, or temporary offload behavior.
-
-**Use this page when:** Use it when you need to debug cached audio, Firestore documents, Firebase Storage, or temporary offload behavior.
-
-**Keep in sync with:** `src/services/firebase/`, `src/config/firebase.ts`, `Firebase/`, `docs/database/`.
-
-**Related pages:** [Wiki Home](../Getting%20Started.md), [Database and Storage home](Database%20and%20Storage.md), [Data Models and Collections](Data%20Models%20and%20Collections.md), [Database and Storage](Database%20and%20Storage.md), [Firebase Integration](Firebase%20Integration.md), [API Reference](../API%20Reference/API%20Reference.md), [Troubleshooting](../Troubleshooting%20and%20FAQ.md).
-<!-- WIKI-CONTEXT:END -->
-
 ## Table of Contents
 1. [Introduction](#introduction)
 2. [Project Structure](#project-structure)
@@ -47,7 +36,7 @@ ODR["Offload Delete Route<br/>(route.ts)"]
 end
 subgraph "Firebase"
 FR["Storage Rules<br/>(storage.rules)"]
-FC["Firebase Config<br/>(Firebase.ts)"]
+FC["Firebase Config<br/>(firebase.ts)"]
 FJ["Firebase Config JSON<br/>(firebase.json)"]
 end
 subgraph "Python Backend"
@@ -72,7 +61,7 @@ TFPY --> FR
 - [route.ts:1-49](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/app/api/offload/delete/route.ts#L1-L49)
 - [storageMonitoringService.ts:1-297](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/services/storage/storageMonitoringService.ts#L1-L297)
 - [storage.rules:1-92](https://github.com/ptnghia-j/ChordMiniApp/blob/main/firebase/storage.rules#L1-L92)
-- [Firebase.ts:1-537](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/config/firebase.ts#L1-L537)
+- [firebase.ts:1-537](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/config/firebase.ts#L1-L537)
 - [firebase.json:1-9](https://github.com/ptnghia-j/ChordMiniApp/blob/main/firebase/firebase.json#L1-L9)
 - [tempfiles.py:1-136](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/services/audio/tempfiles.py#L1-L136)
 
@@ -84,7 +73,7 @@ TFPY --> FR
 - [route.ts:1-49](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/app/api/offload/delete/route.ts#L1-L49)
 - [storageMonitoringService.ts:1-297](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/services/storage/storageMonitoringService.ts#L1-L297)
 - [storage.rules:1-92](https://github.com/ptnghia-j/ChordMiniApp/blob/main/firebase/storage.rules#L1-L92)
-- [Firebase.ts:1-537](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/config/firebase.ts#L1-L537)
+- [firebase.ts:1-537](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/config/firebase.ts#L1-L537)
 - [firebase.json:1-9](https://github.com/ptnghia-j/ChordMiniApp/blob/main/firebase/firebase.json#L1-L9)
 - [tempfiles.py:1-136](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/services/audio/tempfiles.py#L1-L136)
 
@@ -105,7 +94,7 @@ TFPY --> FR
 - [streamingFirebaseUpload.ts:1-563](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/services/firebase/streamingFirebaseUpload.ts#L1-L563)
 - [localAudioStorageService.ts:1-238](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/services/storage/localAudioStorageService.ts#L1-L238)
 - [storageMonitoringService.ts:1-297](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/services/storage/storageMonitoringService.ts#L1-L297)
-- [Firebase.ts:1-537](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/config/firebase.ts#L1-L537)
+- [firebase.ts:1-537](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/config/firebase.ts#L1-L537)
 - [storage.rules:1-92](https://github.com/ptnghia-j/ChordMiniApp/blob/main/firebase/storage.rules#L1-L92)
 - [tempfiles.py:1-136](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/services/audio/tempfiles.py#L1-L136)
 
@@ -341,7 +330,7 @@ StorageMonitoringService --> CostEstimate : "returns"
 **Section sources**
 - [storage.rules:44-55](https://github.com/ptnghia-j/ChordMiniApp/blob/main/firebase/storage.rules#L44-L55)
 - [storage.rules:72-84](https://github.com/ptnghia-j/ChordMiniApp/blob/main/firebase/storage.rules#L72-L84)
-- [Firebase.ts:522-536](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/config/firebase.ts#L522-L536)
+- [firebase.ts:522-536](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/config/firebase.ts#L522-L536)
 - [offloadUploadService.ts:96-100](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/services/storage/offloadUploadService.ts#L96-L100)
 
 ### Firebase Integration
@@ -356,7 +345,7 @@ StorageMonitoringService --> CostEstimate : "returns"
 - [firebase.json:6-8](https://github.com/ptnghia-j/ChordMiniApp/blob/main/firebase/firebase.json#L6-L8)
 - [storage.rules:1-92](https://github.com/ptnghia-j/ChordMiniApp/blob/main/firebase/storage.rules#L1-L92)
 - [verify-firebase-audio-cors.mjs:123-164](https://github.com/ptnghia-j/ChordMiniApp/blob/main/scripts/verify-firebase-audio-cors.mjs#L123-L164)
-- [Firebase.ts:522-536](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/config/firebase.ts#L522-L536)
+- [firebase.ts:522-536](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/config/firebase.ts#L522-L536)
 
 ## Dependency Analysis
 - OffloadUploadService depends on Firebase Storage SDK and App Check.

@@ -1,16 +1,5 @@
 # Firebase Service
 
-<!-- WIKI-CONTEXT:START -->
-## Wiki context
-**Page role:** This is a topic guide for tracing a request or response contract across the frontend BFF, Flask backend, or optional services.
-
-**Use this page when:** Use it when you need to trace a request or response contract across the frontend BFF, Flask backend, or optional services.
-
-**Keep in sync with:** `src/app/`, `src/components/`, `src/hooks/`, `src/stores/`, `src/services/`.
-
-**Related pages:** [Wiki Home](../../Getting%20Started.md), [API Integration and Service Layer home](API%20Integration%20and%20Service%20Layer.md), [API Integration and Service Layer](API%20Integration%20and%20Service%20Layer.md), [Audio Processing Service](Audio%20Processing%20Service.md), [Chord Analysis Service](Chord%20Analysis%20Service.md), [Chord Playback Service](Chord%20Playback%20Service.md), [Core API Service](Core%20API%20Service.md), [Lyrics Service](Lyrics%20Service.md), [API Reference](../../API%20Reference/API%20Reference.md), [Troubleshooting](../../Troubleshooting%20and%20FAQ.md).
-<!-- WIKI-CONTEXT:END -->
-
 ## Table of Contents
 1. [Introduction](#introduction)
 2. [Project Structure](#project-structure)
@@ -41,7 +30,7 @@ RF["useFirebaseReadiness.ts"]
 CO["clientOnlyFirebase.ts"]
 end
 subgraph "Configuration"
-FC["Firebase.ts"]
+FC["firebase.ts"]
 PC["publicConfig.ts"]
 end
 subgraph "Services"
@@ -72,7 +61,7 @@ PC --> FC
 ```
 
 **Diagram sources**
-- [Firebase.ts:1-537](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/config/firebase.ts#L1-L537)
+- [firebase.ts:1-537](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/config/firebase.ts#L1-L537)
 - [firebaseService.ts:1-156](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/services/firebase/firebaseService.ts#L1-L156)
 - [firestoreService.ts:1-800](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/services/firebase/firestoreService.ts#L1-L800)
 - [firebaseStorageService.ts:1-414](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/services/firebase/firebaseStorageService.ts#L1-L414)
@@ -87,7 +76,7 @@ PC --> FC
 - [storage.rules:1-92](https://github.com/ptnghia-j/ChordMiniApp/blob/main/firebase/storage.rules#L1-L92)
 
 **Section sources**
-- [Firebase.ts:1-537](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/config/firebase.ts#L1-L537)
+- [firebase.ts:1-537](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/config/firebase.ts#L1-L537)
 - [firebase.json:1-10](https://github.com/ptnghia-j/ChordMiniApp/blob/main/firebase/firebase.json#L1-L10)
 
 ## Core Components
@@ -98,7 +87,7 @@ PC --> FC
 - Security rules: Firestore and Storage rules enforcing validation, rate limits, and access control.
 
 **Section sources**
-- [Firebase.ts:1-537](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/config/firebase.ts#L1-L537)
+- [firebase.ts:1-537](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/config/firebase.ts#L1-L537)
 - [firestoreService.ts:1-800](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/services/firebase/firestoreService.ts#L1-L800)
 - [firebaseStorageService.ts:1-414](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/services/firebase/firebaseStorageService.ts#L1-L414)
 - [streamingFirebaseUpload.ts:1-563](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/services/firebase/streamingFirebaseUpload.ts#L1-L563)
@@ -117,7 +106,7 @@ The Firebase integration follows a layered architecture:
 ```mermaid
 graph TB
 UI["Frontend Components<br/>FirebaseInitializer.tsx<br/>useFirebaseReadiness.ts"]
-CFG["Configuration<br/>Firebase.ts<br/>publicConfig.ts"]
+CFG["Configuration<br/>firebase.ts<br/>publicConfig.ts"]
 SVC["Services<br/>firestoreService.ts<br/>firebaseStorageService.ts<br/>streamingFirebaseUpload.ts"]
 CACHE["Cache<br/>smartFirebaseCache.ts"]
 SEC["Security Rules<br/>firestore.rules<br/>storage.rules"]
@@ -128,7 +117,7 @@ SVC --> SEC
 ```
 
 **Diagram sources**
-- [Firebase.ts:1-537](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/config/firebase.ts#L1-L537)
+- [firebase.ts:1-537](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/config/firebase.ts#L1-L537)
 - [firestoreService.ts:1-800](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/services/firebase/firestoreService.ts#L1-L800)
 - [firebaseStorageService.ts:1-414](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/services/firebase/firebaseStorageService.ts#L1-L414)
 - [streamingFirebaseUpload.ts:1-563](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/services/firebase/streamingFirebaseUpload.ts#L1-L563)
@@ -149,7 +138,7 @@ SVC --> SEC
 sequenceDiagram
 participant C as "Client"
 participant PC as "publicConfig.ts"
-participant FC as "Firebase.ts"
+participant FC as "firebase.ts"
 participant AC as "App Check"
 participant AU as "Auth"
 C->>FC : preloadFirebase()
@@ -164,11 +153,11 @@ FC-->>C : Ready
 ```
 
 **Diagram sources**
-- [Firebase.ts:43-125](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/config/firebase.ts#L43-L125)
+- [firebase.ts:43-125](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/config/firebase.ts#L43-L125)
 - [publicConfig.ts:63-108](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/config/publicConfig.ts#L63-L108)
 
 **Section sources**
-- [Firebase.ts:1-537](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/config/firebase.ts#L1-L537)
+- [firebase.ts:1-537](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/config/firebase.ts#L1-L537)
 - [publicConfig.ts:1-218](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/config/publicConfig.ts#L1-L218)
 
 ### Firestore Service for Document-Based Data Storage
@@ -241,7 +230,7 @@ FSS-->>UI : {audioUrl, storagePath, fileSize}
 sequenceDiagram
 participant UI as "Client Component"
 participant CF as "clientOnlyFirebase.ts"
-participant FC as "Firebase.ts"
+participant FC as "firebase.ts"
 participant AU as "Auth"
 UI->>CF : importFirebaseAuth()
 CF->>FC : ensureAuthReady(timeout)
@@ -256,10 +245,10 @@ CF-->>UI : Auth State
 
 **Diagram sources**
 - [clientOnlyFirebase.ts:76-131](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/utils/clientOnlyFirebase.ts#L76-L131)
-- [Firebase.ts:148-329](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/config/firebase.ts#L148-L329)
+- [firebase.ts:148-329](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/config/firebase.ts#L148-L329)
 
 **Section sources**
-- [Firebase.ts:1-537](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/config/firebase.ts#L1-L537)
+- [firebase.ts:1-537](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/config/firebase.ts#L1-L537)
 - [clientOnlyFirebase.ts:1-146](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/utils/clientOnlyFirebase.ts#L1-L146)
 
 ### Frontend Integration Patterns
@@ -269,7 +258,7 @@ CF-->>UI : Auth State
 
 ```mermaid
 graph LR
-FI["FirebaseInitializer.tsx"] --> FC["Firebase.ts"]
+FI["FirebaseInitializer.tsx"] --> FC["firebase.ts"]
 RF["useFirebaseReadiness.ts"] --> FC
 CO["clientOnlyFirebase.ts"] --> FC
 FC --> FS["firestoreService.ts"]
@@ -281,7 +270,7 @@ FC --> SFU["streamingFirebaseUpload.ts"]
 - [FirebaseInitializer.tsx:1-62](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/components/layout/FirebaseInitializer.tsx#L1-L62)
 - [useFirebaseReadiness.ts:1-61](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/hooks/firebase/useFirebaseReadiness.ts#L1-L61)
 - [clientOnlyFirebase.ts:1-146](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/utils/clientOnlyFirebase.ts#L1-L146)
-- [Firebase.ts:1-537](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/config/firebase.ts#L1-L537)
+- [firebase.ts:1-537](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/config/firebase.ts#L1-L537)
 
 **Section sources**
 - [FirebaseInitializer.tsx:1-62](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/components/layout/FirebaseInitializer.tsx#L1-L62)
@@ -317,7 +306,7 @@ AuthCheck --> |Denied| Deny
 
 ```mermaid
 graph TB
-PC["publicConfig.ts"] --> FC["Firebase.ts"]
+PC["publicConfig.ts"] --> FC["firebase.ts"]
 FC --> FS["firestoreService.ts"]
 FC --> FSS["firebaseStorageService.ts"]
 FC --> SFU["streamingFirebaseUpload.ts"]
@@ -330,7 +319,7 @@ FC --> SR["storage.rules"]
 
 **Diagram sources**
 - [publicConfig.ts:1-218](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/config/publicConfig.ts#L1-L218)
-- [Firebase.ts:1-537](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/config/firebase.ts#L1-L537)
+- [firebase.ts:1-537](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/config/firebase.ts#L1-L537)
 - [firestoreService.ts:1-800](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/services/firebase/firestoreService.ts#L1-L800)
 - [firebaseStorageService.ts:1-414](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/services/firebase/firebaseStorageService.ts#L1-L414)
 - [streamingFirebaseUpload.ts:1-563](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/services/firebase/streamingFirebaseUpload.ts#L1-L563)
@@ -340,7 +329,7 @@ FC --> SR["storage.rules"]
 
 **Section sources**
 - [publicConfig.ts:1-218](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/config/publicConfig.ts#L1-L218)
-- [Firebase.ts:1-537](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/config/firebase.ts#L1-L537)
+- [firebase.ts:1-537](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/config/firebase.ts#L1-L537)
 - [firestoreService.ts:1-800](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/services/firebase/firestoreService.ts#L1-L800)
 - [firebaseStorageService.ts:1-414](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/services/firebase/firebaseStorageService.ts#L1-L414)
 - [streamingFirebaseUpload.ts:1-563](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/services/firebase/streamingFirebaseUpload.ts#L1-L563)
@@ -364,7 +353,7 @@ FC --> SR["storage.rules"]
 - Initialization delays: preload Firebase early via FirebaseInitializer and use readiness hooks to coordinate operations.
 
 **Section sources**
-- [Firebase.ts:200-252](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/config/firebase.ts#L200-L252)
+- [firebase.ts:200-252](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/config/firebase.ts#L200-L252)
 - [firestoreService.ts:462-467](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/services/firebase/firestoreService.ts#L462-L467)
 - [firebaseStorageService.ts:282-300](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/services/firebase/firebaseStorageService.ts#L282-L300)
 - [streamingFirebaseUpload.ts:334-431](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/services/firebase/streamingFirebaseUpload.ts#L334-L431)

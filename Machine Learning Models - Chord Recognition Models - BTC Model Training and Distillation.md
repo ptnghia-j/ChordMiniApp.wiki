@@ -1,16 +1,5 @@
 # BTC Model Training and Distillation
 
-<!-- WIKI-CONTEXT:START -->
-## Wiki context
-**Page role:** This is a topic guide for working with model selection, loading, inference, training, or detector behavior.
-
-**Use this page when:** Use it when you need to work with model selection, loading, inference, training, or detector behavior.
-
-**Keep in sync with:** `python_backend/models/`, `python_backend/services/detectors/`, `docs/models/ml-models-and-persistence.md`, `python_backend/services/audio/chord_recognition_service.py`, `src/services/chord-analysis/`.
-
-**Related pages:** [Wiki Home](../../Getting%20Started.md), [Chord Recognition Models home](Chord%20Recognition%20Models.md), [Chord Recognition Models](Chord%20Recognition%20Models.md), [Chord-CNN-LSTM Architecture](Chord-CNN-LSTM%20Architecture.md), [Model Comparison and Evaluation](Model%20Comparison%20and%20Evaluation.md), [API Reference](../../API%20Reference/API%20Reference.md), [Troubleshooting](../../Troubleshooting%20and%20FAQ.md).
-<!-- WIKI-CONTEXT:END -->
-
 ## Table of Contents
 1. [Introduction](#introduction)
 2. [Project Structure](#project-structure)

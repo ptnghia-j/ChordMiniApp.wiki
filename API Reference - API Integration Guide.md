@@ -1,17 +1,5 @@
 # API Integration Guide
 
-<!-- WIKI-CONTEXT:START -->
-## Wiki context
-**Page role:** This is a topic guide for tracing a request or response contract across the frontend BFF, Flask backend, or optional services.
-
-**Use this page when:** Use it when you need to trace a request or response contract across the frontend BFF, Flask backend, or optional services.
-
-**Keep in sync with:** `src/app/api/`, `python_backend/blueprints/`, `docs/api/flask-backend.md`, `docs/api/nextjs-route-handlers.md`.
-**Boundary note:** Use this section for route-level contracts. Use Architecture and Design for why the boundaries exist and Backend Services for Python implementation details.
-
-**Related pages:** [Wiki Home](../Getting%20Started.md), [API Reference home](API%20Reference.md), [API Reference](API%20Reference.md), [Backend API](Backend%20API.md), [Frontend API](Frontend%20API.md), [Troubleshooting](../Troubleshooting%20and%20FAQ.md).
-<!-- WIKI-CONTEXT:END -->
-
 ## Table of Contents
 1. [Introduction](#introduction)
 2. [Project Structure](#project-structure)

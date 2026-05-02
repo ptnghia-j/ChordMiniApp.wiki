@@ -1,41 +1,5 @@
 # Machine Learning Services
 
-<!-- WIKI-CONTEXT:START -->
-## Wiki context
-**Page role:** This is a section landing for Machine Learning Services. It maps the child pages and clarifies source-of-truth boundaries.
-
-**Use this page when:** Use it first when entering this folder. It tells you which child page to read next and how this section avoids overlap with nearby sections.
-
-**Keep in sync with:** `python_backend/app_factory.py`, `python_backend/blueprints/`, `python_backend/services/`, `docs/api/flask-backend.md`.
-**Boundary note:** Use this section for Python runtime behavior. Architecture and Design keeps the cross-system picture; API Reference keeps route contracts.
-
-**Related pages:** [Wiki Home](../../Getting%20Started.md), [Backend Services home](../Backend%20Services.md), [Audio Processing Services](Audio%20Processing%20Services.md), [Detector Implementations](Detector%20Implementations.md), [Model Management](Model%20Management.md), [Performance Optimization](Performance%20Optimization.md), [API Reference](../../API%20Reference/API%20Reference.md), [Troubleshooting](../../Troubleshooting%20and%20FAQ.md).
-<!-- WIKI-CONTEXT:END -->
-
-<!-- SECTION-GUIDE:START -->
-## Section guide
-This page is the map for the **Machine Learning Services** section. Start here when you are not sure which deeper page owns the detail you need.
-
-### Pages in this section
-| Page | Use it for |
-| --- | --- |
-| [Audio Processing Services](Audio%20Processing%20Services.md) | Change service-layer orchestration, external calls, or cross-module behavior |
-| [Detector Implementations](Detector%20Implementations.md) | Change service-layer orchestration, external calls, or cross-module behavior |
-| [Model Management](Model%20Management.md) | Change service-layer orchestration, external calls, or cross-module behavior |
-| [Performance Optimization](Performance%20Optimization.md) | Change service-layer orchestration, external calls, or cross-module behavior |
-
-### Reading paths
-- New contributor: start with this section guide, then read the highest-level overview page before opening implementation-specific pages.
-- Feature work: find the page that names the feature or subsystem, then follow its source references into `src/`, `python_backend/`, `SongFormer/`, or `sheetsage/`.
-- Debugging: pair the topic page with [Troubleshooting](../../Troubleshooting%20and%20FAQ.md) and the relevant API or service page.
-
-### Scope boundary
-Use this section for Python runtime behavior. Architecture and Design keeps the cross-system picture; API Reference keeps route contracts.
-
-### Source-of-truth anchors
-Keep this section aligned with `python_backend/app_factory.py`, `python_backend/blueprints/`, `python_backend/services/`, `docs/api/flask-backend.md`.
-<!-- SECTION-GUIDE:END -->
-
 ## Table of Contents
 1. [Introduction](#introduction)
 2. [Project Structure](#project-structure)

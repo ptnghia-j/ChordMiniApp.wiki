@@ -1,17 +1,5 @@
 # Next.js Application Architecture
 
-<!-- WIKI-CONTEXT:START -->
-## Wiki context
-**Page role:** This is a topic guide for understanding ownership boundaries, dependencies, and design choices before changing implementation.
-
-**Use this page when:** Use it when you need to understand ownership boundaries, dependencies, and design choices before changing implementation.
-
-**Keep in sync with:** `src/app/`, `src/components/`, `src/hooks/`, `src/stores/`, `src/services/`.
-**Boundary note:** Use this section for React, App Router, hooks, stores, and browser/BFF service composition. Visualization and UI pages focus on user-facing analysis surfaces.
-
-**Related pages:** [Wiki Home](../Getting%20Started.md), [Frontend Application home](Frontend%20Application.md), [Frontend Application](Frontend%20Application.md), [API Reference](../API%20Reference/API%20Reference.md), [Troubleshooting](../Troubleshooting%20and%20FAQ.md).
-<!-- WIKI-CONTEXT:END -->
-
 ## Table of Contents
 1. [Introduction](#introduction)
 2. [Project Structure](#project-structure)
@@ -323,7 +311,7 @@ graph TB
 subgraph "Webpack SplitChunks Groups"
 FW["framework-react"]
 FN["framework-next"]
-VF["vendor-Firebase"]
+VF["vendor-firebase"]
 VUI["vendor-ui"]
 VC["vendor-charts"]
 VA["vendor-audio"]

@@ -1,16 +1,5 @@
 # Beats Blueprint
 
-<!-- WIKI-CONTEXT:START -->
-## Wiki context
-**Page role:** This is a topic guide for understanding route ownership, validators, request handling, and service handoff for this backend blueprint.
-
-**Use this page when:** Use it when you need to understand route ownership, validators, request handling, and service handoff for this backend blueprint.
-
-**Keep in sync with:** `python_backend/app_factory.py`, `python_backend/blueprints/`, `python_backend/services/`, `docs/api/flask-backend.md`, `python_backend/services/audio/beat_detection_service.py`, `python_backend/blueprints/beats/routes.py`.
-
-**Related pages:** [Wiki Home](../../Getting%20Started.md), [Blueprint Services home](Blueprint%20Services.md), [Audio Blueprint](Audio%20Blueprint.md), [Blueprint Services](Blueprint%20Services.md), [Chords Blueprint](Chords%20Blueprint.md), [Docs Blueprint](Docs%20Blueprint.md), [Health Blueprint](Health%20Blueprint.md), [Lyrics Blueprint](Lyrics%20Blueprint.md), [API Reference](../../API%20Reference/API%20Reference.md), [Troubleshooting](../../Troubleshooting%20and%20FAQ.md).
-<!-- WIKI-CONTEXT:END -->
-
 ## Table of Contents
 1. [Introduction](#introduction)
 2. [Project Structure](#project-structure)
@@ -108,7 +97,7 @@ PATHS --> TF
 ## Architecture Overview
 The beats blueprint exposes three primary endpoints:
 - POST /api/detect-beats: Accepts uploaded audio or a server-side path, validates inputs, selects a detector, and returns normalized beat/downbeat results.
-- POST /api/detect-beats-Firebase: Accepts a Firebase Storage URL, streams the file to a temporary location, detects beats, and returns results.
+- POST /api/detect-beats-firebase: Accepts a Firebase Storage URL, streams the file to a temporary location, detects beats, and returns results.
 - GET /api/model-info: Returns model availability, defaults, and file size limits.
 
 ```mermaid
@@ -194,10 +183,10 @@ Result -- No --> Err500["Return 500 with error"]
 - [tempfiles.py:15-66](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/services/audio/tempfiles.py#L15-L66)
 - [beat_detection_service.py:163-310](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/services/audio/beat_detection_service.py#L163-L310)
 
-### Endpoint: POST /api/detect-beats-Firebase
+### Endpoint: POST /api/detect-beats-firebase
 - Purpose: Detect beats from a Firebase Storage URL.
 - Request parameters:
-  - Firebase_url: URL to the audio file in Firebase Storage
+  - firebase_url: URL to the audio file in Firebase Storage
   - detector: 'beat-transformer', 'madmom', 'librosa', or 'auto'
 - Processing:
   - Validates request parameters.
@@ -213,8 +202,8 @@ participant V as "Validator<br/>validators.py"
 participant DL as "_download_remote_audio_to_temp_path"
 participant S as "BeatDetectionService"
 participant D as "Detector"
-C->>R : POST /api/detect-beats-Firebase
-R->>V : validate_Firebase_beat_detection_request()
+C->>R : POST /api/detect-beats-firebase
+R->>V : validate_firebase_beat_detection_request()
 V-->>R : (valid?, error?, params)
 R->>DL : download to temp file
 DL-->>R : temp_path
@@ -303,8 +292,8 @@ BeatDetectionService --> LibrosaDetectorService : "uses"
   - Validates detector among supported values.
   - Parses force parameter from query or form.
   - Returns validated parameters and optional file handle.
-- validate_Firebase_beat_detection_request:
-  - Requires Firebase_url.
+- validate_firebase_beat_detection_request:
+  - Requires firebase_url.
   - Validates detector parameter.
 - validate_file_size:
   - Computes file size in MB without consuming the stream.
@@ -335,7 +324,7 @@ BeatDetectionService --> LibrosaDetectorService : "uses"
   - Calls POST /api/detect-beats-offload with offload_url, detector, and optional force.
   - Calculates a timeout based on estimated audio duration.
 - Backend:
-  - Verifies App Check, validates the offload URL, and forwards to /api/detect-beats-Firebase.
+  - Verifies App Check, validates the offload URL, and forwards to /api/detect-beats-firebase.
   - On failure with Beat-Transformer checkpoint errors, retries with madmom automatically.
   - Optionally deletes the offload URL after successful processing.
 
@@ -344,11 +333,11 @@ sequenceDiagram
 participant FE as "Frontend"
 participant API as "Next.js /detect-beats-offload"
 participant FB as "Firebase Offload"
-participant PY as "Flask /api/detect-beats-Firebase"
+participant PY as "Flask /api/detect-beats-firebase"
 FE->>FB : Upload audio to offload storage
 FB-->>FE : Signed offload URL
 FE->>API : POST /detect-beats-offload (offload_url, detector, force)
-API->>PY : POST /api/detect-beats-Firebase (Firebase_url, detector, force)
+API->>PY : POST /api/detect-beats-firebase (firebase_url, detector, force)
 PY-->>API : JSON result
 API->>FB : Delete offload URL (optional)
 API-->>FE : JSON result
@@ -469,11 +458,11 @@ The beats blueprint provides a robust, extensible system for beat detection acro
 - [routes.py:40-120](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/blueprints/beats/routes.py#L40-L120)
 - [beat_detection_service.py:163-310](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/services/audio/beat_detection_service.py#L163-L310)
 
-### API Reference: POST /api/detect-beats-Firebase
+### API Reference: POST /api/detect-beats-firebase
 - Request
   - Content-Type: application/x-www-form-urlencoded or multipart/form-data
   - Fields:
-    - Firebase_url: signed URL to audio in Firebase Storage
+    - firebase_url: signed URL to audio in Firebase Storage
     - detector: 'beat-transformer' | 'madmom' | 'librosa' | 'auto'
 - Response (success)
   - Same normalized JSON as /api/detect-beats.
