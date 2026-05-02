@@ -1,5 +1,16 @@
 # Performance Optimization
 
+<!-- WIKI-CONTEXT:START -->
+## Wiki context
+**Page role:** This is a topic guide for understanding ownership boundaries, dependencies, and design choices before changing implementation.
+
+**Use this page when:** Use it when you need to understand ownership boundaries, dependencies, and design choices before changing implementation.
+
+**Keep in sync with:** `docs/architecture/system-overview.md`, `docs/architecture/runtime-and-deployment.md`, `src/app/api/`, `python_backend/app_factory.py`, `src/components/`, `src/hooks/`, `src/stores/`.
+
+**Related pages:** [Wiki Home](../../Getting%20Started.md), [Frontend Architecture home](Frontend%20Architecture.md), [App Router Configuration](App%20Router%20Configuration.md), [Component Architecture](Component%20Architecture.md), [Frontend Architecture](Frontend%20Architecture.md), [State Management](State%20Management.md), [TypeScript Configuration](TypeScript%20Configuration.md), [API Reference](../../API%20Reference/API%20Reference.md), [Troubleshooting](../../Troubleshooting%20and%20FAQ.md).
+<!-- WIKI-CONTEXT:END -->
+
 ## Table of Contents
 1. [Introduction](#introduction)
 2. [Project Structure](#project-structure)

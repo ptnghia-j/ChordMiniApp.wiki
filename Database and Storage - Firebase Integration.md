@@ -1,5 +1,16 @@
 # Firebase Integration
 
+<!-- WIKI-CONTEXT:START -->
+## Wiki context
+**Page role:** This is a topic guide for changing cache keys, Firestore/Storage behavior, or cache-backed feature flow.
+
+**Use this page when:** Use it when you need to change cache keys, Firestore/Storage behavior, or cache-backed feature flow.
+
+**Keep in sync with:** `src/services/firebase/`, `src/config/firebase.ts`, `Firebase/`, `docs/database/`.
+
+**Related pages:** [Wiki Home](../Getting%20Started.md), [Database and Storage home](Database%20and%20Storage.md), [Data Models and Collections](Data%20Models%20and%20Collections.md), [Database and Storage](Database%20and%20Storage.md), [Storage Management](Storage%20Management.md), [API Reference](../API%20Reference/API%20Reference.md), [Troubleshooting](../Troubleshooting%20and%20FAQ.md).
+<!-- WIKI-CONTEXT:END -->
+
 ## Update Summary
 **Changes Made**
 - Enhanced Firestore transcription data structure documentation to include audioUrl field
@@ -24,7 +35,7 @@ This document explains the Firebase integration in ChordMiniApp, covering config
 
 ## Project Structure
 Firebase-related configuration and integration are organized as follows:
-- Firebase CLI configuration and security/indexes files under the firebase/ directory
+- Firebase CLI configuration and security/indexes files under the Firebase/ directory
 - Runtime client-side initialization and utilities under src/config/firebase.ts
 - Client component that preloads Firebase under src/components/layout/FirebaseInitializer.tsx
 - Utilities for client-only operations and connection monitoring under src/utils/*
@@ -36,7 +47,7 @@ subgraph "Firebase Config"
 FJSON["firebase.json"]
 FS_RULES["firestore.rules"]
 STOR_RULES["storage.rules"]
-IDX["firestore.indexes.json"]
+IDX["Firestore.indexes.json"]
 RC[".firebaserc"]
 end
 subgraph "Client Runtime"
@@ -66,19 +77,19 @@ FBTS --> FBS
 - [firebase.json:1-10](https://github.com/ptnghia-j/ChordMiniApp/blob/main/firebase/firebase.json#L1-L10)
 - [firestore.rules:1-289](https://github.com/ptnghia-j/ChordMiniApp/blob/main/firebase/firestore.rules#L1-L289)
 - [storage.rules:1-92](https://github.com/ptnghia-j/ChordMiniApp/blob/main/firebase/storage.rules#L1-L92)
-- [firestore.indexes.json:1-38](https://github.com/ptnghia-j/ChordMiniApp/blob/main/firebase/firestore.indexes.json#L1-L38)
+- [Firestore.indexes.json:1-38](https://github.com/ptnghia-j/ChordMiniApp/blob/main/firebase/firestore.indexes.json#L1-L38)
 - [.firebaserc:1-6](https://github.com/ptnghia-j/ChordMiniApp/blob/main/.firebaserc#L1-L6)
-- [firebase.ts:1-537](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/config/firebase.ts#L1-L537)
+- [Firebase.ts:1-537](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/config/firebase.ts#L1-L537)
 - [FirebaseInitializer.tsx:1-62](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/components/layout/FirebaseInitializer.tsx#L1-L62)
 - [clientOnlyFirebase.ts:1-146](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/utils/clientOnlyFirebase.ts#L1-L146)
-- [firebaseConnectionManager.ts:1-163](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/utils/firebaseConnectionManager.ts#L1-L163)
+- [FirebaseConnectionManager.ts:1-163](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/utils/firebaseConnectionManager.ts#L1-L163)
 - [firestoreService.ts:1-1178](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/services/firebase/firestoreService.ts#L1-L1178)
 - [firebaseStorageService.ts:1-414](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/services/firebase/firebaseStorageService.ts#L1-L414)
 - [firebaseService.ts:1-156](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/services/firebase/firebaseService.ts#L1-L156)
 
 **Section sources**
 - [firebase.json:1-10](https://github.com/ptnghia-j/ChordMiniApp/blob/main/firebase/firebase.json#L1-L10)
-- [firebase.ts:1-537](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/config/firebase.ts#L1-L537)
+- [Firebase.ts:1-537](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/config/firebase.ts#L1-L537)
 - [FirebaseInitializer.tsx:1-62](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/components/layout/FirebaseInitializer.tsx#L1-L62)
 
 ## Core Components
@@ -97,11 +108,11 @@ Key responsibilities:
 - src/utils/clientOnlyFirebase.ts: Guards client-only imports and operations
 
 **Section sources**
-- [firebase.ts:1-537](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/config/firebase.ts#L1-L537)
+- [Firebase.ts:1-537](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/config/firebase.ts#L1-L537)
 - [firestoreService.ts:1-1178](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/services/firebase/firestoreService.ts#L1-L1178)
 - [firebaseStorageService.ts:1-414](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/services/firebase/firebaseStorageService.ts#L1-L414)
 - [clientOnlyFirebase.ts:1-146](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/utils/clientOnlyFirebase.ts#L1-L146)
-- [firebaseConnectionManager.ts:1-163](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/utils/firebaseConnectionManager.ts#L1-L163)
+- [FirebaseConnectionManager.ts:1-163](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/utils/firebaseConnectionManager.ts#L1-L163)
 
 ## Architecture Overview
 The Firebase integration follows a layered approach:
@@ -131,16 +142,16 @@ Init->>Storage : (lazy usage)
 
 **Diagram sources**
 - [FirebaseInitializer.tsx:1-62](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/components/layout/FirebaseInitializer.tsx#L1-L62)
-- [firebase.ts:43-125](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/config/firebase.ts#L43-L125)
-- [firebase.ts:127-197](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/config/firebase.ts#L127-L197)
-- [firebase.ts:475-514](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/config/firebase.ts#L475-L514)
+- [Firebase.ts:43-125](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/config/firebase.ts#L43-L125)
+- [Firebase.ts:127-197](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/config/firebase.ts#L127-L197)
+- [Firebase.ts:475-514](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/config/firebase.ts#L475-L514)
 
 ## Detailed Component Analysis
 
 ### Firebase Configuration and Deployment
 - firebase.json defines Firestore rules, indexes, and Storage rules locations
 - .firebaserc binds the project ID for CLI deployments
-- firestore.indexes.json declares composite indexes for transcriptions queries
+- Firestore.indexes.json declares composite indexes for transcriptions queries
 - firestore.rules and storage.rules define access policies for documents and files
 
 Operational notes:
@@ -150,7 +161,7 @@ Operational notes:
 **Section sources**
 - [firebase.json:1-10](https://github.com/ptnghia-j/ChordMiniApp/blob/main/firebase/firebase.json#L1-L10)
 - [.firebaserc:1-6](https://github.com/ptnghia-j/ChordMiniApp/blob/main/.firebaserc#L1-L6)
-- [firestore.indexes.json:1-38](https://github.com/ptnghia-j/ChordMiniApp/blob/main/firebase/firestore.indexes.json#L1-L38)
+- [Firestore.indexes.json:1-38](https://github.com/ptnghia-j/ChordMiniApp/blob/main/firebase/firestore.indexes.json#L1-L38)
 - [firestore.rules:1-289](https://github.com/ptnghia-j/ChordMiniApp/blob/main/firebase/firestore.rules#L1-L289)
 - [storage.rules:1-92](https://github.com/ptnghia-j/ChordMiniApp/blob/main/firebase/storage.rules#L1-L92)
 
@@ -179,7 +190,7 @@ These indexes optimize queries filtering by primary variant and searchable keys.
 
 **Section sources**
 - [firestore.rules:124-218](https://github.com/ptnghia-j/ChordMiniApp/blob/main/firebase/firestore.rules#L124-L218)
-- [firestore.indexes.json:1-38](https://github.com/ptnghia-j/ChordMiniApp/blob/main/firebase/firestore.indexes.json#L1-L38)
+- [Firestore.indexes.json:1-38](https://github.com/ptnghia-j/ChordMiniApp/blob/main/firebase/firestore.indexes.json#L1-L38)
 - [firestoreService.ts:64-108](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/services/firebase/firestoreService.ts#L64-L108)
 - [firestoreService.ts:893-896](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/services/firebase/firestoreService.ts#L893-L896)
 
@@ -231,11 +242,11 @@ Connection management:
 - Operation wrapper with retries and timeouts
 
 **Section sources**
-- [firebase.ts:43-125](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/config/firebase.ts#L43-L125)
-- [firebase.ts:147-252](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/config/firebase.ts#L147-L252)
-- [firebase.ts:475-537](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/config/firebase.ts#L475-L537)
+- [Firebase.ts:43-125](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/config/firebase.ts#L43-L125)
+- [Firebase.ts:147-252](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/config/firebase.ts#L147-L252)
+- [Firebase.ts:475-537](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/config/firebase.ts#L475-L537)
 - [FirebaseInitializer.tsx:1-62](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/components/layout/FirebaseInitializer.tsx#L1-L62)
-- [firebaseConnectionManager.ts:1-163](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/utils/firebaseConnectionManager.ts#L1-L163)
+- [FirebaseConnectionManager.ts:1-163](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/utils/firebaseConnectionManager.ts#L1-L163)
 
 ### Real-Time and Offline Persistence
 Observations:
@@ -248,8 +259,8 @@ Implications:
 - Robust retry and fallback strategies are implemented for authentication and network failures
 
 **Section sources**
-- [firebase.ts:127-145](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/config/firebase.ts#L127-L145)
-- [firebaseConnectionManager.ts:1-163](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/utils/firebaseConnectionManager.ts#L1-L163)
+- [Firebase.ts:127-145](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/config/firebase.ts#L127-L145)
+- [FirebaseConnectionManager.ts:1-163](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/utils/firebaseConnectionManager.ts#L1-L163)
 
 ### Firestore Service: Transcriptions and Melody
 Responsibilities:
@@ -310,10 +321,10 @@ graph LR
 RC[".firebaserc"] --> FJSON["firebase.json"]
 FJSON --> FS_RULES["firestore.rules"]
 FJSON --> STOR_RULES["storage.rules"]
-FJSON --> IDX["firestore.indexes.json"]
+FJSON --> IDX["Firestore.indexes.json"]
 INIT["FirebaseInitializer.tsx"] --> CFG["src/config/firebase.ts"]
 UTIL1["clientOnlyFirebase.ts"] --> CFG
-UTIL2["firebaseConnectionManager.ts"] --> CFG
+UTIL2["FirebaseConnectionManager.ts"] --> CFG
 CFG --> FSS["firestoreService.ts"]
 CFG --> FSTS["firebaseStorageService.ts"]
 CFG --> FBS["firebaseService.ts"]
@@ -324,17 +335,17 @@ CFG --> FBS["firebaseService.ts"]
 - [firebase.json:1-10](https://github.com/ptnghia-j/ChordMiniApp/blob/main/firebase/firebase.json#L1-L10)
 - [firestore.rules:1-289](https://github.com/ptnghia-j/ChordMiniApp/blob/main/firebase/firestore.rules#L1-L289)
 - [storage.rules:1-92](https://github.com/ptnghia-j/ChordMiniApp/blob/main/firebase/storage.rules#L1-L92)
-- [firestore.indexes.json:1-38](https://github.com/ptnghia-j/ChordMiniApp/blob/main/firebase/firestore.indexes.json#L1-L38)
+- [Firestore.indexes.json:1-38](https://github.com/ptnghia-j/ChordMiniApp/blob/main/firebase/firestore.indexes.json#L1-L38)
 - [FirebaseInitializer.tsx:1-62](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/components/layout/FirebaseInitializer.tsx#L1-L62)
-- [firebase.ts:1-537](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/config/firebase.ts#L1-L537)
+- [Firebase.ts:1-537](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/config/firebase.ts#L1-L537)
 - [clientOnlyFirebase.ts:1-146](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/utils/clientOnlyFirebase.ts#L1-L146)
-- [firebaseConnectionManager.ts:1-163](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/utils/firebaseConnectionManager.ts#L1-L163)
+- [FirebaseConnectionManager.ts:1-163](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/utils/firebaseConnectionManager.ts#L1-L163)
 - [firestoreService.ts:1-1178](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/services/firebase/firestoreService.ts#L1-L1178)
 - [firebaseStorageService.ts:1-414](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/services/firebase/firebaseStorageService.ts#L1-L414)
 - [firebaseService.ts:1-156](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/services/firebase/firebaseService.ts#L1-L156)
 
 **Section sources**
-- [firebase.ts:1-537](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/config/firebase.ts#L1-L537)
+- [Firebase.ts:1-537](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/config/firebase.ts#L1-L537)
 - [firestoreService.ts:1-1178](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/services/firebase/firestoreService.ts#L1-L1178)
 - [firebaseStorageService.ts:1-414](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/services/firebase/firebaseStorageService.ts#L1-L414)
 
@@ -363,8 +374,8 @@ Operational tips:
 
 **Section sources**
 - [firestoreService.ts:456-468](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/services/firebase/firestoreService.ts#L456-L468)
-- [firebase.ts:200-252](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/config/firebase.ts#L200-L252)
-- [firebaseConnectionManager.ts:62-89](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/utils/firebaseConnectionManager.ts#L62-L89)
+- [Firebase.ts:200-252](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/config/firebase.ts#L200-L252)
+- [FirebaseConnectionManager.ts:62-89](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/utils/firebaseConnectionManager.ts#L62-L89)
 - [storage.rules:44-84](https://github.com/ptnghia-j/ChordMiniApp/blob/main/firebase/storage.rules#L44-L84)
 
 ## Conclusion

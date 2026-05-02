@@ -1,5 +1,16 @@
 # Chord-CNN-LSTM Architecture
 
+<!-- WIKI-CONTEXT:START -->
+## Wiki context
+**Page role:** This is a topic guide for understanding ownership boundaries, dependencies, and design choices before changing implementation.
+
+**Use this page when:** Use it when you need to understand ownership boundaries, dependencies, and design choices before changing implementation.
+
+**Keep in sync with:** `python_backend/models/`, `python_backend/services/detectors/`, `docs/models/ml-models-and-persistence.md`, `python_backend/services/audio/chord_recognition_service.py`, `src/services/chord-analysis/`.
+
+**Related pages:** [Wiki Home](../../Getting%20Started.md), [Chord Recognition Models home](Chord%20Recognition%20Models.md), [BTC Model Training and Distillation](BTC%20Model%20Training%20and%20Distillation.md), [Chord Recognition Models](Chord%20Recognition%20Models.md), [Model Comparison and Evaluation](Model%20Comparison%20and%20Evaluation.md), [API Reference](../../API%20Reference/API%20Reference.md), [Troubleshooting](../../Troubleshooting%20and%20FAQ.md).
+<!-- WIKI-CONTEXT:END -->
+
 ## Table of Contents
 1. [Introduction](#introduction)
 2. [Project Structure](#project-structure)

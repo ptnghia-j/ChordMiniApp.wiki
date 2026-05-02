@@ -1,5 +1,41 @@
 # Machine Learning Integration
 
+<!-- WIKI-CONTEXT:START -->
+## Wiki context
+**Page role:** This is a section landing for Machine Learning Integration. It maps the child pages and clarifies source-of-truth boundaries.
+
+**Use this page when:** Use it first when entering this folder. It tells you which child page to read next and how this section avoids overlap with nearby sections.
+
+**Keep in sync with:** `docs/architecture/system-overview.md`, `docs/architecture/runtime-and-deployment.md`, `src/app/api/`, `python_backend/app_factory.py`, `python_backend/blueprints/`, `python_backend/services/`.
+**Boundary note:** Use this section for explanations and design tradeoffs. Use API Reference for exact endpoints and Frontend Application or Backend Services for implementation ownership.
+
+**Related pages:** [Wiki Home](../../../Getting%20Started.md), [Backend Architecture home](../Backend%20Architecture.md), [BTC Model Variants](BTC%20Model%20Variants.md), [Beat-Transformer Model](Beat-Transformer%20Model.md), [Chord-CNN-LSTM Model](Chord-CNN-LSTM%20Model.md), [Model Loading and Initialization](Model%20Loading%20and%20Initialization.md), [API Reference](../../../API%20Reference/API%20Reference.md), [Troubleshooting](../../../Troubleshooting%20and%20FAQ.md).
+<!-- WIKI-CONTEXT:END -->
+
+<!-- SECTION-GUIDE:START -->
+## Section guide
+This page is the map for the **Machine Learning Integration** section. Start here when you are not sure which deeper page owns the detail you need.
+
+### Pages in this section
+| Page | Use it for |
+| --- | --- |
+| [BTC Model Variants](BTC%20Model%20Variants.md) | Understand ownership boundaries, dependencies, and design choices before changing implementation |
+| [Beat-Transformer Model](Beat-Transformer%20Model.md) | Understand ownership boundaries, dependencies, and design choices before changing implementation |
+| [Chord-CNN-LSTM Model](Chord-CNN-LSTM%20Model.md) | Understand ownership boundaries, dependencies, and design choices before changing implementation |
+| [Model Loading and Initialization](Model%20Loading%20and%20Initialization.md) | Understand ownership boundaries, dependencies, and design choices before changing implementation |
+
+### Reading paths
+- New contributor: start with this section guide, then read the highest-level overview page before opening implementation-specific pages.
+- Feature work: find the page that names the feature or subsystem, then follow its source references into `src/`, `python_backend/`, `SongFormer/`, or `sheetsage/`.
+- Debugging: pair the topic page with [Troubleshooting](../../../Troubleshooting%20and%20FAQ.md) and the relevant API or service page.
+
+### Scope boundary
+Use this section for explanations and design tradeoffs. Use API Reference for exact endpoints and Frontend Application or Backend Services for implementation ownership.
+
+### Source-of-truth anchors
+Keep this section aligned with `docs/architecture/system-overview.md`, `docs/architecture/runtime-and-deployment.md`, `src/app/api/`, `python_backend/app_factory.py`, `python_backend/blueprints/`, `python_backend/services/`.
+<!-- SECTION-GUIDE:END -->
+
 ## Table of Contents
 1. [Introduction](#introduction)
 2. [Project Structure](#project-structure)

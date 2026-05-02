@@ -1,5 +1,16 @@
 # SongFormer Blueprint
 
+<!-- WIKI-CONTEXT:START -->
+## Wiki context
+**Page role:** This is a topic guide for understanding route ownership, validators, request handling, and service handoff for this backend blueprint.
+
+**Use this page when:** Use it when you need to understand route ownership, validators, request handling, and service handoff for this backend blueprint.
+
+**Keep in sync with:** `python_backend/app_factory.py`, `python_backend/blueprints/`, `python_backend/services/`, `docs/api/flask-backend.md`, `SongFormer/`, `python_backend/blueprints/songformer/`, `src/app/api/segmentation/`.
+
+**Related pages:** [Wiki Home](../../Getting%20Started.md), [Blueprint Services home](Blueprint%20Services.md), [Audio Blueprint](Audio%20Blueprint.md), [Beats Blueprint](Beats%20Blueprint.md), [Blueprint Services](Blueprint%20Services.md), [Chords Blueprint](Chords%20Blueprint.md), [Docs Blueprint](Docs%20Blueprint.md), [Health Blueprint](Health%20Blueprint.md), [API Reference](../../API%20Reference/API%20Reference.md), [Troubleshooting](../../Troubleshooting%20and%20FAQ.md).
+<!-- WIKI-CONTEXT:END -->
+
 ## Table of Contents
 1. [Introduction](#introduction)
 2. [Project Structure](#project-structure)

@@ -1,5 +1,16 @@
 # Chords Blueprint
 
+<!-- WIKI-CONTEXT:START -->
+## Wiki context
+**Page role:** This is a topic guide for understanding route ownership, validators, request handling, and service handoff for this backend blueprint.
+
+**Use this page when:** Use it when you need to understand route ownership, validators, request handling, and service handoff for this backend blueprint.
+
+**Keep in sync with:** `docs/architecture/system-overview.md`, `docs/architecture/runtime-and-deployment.md`, `src/app/api/`, `python_backend/app_factory.py`, `python_backend/blueprints/`, `python_backend/services/`.
+
+**Related pages:** [Wiki Home](../../../Getting%20Started.md), [Blueprint Organization home](Blueprint%20Organization.md), [Audio Blueprint](Audio%20Blueprint.md), [Beats Blueprint](Beats%20Blueprint.md), [Blueprint Organization](Blueprint%20Organization.md), [Docs Blueprint](Docs%20Blueprint.md), [Health Blueprint](Health%20Blueprint.md), [Lyrics Blueprint](Lyrics%20Blueprint.md), [API Reference](../../../API%20Reference/API%20Reference.md), [Troubleshooting](../../../Troubleshooting%20and%20FAQ.md).
+<!-- WIKI-CONTEXT:END -->
+
 ## Table of Contents
 1. [Introduction](#introduction)
 2. [Project Structure](#project-structure)

@@ -1,5 +1,16 @@
 # Flask Application Factory
 
+<!-- WIKI-CONTEXT:START -->
+## Wiki context
+**Page role:** This is a topic guide for understanding ownership boundaries, dependencies, and design choices before changing implementation.
+
+**Use this page when:** Use it when you need to understand ownership boundaries, dependencies, and design choices before changing implementation.
+
+**Keep in sync with:** `docs/architecture/system-overview.md`, `docs/architecture/runtime-and-deployment.md`, `src/app/api/`, `python_backend/app_factory.py`, `python_backend/blueprints/`, `python_backend/services/`.
+
+**Related pages:** [Wiki Home](../../Getting%20Started.md), [Backend Architecture home](Backend%20Architecture.md), [Backend Architecture](Backend%20Architecture.md), [Error Handling and Logging](Error%20Handling%20and%20Logging.md), [API Reference](../../API%20Reference/API%20Reference.md), [Troubleshooting](../../Troubleshooting%20and%20FAQ.md).
+<!-- WIKI-CONTEXT:END -->
+
 ## Table of Contents
 1. [Introduction](#introduction)
 2. [Project Structure](#project-structure)
@@ -167,7 +178,7 @@ class Config {
 +int MAX_CONTENT_LENGTH
 +str[] CORS_ORIGINS
 +dict~str,str~ RATE_LIMITS
-+get_cors_origins() str[]
++get_CORS_origins() str[]
 +get_rate_limit(endpoint_type) str
 }
 class DevelopmentConfig {
@@ -208,9 +219,9 @@ Config <|-- TestingConfig
 ```mermaid
 flowchart TD
 A["init_extensions(app, config)"] --> B["init_logging(app, config)"]
-A --> C["init_cors(app, config)"]
+A --> C["init_CORS(app, config)"]
 A --> D["init_limiter(app, config)"]
-C --> C1["CORS(origins=config.get_cors_origins())"]
+C --> C1["CORS(origins=config.get_CORS_origins())"]
 D --> D1{"REDIS_URL set?"}
 D1 --> |Yes| D2["Limiter(storage_uri=REDIS_URL)"]
 D1 --> |No| D3["Limiter() in-memory"]
@@ -340,7 +351,7 @@ The Flask backend depends on a curated set of packages for web serving, audio pr
 ```mermaid
 graph TB
 Flask["flask==3.0.3"] --> App["Flask app"]
-FlaskCors["flask-cors==4.0.0"] --> App
+FlaskCors["flask-CORS==4.0.0"] --> App
 FlaskLimiter["flask-limiter==3.5.0"] --> App
 Werkzeug["werkzeug==3.0.3"] --> App
 Gunicorn["gunicorn==21.2.0"] --> App

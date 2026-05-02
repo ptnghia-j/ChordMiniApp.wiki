@@ -1,5 +1,16 @@
 # App Router Configuration
 
+<!-- WIKI-CONTEXT:START -->
+## Wiki context
+**Page role:** This is a topic guide for understanding ownership boundaries, dependencies, and design choices before changing implementation.
+
+**Use this page when:** Use it when you need to understand ownership boundaries, dependencies, and design choices before changing implementation.
+
+**Keep in sync with:** `docs/architecture/system-overview.md`, `docs/architecture/runtime-and-deployment.md`, `src/app/api/`, `python_backend/app_factory.py`, `src/components/`, `src/hooks/`, `src/stores/`.
+
+**Related pages:** [Wiki Home](../../Getting%20Started.md), [Frontend Architecture home](Frontend%20Architecture.md), [Component Architecture](Component%20Architecture.md), [Frontend Architecture](Frontend%20Architecture.md), [Performance Optimization](Performance%20Optimization.md), [State Management](State%20Management.md), [TypeScript Configuration](TypeScript%20Configuration.md), [API Reference](../../API%20Reference/API%20Reference.md), [Troubleshooting](../../Troubleshooting%20and%20FAQ.md).
+<!-- WIKI-CONTEXT:END -->
+
 ## Table of Contents
 1. [Introduction](#introduction)
 2. [Project Structure](#project-structure)
@@ -204,13 +215,13 @@ Init->>Conn : Setup connection monitoring
 
 **Diagram sources**
 - [FirebaseInitializer.tsx:12-57](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/components/layout/FirebaseInitializer.tsx#L12-L57)
-- [firebase.ts:462-464](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/config/firebase.ts#L462-L464)
-- [firebase.ts:336-358](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/config/firebase.ts#L336-L358)
+- [Firebase.ts:462-464](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/config/firebase.ts#L462-L464)
+- [Firebase.ts:336-358](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/config/firebase.ts#L336-L358)
 
 **Section sources**
 - [FirebaseInitializer.tsx:12-57](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/components/layout/FirebaseInitializer.tsx#L12-L57)
-- [firebase.ts:43-115](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/config/firebase.ts#L43-L115)
-- [firebase.ts:336-358](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/config/firebase.ts#L336-L358)
+- [Firebase.ts:43-115](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/config/firebase.ts#L43-L115)
+- [Firebase.ts:336-358](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/config/firebase.ts#L336-L358)
 
 #### Service Worker Registration
 ServiceWorkerRegistration registers a service worker in production with update checks and message handling. It delays registration to avoid blocking initial load.
@@ -333,12 +344,12 @@ Perf --> Dev["Development Flag"]
 - [FirebaseInitializer.tsx:12-57](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/components/layout/FirebaseInitializer.tsx#L12-L57)
 - [ServiceWorkerRegistration.tsx:12-75](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/components/layout/ServiceWorkerRegistration.tsx#L12-L75)
 - [PerformanceMonitor.tsx:17-239](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/components/layout/PerformanceMonitor.tsx#L17-L239)
-- [firebase.ts:462-464](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/config/firebase.ts#L462-L464)
+- [Firebase.ts:462-464](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/config/firebase.ts#L462-L464)
 
 **Section sources**
 - [layout.tsx:210-224](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/app/layout.tsx#L210-L224)
 - [providers.tsx:12-27](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/app/providers.tsx#L12-L27)
-- [firebase.ts:462-464](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/config/firebase.ts#L462-L464)
+- [Firebase.ts:462-464](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/config/firebase.ts#L462-L464)
 
 ## Performance Considerations
 - Critical CSS: Inlined in head to eliminate render-blocking and improve LCP.
@@ -362,7 +373,7 @@ Perf --> Dev["Development Flag"]
 - Critical CSS conflicts: Confirm critical styles are not overridden by later injected styles; ensure hydration-safe patterns.
 
 **Section sources**
-- [firebase.ts:101-115](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/config/firebase.ts#L101-L115)
+- [Firebase.ts:101-115](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/config/firebase.ts#L101-L115)
 - [ServiceWorkerRegistration.tsx:65-67](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/components/layout/ServiceWorkerRegistration.tsx#L65-L67)
 - [PerformanceMonitor.tsx:26-29](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/components/layout/PerformanceMonitor.tsx#L26-L29)
 

@@ -1,5 +1,16 @@
 # Lyrics Services
 
+<!-- WIKI-CONTEXT:START -->
+## Wiki context
+**Page role:** This is a topic guide for changing service-layer orchestration, external calls, or cross-module behavior.
+
+**Use this page when:** Use it when you need to change service-layer orchestration, external calls, or cross-module behavior.
+
+**Keep in sync with:** `src/services/lyrics/`, `src/components/lyrics/`, `src/app/api/transcribe-lyrics/route.ts`, `python_backend/services/lyrics/`.
+
+**Related pages:** [Wiki Home](../Getting%20Started.md), [Lyrics and Text Processing home](Lyrics%20and%20Text%20Processing.md), [Chatbot Integration](Chatbot%20Integration.md), [Lyrics and Text Processing](Lyrics%20and%20Text%20Processing.md), [Text Processing Pipeline](Text%20Processing%20Pipeline.md), [API Reference](../API%20Reference/API%20Reference.md), [Troubleshooting](../Troubleshooting%20and%20FAQ.md).
+<!-- WIKI-CONTEXT:END -->
+
 ## Table of Contents
 1. [Introduction](#introduction)
 2. [Project Structure](#project-structure)

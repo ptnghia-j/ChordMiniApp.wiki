@@ -1,425 +1,181 @@
 # Frontend Application
 
-## Table of Contents
-1. [Introduction](#introduction)
-2. [Project Structure](#project-structure)
-3. [Core Components](#core-components)
-4. [Architecture Overview](#architecture-overview)
-5. [Detailed Component Analysis](#detailed-component-analysis)
-6. [Dependency Analysis](#dependency-analysis)
-7. [Performance Considerations](#performance-considerations)
-8. [Troubleshooting Guide](#troubleshooting-guide)
-9. [Conclusion](#conclusion)
-10. [Appendices](#appendices)
+<!-- WIKI-CONTEXT:START -->
+## Wiki context
+**Page role:** This is a section landing for Frontend Application. It maps the child pages and clarifies source-of-truth boundaries.
 
-## Introduction
-This document describes the ChordMiniApp frontend application built with Next.js App Router. It explains the routing strategy, component architecture, state management with global stores and React hooks, service layer for API integration and caching, UI component library, styling architecture, Firebase integration for authentication and storage, performance optimizations, SEO configuration, and progressive web app features. It also covers responsive design and accessibility considerations, along with practical usage patterns for components and services.
+**Use this page when:** Use it first when entering this folder. It tells you which child page to read next and how this section avoids overlap with nearby sections.
 
-## Project Structure
-The application follows Next.js App Router conventions with a strict separation of pages, layouts, and shared components. The root layout defines metadata, fonts, critical CSS, and providers for global state and UI. Providers wrap the app with theme, processing, and toast support. The app exposes a homepage and nested analysis routes with dedicated metadata and layout containers.
+**Keep in sync with:** `src/app/`, `src/components/`, `src/hooks/`, `src/stores/`, `src/services/`.
+**Boundary note:** Use this section for React, App Router, hooks, stores, and browser/BFF service composition. Visualization and UI pages focus on user-facing analysis surfaces.
 
-```mermaid
-graph TB
-A["Root Layout<br/>src/app/layout.tsx"] --> B["Providers<br/>src/app/providers.tsx"]
-B --> C["Theme Provider"]
-B --> D["Processing Provider"]
-B --> E["Toast Provider"]
-A --> F["Pages"]
-F --> G["Home Page<br/>src/app/page.tsx"]
-F --> H["Analyze Layout<br/>src/app/analyze/layout.tsx"]
-A --> I["Shared Components"]
-I --> J["FirebaseInitializer<br/>src/components/layout/FirebaseInitializer.tsx"]
-I --> K["Performance & Layout Optimizers"]
-```
+**Related pages:** [Wiki Home](../Getting%20Started.md), [Next.js Application Architecture](Next.js%20Application%20Architecture.md), [API Reference](../API%20Reference/API%20Reference.md), [Troubleshooting](../Troubleshooting%20and%20FAQ.md).
+<!-- WIKI-CONTEXT:END -->
 
-**Diagram sources**
-- [layout.tsx:143-228](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/app/layout.tsx#L143-L228)
-- [providers.tsx:12-27](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/app/providers.tsx#L12-L27)
-- [page.tsx:1-6](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/app/page.tsx#L1-L6)
-- [analyze/layout.tsx:6-16](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/app/analyze/layout.tsx#L6-L16)
-- [FirebaseInitializer.tsx:12-61](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/components/layout/FirebaseInitializer.tsx#L12-L61)
+<!-- SECTION-GUIDE:START -->
+## Section guide
+This page is the map for the **Frontend Application** section. Start here when you are not sure which deeper page owns the detail you need.
 
-**Section sources**
-- [layout.tsx:143-228](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/app/layout.tsx#L143-L228)
-- [providers.tsx:12-27](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/app/providers.tsx#L12-L27)
-- [page.tsx:1-6](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/app/page.tsx#L1-L6)
-- [analyze/layout.tsx:6-16](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/app/analyze/layout.tsx#L6-L16)
+### Pages in this section
+| Page | Use it for |
+| --- | --- |
+| [API Integration and Service Layer/API Integration and Service Layer](API%20Integration%20and%20Service%20Layer/API%20Integration%20and%20Service%20Layer.md) | Section map for API integration and service layer, with links to deeper pages and source-of-truth boundaries |
+| [API Integration and Service Layer/Audio Processing Service](API%20Integration%20and%20Service%20Layer/Audio%20Processing%20Service.md) | Trace a request or response contract across the frontend BFF, Flask backend, or optional services |
+| [API Integration and Service Layer/Chord Analysis Service](API%20Integration%20and%20Service%20Layer/Chord%20Analysis%20Service.md) | Trace a request or response contract across the frontend BFF, Flask backend, or optional services |
+| [API Integration and Service Layer/Chord Playback Service](API%20Integration%20and%20Service%20Layer/Chord%20Playback%20Service.md) | Trace a request or response contract across the frontend BFF, Flask backend, or optional services |
+| [API Integration and Service Layer/Core API Service](API%20Integration%20and%20Service%20Layer/Core%20API%20Service.md) | Trace a request or response contract across the frontend BFF, Flask backend, or optional services |
+| [API Integration and Service Layer/Firebase Service](API%20Integration%20and%20Service%20Layer/Firebase%20Service.md) | Trace a request or response contract across the frontend BFF, Flask backend, or optional services |
+| [API Integration and Service Layer/Lyrics Service](API%20Integration%20and%20Service%20Layer/Lyrics%20Service.md) | Trace a request or response contract across the frontend BFF, Flask backend, or optional services |
+| [API Integration and Service Layer/Parallel Pipeline Service](API%20Integration%20and%20Service%20Layer/Parallel%20Pipeline%20Service.md) | Trace a request or response contract across the frontend BFF, Flask backend, or optional services |
+| [Component Library and UI System/Analysis Interface Components](Component%20Library%20and%20UI%20System/Analysis%20Interface%20Components.md) | Modify React components or understand how a visible UI surface is assembled |
+| [Component Library and UI System/Chatbot Interface Component](Component%20Library%20and%20UI%20System/Chatbot%20Interface%20Component.md) | Modify React components or understand how a visible UI surface is assembled |
+| [Component Library and UI System/Chord Analysis Components](Component%20Library%20and%20UI%20System/Chord%20Analysis%20Components.md) | Modify React components or understand how a visible UI surface is assembled |
+| [Component Library and UI System/Chord Playback Components](Component%20Library%20and%20UI%20System/Chord%20Playback%20Components.md) | Modify React components or understand how a visible UI surface is assembled |
+| [Component Library and UI System/Common Components](Component%20Library%20and%20UI%20System/Common%20Components.md) | Modify React components or understand how a visible UI surface is assembled |
+| [Component Library and UI System/Component Library and UI System](Component%20Library%20and%20UI%20System/Component%20Library%20and%20UI%20System.md) | Section map for component library and UI system, with links to deeper pages and source-of-truth boundaries |
+| [Component Library and UI System/Homepage and Landing Components](Component%20Library%20and%20UI%20System/Homepage%20and%20Landing%20Components.md) | Modify React components or understand how a visible UI surface is assembled |
+| [Component Library and UI System/Layout and Utility Components](Component%20Library%20and%20UI%20System/Layout%20and%20Utility%20Components.md) | Modify React components or understand how a visible UI surface is assembled |
+| [Component Library and UI System/Lyrics Display Components](Component%20Library%20and%20UI%20System/Lyrics%20Display%20Components.md) | Modify React components or understand how a visible UI surface is assembled |
+| [Component Library and UI System/Piano Visualizer Components](Component%20Library%20and%20UI%20System/Piano%20Visualizer%20Components.md) | Modify React components or understand how a visible UI surface is assembled |
+| [Component Library and UI System/Settings and Configuration Components](Component%20Library%20and%20UI%20System/Settings%20and%20Configuration%20Components.md) | Modify React components or understand how a visible UI surface is assembled |
+| [Next.js Application Architecture](Next.js%20Application%20Architecture.md) | Understand ownership boundaries, dependencies, and design choices before changing implementation |
+| [State Management and Data Flow/Context Providers and React Hooks](State%20Management%20and%20Data%20Flow/Context%20Providers%20and%20React%20Hooks.md) | Change state ownership, derived data, or synchronization behavior in the analysis experience |
+| [State Management and Data Flow/Data Flow and State Synchronization](State%20Management%20and%20Data%20Flow/Data%20Flow%20and%20State%20Synchronization.md) | Change state ownership, derived data, or synchronization behavior in the analysis experience |
+| [State Management and Data Flow/Global State Stores](State%20Management%20and%20Data%20Flow/Global%20State%20Stores.md) | Change state ownership, derived data, or synchronization behavior in the analysis experience |
+| [State Management and Data Flow/State Management and Data Flow](State%20Management%20and%20Data%20Flow/State%20Management%20and%20Data%20Flow.md) | Section map for state management and data flow, with links to deeper pages and source-of-truth boundaries |
 
-## Core Components
-- Root layout and metadata: Defines Open Graph, Twitter, icons, robots directives, and critical CSS injection for performance and hydration safety.
-- Providers: Compose UI framework provider, toast notifications, processing context, and theme context.
-- Stores: Global state via Zustand for analysis, playback, and UI features with selector hooks for optimized re-renders.
-- Firebase integration: Runtime configuration loader, lazy initialization, anonymous auth with retries, and storage APIs for audio and lyrics caching.
-- Processing context: Centralized processing stages, progress, and elapsed time for long-running tasks.
+### Reading paths
+- New contributor: start with this section guide, then read the highest-level overview page before opening implementation-specific pages.
+- Feature work: find the page that names the feature or subsystem, then follow its source references into `src/`, `python_backend/`, `SongFormer/`, or `sheetsage/`.
+- Debugging: pair the topic page with [Troubleshooting](../Troubleshooting%20and%20FAQ.md) and the relevant API or service page.
 
-**Section sources**
-- [layout.tsx:45-140](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/app/layout.tsx#L45-L140)
-- [providers.tsx:12-27](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/app/providers.tsx#L12-L27)
-- [analysisStore.ts:101-295](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/stores/analysisStore.ts#L101-L295)
-- [playbackStore.ts:101-451](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/stores/playbackStore.ts#L101-L451)
-- [uiStore.ts:127-433](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/stores/uiStore.ts#L127-L433)
-- [firebase.ts:43-115](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/config/firebase.ts#L43-L115)
-- [ProcessingContext.tsx:44-184](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/contexts/ProcessingContext.tsx#L44-L184)
+### Scope boundary
+Use this section for React, App Router, hooks, stores, and browser/BFF service composition. Visualization and UI pages focus on user-facing analysis surfaces.
 
-## Architecture Overview
-The frontend uses a layered architecture:
-- Routing and Pages: Next.js App Router with metadata and layout composition.
-- State Management: Global stores (Zustand) for analysis, playback, and UI state; React Context for processing lifecycle.
-- Services: API orchestration via services and simplified Firebase helpers for caching and storage.
-- UI Layer: HeroUI React components integrated with Tailwind-based theme.
-- Infrastructure: Firebase for anonymous auth, storage, and Firestore caching; runtime configuration for Docker compatibility.
+### Source-of-truth anchors
+Keep this section aligned with `src/app/`, `src/components/`, `src/hooks/`, `src/stores/`, `src/services/`.
+<!-- SECTION-GUIDE:END -->
 
-```mermaid
-graph TB
-subgraph "Routing"
-L["Root Layout"]
-P["Pages"]
-end
-subgraph "State"
-ZA["Zustand: Analysis Store"]
-ZP["Zustand: Playback Store"]
-ZU["Zustand: UI Store"]
-PC["Processing Context"]
-end
-subgraph "Services"
-FS["Firebase Service"]
-FC["Firebase Config"]
-end
-subgraph "UI"
-TP["Theme Provider"]
-UP["UI Provider (HeroUI)"]
-TO["Toast Provider"]
-end
-L --> P
-L --> TP
-L --> UP
-L --> TO
-P --> ZA
-P --> ZP
-P --> ZU
-P --> PC
-ZA --> FS
-ZP --> FS
-ZU --> FS
-FC --> FS
-```
+The frontend is a Next.js App Router application with a large analysis surface, a BFF-style API layer, and a feature-oriented component / hook / service split.
 
-**Diagram sources**
-- [layout.tsx:143-228](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/app/layout.tsx#L143-L228)
-- [providers.tsx:12-27](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/app/providers.tsx#L12-L27)
-- [analysisStore.ts:101-295](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/stores/analysisStore.ts#L101-L295)
-- [playbackStore.ts:101-451](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/stores/playbackStore.ts#L101-L451)
-- [uiStore.ts:127-433](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/stores/uiStore.ts#L127-L433)
-- [firebaseService.ts:34-153](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/services/firebase/firebaseService.ts#L34-L153)
-- [firebase.ts:43-115](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/config/firebase.ts#L43-L115)
+## App routes
 
-## Detailed Component Analysis
+Current top-level app routes under `src/app` include:
 
-### App Router and Dynamic Routing Strategy
-- Root layout sets metadata, fonts, icons, and robots directives. It injects critical CSS and performance-related head tags.
-- Pages:
-  - Home page renders the new homepage content component.
-  - Analyze layout provides page-specific metadata and a layout wrapper for analysis views.
-- Dynamic routing:
-  - The analyze route includes a dynamic segment for video ID, enabling per-video analysis pages under the analyze route group.
+- `page.tsx` — homepage / integrated search entry
+- `analyze/` — analysis landing and `/analyze/[videoId]`
+- `lyrics/[videoId]` — lyric-focused page flow
+- `settings/` — API keys and service configuration
+- `status/`, `docs/`, `help/`, `about/`, `changelog/`, `cache-management/`
+- legal pages such as `privacy/` and `terms/`
 
-```mermaid
-sequenceDiagram
-participant Browser as "Browser"
-participant Next as "Next.js App Router"
-participant Layout as "Root Layout"
-participant Providers as "Providers"
-participant Page as "Page Component"
-Browser->>Next : Navigate to "/"
-Next->>Layout : Render root layout
-Layout->>Providers : Wrap children
-Providers->>Page : Render page content
-Page-->>Browser : Hydrated UI
-```
+For most product work, the important page is:
 
-**Diagram sources**
-- [layout.tsx:143-228](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/app/layout.tsx#L143-L228)
-- [page.tsx:1-6](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/app/page.tsx#L1-L6)
+- `src/app/analyze/[videoId]/page.tsx`
 
-**Section sources**
-- [layout.tsx:45-140](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/app/layout.tsx#L45-L140)
-- [page.tsx:1-6](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/app/page.tsx#L1-L6)
-- [analyze/layout.tsx:1-17](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/app/analyze/layout.tsx#L1-L17)
+## UI composition
 
-### State Management with Global Stores and React Hooks
-- Analysis Store: Manages analysis results, model selection, cache state, lyrics, key signature, corrections, and SheetSage integration. Includes action and selector hooks for granular updates.
-- Playback Store: Centralizes audio/video playback state, rate control, beat indices, and seek coordination with a master clock and pitch shift service.
-- UI Store: Controls tabs, panels, editing modes, feature toggles (roman numerals, segmentation, simplification), loop playback, pitch shift, and guitar voicing selections.
-- Processing Context: Provides stage tracking, progress, and elapsed time for long-running operations.
+### Key component folders
 
-```mermaid
-classDiagram
-class AnalysisStore {
-+analysisResults
-+isAnalyzing
-+beatDetector
-+chordDetector
-+lyrics
-+keySignature
-+sheetSageResult
-+startAnalysis()
-+completeAnalysis(results)
-+failAnalysis(error)
-+resetAnalysis()
-}
-class PlaybackStore {
-+isPlaying
-+currentTime
-+duration
-+playbackRate
-+currentBeatIndex
-+youtubePlayer
-+play()
-+pause()
-+seek(time)
-+setPlayerPlaybackRate(rate)
-+onBeatClick(index, time)
-+reset()
-}
-class UIStore {
-+activeTab
-+isChatbotOpen
-+isLyricsPanelOpen
-+showRomanNumerals
-+showSegmentation
-+isLoopEnabled
-+isPitchShiftEnabled
-+pitchShiftSemitones
-+setActiveTab(tab)
-+toggleChatbot()
-+toggleLyricsPanel()
-+toggleRomanNumerals()
-+toggleSegmentation()
-+toggleLoop()
-+togglePitchShift()
-+setPitchShiftSemitones(semitones)
-+resetAnalysisUtilityBarState()
-}
-class ProcessingContext {
-+stage
-+progress
-+statusMessage
-+startProcessing()
-+completeProcessing()
-+failProcessing(error)
-+reset()
-}
-AnalysisStore --> UIStore : "consumes"
-PlaybackStore --> UIStore : "consumes"
-ProcessingContext --> AnalysisStore : "updates"
-ProcessingContext --> PlaybackStore : "updates"
-```
+- `src/components/analysis` — analysis controls, banners, timelines, utility controls
+- `src/components/chord-analysis` — chord grid and related visualizations
+- `src/components/chord-playback` — playback, metronome, pitch-shift audio helpers
+- `src/components/lyrics` — lyrics rendering and controls
+- `src/components/chatbot` — chat UI
+- `src/components/homepage` — homepage search and marketing UI
+- `src/components/layout` — high-level layout and performance helpers
+- `src/components/common` — shared UI primitives and boundaries
 
-**Diagram sources**
-- [analysisStore.ts:14-99](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/stores/analysisStore.ts#L14-L99)
-- [playbackStore.ts:35-99](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/stores/playbackStore.ts#L35-L99)
-- [uiStore.ts:30-125](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/stores/uiStore.ts#L30-L125)
-- [ProcessingContext.tsx:14-28](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/contexts/ProcessingContext.tsx#L14-L28)
+## Analysis page structure
 
-**Section sources**
-- [analysisStore.ts:101-367](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/stores/analysisStore.ts#L101-L367)
-- [playbackStore.ts:101-513](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/stores/playbackStore.ts#L101-L513)
-- [uiStore.ts:127-517](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/stores/uiStore.ts#L127-L517)
-- [ProcessingContext.tsx:44-184](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/contexts/ProcessingContext.tsx#L44-L184)
+`src/app/analyze/[videoId]/page.tsx` is a highly orchestrated client page that:
 
-### Service Layer Architecture for API Integration, Error Handling, and Caching
-- Firebase Service:
-  - Saves and retrieves lyrics from Firestore (public cache).
-  - Retrieves audio metadata and uploads audio blobs to Firebase Storage, returning download URLs and persisting metadata.
-- Firebase Config:
-  - Loads runtime configuration from a backend endpoint for client-side or from environment variables for server-side.
-  - Initializes Firebase lazily, sets up App Check with reCAPTCHA v3, anonymous auth with retry logic, and persistence.
-  - Provides helpers to ensure initialization and obtain tokens for API requests.
-- Hook and Component:
-  - useFirebaseReadiness monitors readiness and retries initialization.
-  - FirebaseInitializer preloads Firebase on mount and initializes non-critical collections.
+- dynamically imports heavy components,
+- triggers cache checks,
+- extracts audio when needed,
+- runs or resumes analysis,
+- loads lyrics from cache,
+- requests key detection / Roman numeral analysis,
+- toggles segmentation,
+- manages playback, looping, metronome, and pitch shift.
 
-```mermaid
-sequenceDiagram
-participant UI as "UI Component"
-participant Store as "Global Store"
-participant Service as "Firebase Service"
-participant Config as "Firebase Config"
-participant Firestore as "Firestore"
-participant Storage as "Firebase Storage"
-UI->>Store : Trigger analysis
-Store->>Service : saveAudioToStorage(videoId, audioBlob, contentType)
-Service->>Storage : uploadBytes(ref, audioBlob)
-Storage-->>Service : downloadUrl
-Service->>Firestore : saveAudioFileMetadata(videoId, {filename, contentType, downloadUrl, size})
-Service-->>Store : downloadUrl
-Store-->>UI : Update UI with playable URL
-```
+This page is the best place to start when you need to understand how a user-visible feature actually hangs together.
 
-**Diagram sources**
-- [firebaseService.ts:132-153](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/services/firebase/firebaseService.ts#L132-L153)
-- [firebase.ts:43-115](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/config/firebase.ts#L43-L115)
+## Hooks by concern
 
-**Section sources**
-- [firebaseService.ts:34-153](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/services/firebase/firebaseService.ts#L34-L153)
-- [firebase.ts:43-115](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/config/firebase.ts#L43-L115)
-- [useFirebaseReadiness.ts:9-60](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/hooks/firebase/useFirebaseReadiness.ts#L9-L60)
-- [FirebaseInitializer.tsx:12-61](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/components/layout/FirebaseInitializer.tsx#L12-L61)
+The hooks directory is organized by feature area:
 
-### UI Component Library and Styling Architecture
-- HeroUI React: Provided via the UI provider for consistent components and theming.
-- Tailwind CSS: Configured with custom dark/light theme variants, safelisted grid columns, and HeroUI plugin integration.
-- Fonts: Google Fonts configured for brand sans, mono, and chord label families with display swapping for fast rendering.
-- Critical CSS: Inlined critical above-the-fold styles to minimize render-blocking and improve CLS.
+- `src/hooks/audio`
+- `src/hooks/chord-analysis`
+- `src/hooks/chord-playback`
+- `src/hooks/Firebase`
+- `src/hooks/lyrics`
+- `src/hooks/settings`
+- `src/hooks/ui`
+- `src/hooks/youtube`
 
-```mermaid
-flowchart TD
-A["Tailwind Config"] --> B["Custom Themes"]
-A --> C["Safelisted Classes"]
-A --> D["HeroUI Plugin"]
-E["HeroUI Provider"] --> F["UI Components"]
-G["Critical CSS Injection"] --> H["Above-the-fold Optimization"]
-```
+Especially important hooks for the analysis experience:
 
-**Diagram sources**
-- [tailwind.config.js:11-193](https://github.com/ptnghia-j/ChordMiniApp/blob/main/tailwind.config.js#L11-L193)
-- [providers.tsx:14-25](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/app/providers.tsx#L14-L25)
-- [layout.tsx:162-188](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/app/layout.tsx#L162-L188)
+- `useAudioProcessing`
+- `useAudioPlayer`
+- `useModelState`
+- `useLyricsState`
+- `useSegmentationState`
+- `usePlaybackState`
+- `useLoopPlayback`
+- `useTabsAndEditing`
+- `useYouTubeSetup`
 
-**Section sources**
-- [tailwind.config.js:11-193](https://github.com/ptnghia-j/ChordMiniApp/blob/main/tailwind.config.js#L11-L193)
-- [providers.tsx:14-25](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/app/providers.tsx#L14-L25)
-- [layout.tsx:162-188](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/app/layout.tsx#L162-L188)
+## State management
 
-### Integration with Firebase for Authentication and Data Storage
-- Anonymous Authentication: Setup with persistence and retry logic to handle cold starts and network issues.
-- App Check: Optional reCAPTCHA v3 integration for client-side protection.
-- Storage and Caching: Public caching of lyrics and metadata for audio files; upload pipeline returns signed URLs for playback.
+### Providers
 
-```mermaid
-sequenceDiagram
-participant Client as "Client"
-participant Auth as "Firebase Auth"
-participant AppCheck as "App Check"
-participant Storage as "Firebase Storage"
-Client->>Auth : onAuthStateChanged
-Auth-->>Client : user or null
-Client->>Auth : signInAnonymously (retry if needed)
-Auth-->>Client : user
-Client->>AppCheck : getToken(forceRefresh=false)
-AppCheck-->>Client : token (optional)
-Client->>Storage : uploadBytes(blob)
-Storage-->>Client : downloadUrl
-```
+App-wide providers are registered in `src/app/providers.tsx`:
 
-**Diagram sources**
-- [firebase.ts:148-252](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/config/firebase.ts#L148-L252)
-- [firebase.ts:475-514](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/config/firebase.ts#L475-L514)
-- [firebaseService.ts:132-153](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/services/firebase/firebaseService.ts#L132-L153)
+- `HeroUIProvider`
+- `ToastProvider`
+- `ProcessingProvider`
+- `ThemeProvider`
 
-**Section sources**
-- [firebase.ts:148-252](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/config/firebase.ts#L148-L252)
-- [firebase.ts:475-514](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/config/firebase.ts#L475-L514)
-- [firebaseService.ts:34-153](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/services/firebase/firebaseService.ts#L34-L153)
+### Zustand stores
 
-### Performance Optimization Techniques
-- Next.js configuration:
-  - Standalone output for Docker, optimized package imports, and Webpack splitChunks targeting audio, UI, and state libraries.
-  - Hidden source maps in production, compression, and ETags.
-- Bundle analysis and tree shaking: Enabled via environment flag; usedExports and concatenateModules for smaller bundles.
-- Critical CSS and fonts: Inlined critical styles and font-display swap to reduce CLS and FOUC.
-- DNS prefetch and manifest: Prefetch external domains and register PWA manifest.
-- Layout and hydration: Hydration guard and theme-ready class to prevent flash and layout shifts.
+- `analysisStore` — analysis results, model choices, lyrics state, key state, cache state
+- `playbackStore` — playback time, player handles, beat/downbeat indices, video follow/minimize state
+- `uiStore` — active tab, panel visibility, Roman numerals, segmentation toggle, loop settings, pitch shift, editing state
 
-**Section sources**
-- [next.config.js:42-381](https://github.com/ptnghia-j/ChordMiniApp/blob/main/next.config.js#L42-L381)
-- [layout.tsx:152-208](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/app/layout.tsx#L152-L208)
+In practice, the analysis page still uses a mix of Zustand state and page-local state; contributors should expect both.
 
-### SEO Configuration
-- Metadata: Title template, description, keywords, author, publisher, category, classification, and canonical.
-- Open Graph and Twitter cards: Structured social media previews.
-- Robots directives: Index/follow policies and snippet/image preferences.
-- Icons and manifest: Favicon, webp icons, Apple touch icon, and manifest for PWA.
+## Service layer on the frontend
 
-**Section sources**
-- [layout.tsx:45-140](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/app/layout.tsx#L45-L140)
+Frontend-side services are grouped under `src/services`.
 
-### Progressive Web App Features
-- Manifest registration: Link tag in head registers the PWA manifest.
-- Service Worker registration: Dedicated component mounts and registers SW for offline and installability support.
+Important areas:
 
-**Section sources**
-- [layout.tsx:196-197](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/app/layout.tsx#L196-L197)
-- [layout.tsx:214-214](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/app/layout.tsx#L214-L214)
+- `src/services/audio` — extraction, audio processing, key detection, timing sync
+- `src/services/chord-analysis` — chord-grid preparation and recognition helpers
+- `src/services/firebase` — Firestore / Storage reads and writes
+- `src/services/lyrics` — Music.AI, segmentation normalization, lyrics helpers
+- `src/services/api` — route clients, async job helpers, chatbot formatting, segmentation access helpers
+- `src/services/youtube` — provider-specific YouTube helpers
 
-### Responsive Design and Accessibility Considerations
-- Responsive layout: Flex utilities and grid classes enable adaptive layouts across breakpoints.
-- Accessibility: Semantic HTML, focus management, and ARIA-compliant components via HeroUI; ensure custom components maintain accessible roles and labels.
+## Performance patterns already in use
 
-[No sources needed since this section provides general guidance]
+The analysis page uses dynamic imports to keep initial load cost down. Heavy sections such as chord grids, lyrics panels, chatbot UI, and instrument tabs are loaded lazily.
 
-## Dependency Analysis
-- External dependencies include HeroUI, Firebase, Tone.js, Chart.js, and others for audio, visualization, and UI.
-- Next.js configuration optimizes bundling and imports for modern browsers, with explicit rules for audio files and external packages.
-- Tailwind integrates with HeroUI themes for consistent design tokens across light/dark modes.
+There are also layout/performance helpers under `src/components/layout`, including Firebase initialization helpers and performance monitoring utilities.
 
-```mermaid
-graph TB
-N["Next.js App Router"] --> S["Zustand Stores"]
-N --> U["HeroUI + Tailwind"]
-N --> F["Firebase"]
-F --> FS["Firebase SDK"]
-U --> H["@heroui/react"]
-S --> A["Analysis Store"]
-S --> P["Playback Store"]
-S --> UI["UI Store"]
-```
+## Frontend design realities
 
-**Diagram sources**
-- [package.json:37-88](https://github.com/ptnghia-j/ChordMiniApp/blob/main/package.json#L37-L88)
-- [next.config.js:90-94](https://github.com/ptnghia-j/ChordMiniApp/blob/main/next.config.js#L90-L94)
-- [tailwind.config.js:83-192](https://github.com/ptnghia-j/ChordMiniApp/blob/main/tailwind.config.js#L83-L192)
+- The analysis page is intentionally “fat”; not all orchestration has been fully pushed down into services yet.
+- Firebase is used opportunistically and the UI often tolerates cache failures.
+- Some feature state is still duplicated across page-local state and store state.
+- The API layer is a first-class part of the frontend architecture; many features are not browser-only.
 
-**Section sources**
-- [package.json:37-88](https://github.com/ptnghia-j/ChordMiniApp/blob/main/package.json#L37-L88)
-- [next.config.js:90-94](https://github.com/ptnghia-j/ChordMiniApp/blob/main/next.config.js#L90-L94)
-- [tailwind.config.js:83-192](https://github.com/ptnghia-j/ChordMiniApp/blob/main/tailwind.config.js#L83-L192)
+## Best starting points for common tasks
 
-## Performance Considerations
-- Bundle size: SplitChunks groups vendor libraries by domain (audio, UI, state) and consolidates Firebase and charting libraries.
-- Tree shaking: Side effects disabled and usedExports enabled to eliminate dead code.
-- Source maps: Hidden source maps in production to avoid exposing source while keeping debugging capability.
-- Critical rendering: Critical CSS and font-display swap reduce layout shifts and improve LCP/CLS.
-- Network: App Check and CORS headers support secure cross-origin requests to YouTube and external APIs.
-
-[No sources needed since this section provides general guidance]
-
-## Troubleshooting Guide
-- Firebase initialization failures:
-  - Ensure runtime configuration is available and required keys are present.
-  - Use readiness hook to monitor and retry initialization.
-- Anonymous auth cold starts:
-  - The setup includes retry logic and extended timeouts; verify network connectivity and error logs.
-- Processing state not updating:
-  - Confirm ProcessingContext is wrapped around the relevant components and stage transitions are invoked.
-- Playback rate mismatches:
-  - The store snaps requested rates to YouTube’s supported set and verifies the effective rate asynchronously.
-
-**Section sources**
-- [firebase.ts:43-115](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/config/firebase.ts#L43-L115)
-- [useFirebaseReadiness.ts:9-60](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/hooks/firebase/useFirebaseReadiness.ts#L9-L60)
-- [firebase.ts:148-252](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/config/firebase.ts#L148-L252)
-- [ProcessingContext.tsx:111-134](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/contexts/ProcessingContext.tsx#L111-L134)
-- [playbackStore.ts:216-350](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/stores/playbackStore.ts#L216-L350)
-
-## Conclusion
-ChordMiniApp’s frontend leverages Next.js App Router for structured routing, global Zustand stores for state, HeroUI/Tailwind for UI and styling, and Firebase for authentication and caching. The architecture emphasizes performance (critical CSS, optimized bundles, App Check), robustness (retry logic, error boundaries), and user experience (responsive design, accessibility). The service layer cleanly abstracts API and storage concerns, while the layout and providers ensure consistent behavior across pages.
-
-## Appendices
-- Example usage patterns:
-  - Use selector hooks from stores to subscribe to minimal state slices.
-  - Wrap pages with Providers to ensure theme, toasts, and processing context are available.
-  - Initialize Firebase early via FirebaseInitializer and use readiness hooks for guarded rendering.
-  - Integrate playback controls with the Playback Store and coordinate with YouTube player and pitch shift services.
-
-[No sources needed since this section provides general guidance]
+- **Search / homepage work:** `src/app/page.tsx`, `src/components/homepage/*`
+- **Analysis UI changes:** `src/app/analyze/[videoId]/page.tsx`, `src/components/analysis/*`
+- **Chord grid behavior:** `src/components/chord-analysis/*`, `src/services/chord-analysis/*`
+- **Playback changes:** `src/hooks/chord-playback/*`, `src/components/chord-playback/*`, `src/stores/playbackStore.ts`
+- **Lyrics behavior:** `src/components/lyrics/*`, `src/hooks/lyrics/*`, `src/services/lyrics/*`
+- **Global UI state:** `src/stores/uiStore.ts`

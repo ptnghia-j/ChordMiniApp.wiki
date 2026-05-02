@@ -1,5 +1,40 @@
 # Visualization and User Interface
 
+<!-- WIKI-CONTEXT:START -->
+## Wiki context
+**Page role:** This is a section landing for Visualization and User Interface. It maps the child pages and clarifies source-of-truth boundaries.
+
+**Use this page when:** Use it first when entering this folder. It tells you which child page to read next and how this section avoids overlap with nearby sections.
+
+**Keep in sync with:** `src/components/chord-analysis/`, `src/components/chord-playback/`, `src/components/piano-visualizer/`, `src/components/analysis/`.
+
+**Related pages:** [Wiki Home](../Getting%20Started.md), [Chord Analysis Interface](Chord%20Analysis%20Interface.md), [Chord Playback Controls](Chord%20Playback%20Controls.md), [Piano Visualizer](Piano%20Visualizer.md), [Sheet Music Display](Sheet%20Music%20Display.md), [API Reference](../API%20Reference/API%20Reference.md), [Troubleshooting](../Troubleshooting%20and%20FAQ.md).
+<!-- WIKI-CONTEXT:END -->
+
+<!-- SECTION-GUIDE:START -->
+## Section guide
+This page is the map for the **Visualization and User Interface** section. Start here when you are not sure which deeper page owns the detail you need.
+
+### Pages in this section
+| Page | Use it for |
+| --- | --- |
+| [Chord Analysis Interface](Chord%20Analysis%20Interface.md) | Understand the visualization and user interface area: analysis ui, chord grid, playback controls, guitar diagrams, piano visualizer, and sheet music surfaces |
+| [Chord Playback Controls](Chord%20Playback%20Controls.md) | Change audio playback, chord playback, metronome, pitch shift, or timing behavior |
+| [Piano Visualizer](Piano%20Visualizer.md) | Understand the visualization and user interface area: analysis ui, chord grid, playback controls, guitar diagrams, piano visualizer, and sheet music surfaces |
+| [Sheet Music Display](Sheet%20Music%20Display.md) | Understand the visualization and user interface area: analysis ui, chord grid, playback controls, guitar diagrams, piano visualizer, and sheet music surfaces |
+
+### Reading paths
+- New contributor: start with this section guide, then read the highest-level overview page before opening implementation-specific pages.
+- Feature work: find the page that names the feature or subsystem, then follow its source references into `src/`, `python_backend/`, `SongFormer/`, or `sheetsage/`.
+- Debugging: pair the topic page with [Troubleshooting](../Troubleshooting%20and%20FAQ.md) and the relevant API or service page.
+
+### Scope boundary
+Keep this section focused on its named responsibility and link to nearby sections rather than duplicating their details.
+
+### Source-of-truth anchors
+Keep this section aligned with `src/components/chord-analysis/`, `src/components/chord-playback/`, `src/components/piano-visualizer/`, `src/components/analysis/`.
+<!-- SECTION-GUIDE:END -->
+
 ## Update Summary
 **Changes Made**
 - Added comprehensive documentation for the new beat resolver utility that provides pure function implementation for beat detection and hysteresis smoothing

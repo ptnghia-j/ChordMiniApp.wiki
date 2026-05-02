@@ -1,5 +1,16 @@
 # Core API Service
 
+<!-- WIKI-CONTEXT:START -->
+## Wiki context
+**Page role:** This is a topic guide for tracing a request or response contract across the frontend BFF, Flask backend, or optional services.
+
+**Use this page when:** Use it when you need to trace a request or response contract across the frontend BFF, Flask backend, or optional services.
+
+**Keep in sync with:** `src/app/`, `src/components/`, `src/hooks/`, `src/stores/`, `src/services/`.
+
+**Related pages:** [Wiki Home](../../Getting%20Started.md), [API Integration and Service Layer home](API%20Integration%20and%20Service%20Layer.md), [API Integration and Service Layer](API%20Integration%20and%20Service%20Layer.md), [Audio Processing Service](Audio%20Processing%20Service.md), [Chord Analysis Service](Chord%20Analysis%20Service.md), [Chord Playback Service](Chord%20Playback%20Service.md), [Firebase Service](Firebase%20Service.md), [Lyrics Service](Lyrics%20Service.md), [API Reference](../../API%20Reference/API%20Reference.md), [Troubleshooting](../../Troubleshooting%20and%20FAQ.md).
+<!-- WIKI-CONTEXT:END -->
+
 ## Table of Contents
 1. [Introduction](#introduction)
 2. [Project Structure](#project-structure)
@@ -49,13 +60,13 @@ ApiService --> Backend
 **Diagram sources**
 - [apiService.ts:29-407](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/services/api/apiService.ts#L29-L407)
 - [rateLimiting.ts:117-266](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/utils/rateLimiting.ts#L117-L266)
-- [firebase.ts:517-536](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/config/firebase.ts#L517-L536)
+- [Firebase.ts:517-536](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/config/firebase.ts#L517-L536)
 - [api.ts:27-51](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/config/api.ts#L27-L51)
 
 **Section sources**
 - [apiService.ts:29-407](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/services/api/apiService.ts#L29-L407)
 - [rateLimiting.ts:117-266](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/utils/rateLimiting.ts#L117-L266)
-- [firebase.ts:517-536](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/config/firebase.ts#L517-L536)
+- [Firebase.ts:517-536](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/config/firebase.ts#L517-L536)
 - [api.ts:27-51](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/config/api.ts#L27-L51)
 
 ## Core Components
@@ -69,7 +80,7 @@ ApiService --> Backend
 - [apiService.ts:29-407](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/services/api/apiService.ts#L29-L407)
 - [rateLimiting.ts:117-266](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/utils/rateLimiting.ts#L117-L266)
 - [useRateLimiting.ts:20-144](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/hooks/api/useRateLimiting.ts#L20-L144)
-- [firebase.ts:517-536](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/config/firebase.ts#L517-L536)
+- [Firebase.ts:517-536](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/config/firebase.ts#L517-L536)
 - [api.ts:27-51](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/config/api.ts#L27-L51)
 
 ## Architecture Overview
@@ -109,7 +120,7 @@ end
 **Diagram sources**
 - [apiService.ts:56-241](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/services/api/apiService.ts#L56-L241)
 - [rateLimiting.ts:210-265](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/utils/rateLimiting.ts#L210-L265)
-- [firebase.ts:517-536](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/config/firebase.ts#L517-L536)
+- [Firebase.ts:517-536](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/config/firebase.ts#L517-L536)
 - [useRateLimiting.ts:82-107](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/hooks/api/useRateLimiting.ts#L82-L107)
 
 ## Detailed Component Analysis
@@ -246,7 +257,7 @@ Server-side enforcement:
 - Enforced in production based on environment variables
 
 **Section sources**
-- [firebase.ts:517-536](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/config/firebase.ts#L517-L536)
+- [Firebase.ts:517-536](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/config/firebase.ts#L517-L536)
 - [serverAppCheck.ts:76-98](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/utils/serverAppCheck.ts#L76-L98)
 
 ### API Routing and Configuration
@@ -296,7 +307,7 @@ Chatbot["ChatbotService"] --> ApiService
 
 **Diagram sources**
 - [apiService.ts:5-11](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/services/api/apiService.ts#L5-L11)
-- [firebase.ts:517-536](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/config/firebase.ts#L517-L536)
+- [Firebase.ts:517-536](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/config/firebase.ts#L517-L536)
 - [useRateLimiting.ts:6-6](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/hooks/api/useRateLimiting.ts#L6-L6)
 - [api.ts:13-13](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/config/api.ts#L13-L13)
 - [asyncJobService.ts:32-40](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/services/api/asyncJobService.ts#L32-L40)
@@ -327,7 +338,7 @@ Common issues and resolutions:
 **Section sources**
 - [apiService.ts:187-240](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/services/api/apiService.ts#L187-L240)
 - [rateLimiting.ts:117-187](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/utils/rateLimiting.ts#L117-L187)
-- [firebase.ts:517-536](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/config/firebase.ts#L517-L536)
+- [Firebase.ts:517-536](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/config/firebase.ts#L517-L536)
 
 ## Conclusion
 The core API service architecture centers on a robust, rate-aware HTTP client that standardizes API interactions across the application. By combining client-side rate limiting, timeout handling, retry mechanisms, and Firebase App Check authentication, ApiService ensures reliable and resilient communication with backend services. The accompanying utilities and React hook provide a cohesive developer experience, while supporting services optimize performance for long-running tasks and complex workflows.

@@ -1,5 +1,16 @@
 # Settings and Configuration Components
 
+<!-- WIKI-CONTEXT:START -->
+## Wiki context
+**Page role:** This is a topic guide for modifying React components or understand how a visible UI surface is assembled.
+
+**Use this page when:** Use it when you need to modify React components or understand how a visible UI surface is assembled.
+
+**Keep in sync with:** `src/app/`, `src/components/`, `src/hooks/`, `src/stores/`, `src/services/`.
+
+**Related pages:** [Wiki Home](../../Getting%20Started.md), [Component Library and UI System home](Component%20Library%20and%20UI%20System.md), [Analysis Interface Components](Analysis%20Interface%20Components.md), [Chatbot Interface Component](Chatbot%20Interface%20Component.md), [Chord Analysis Components](Chord%20Analysis%20Components.md), [Chord Playback Components](Chord%20Playback%20Components.md), [Common Components](Common%20Components.md), [Component Library and UI System](Component%20Library%20and%20UI%20System.md), [API Reference](../../API%20Reference/API%20Reference.md), [Troubleshooting](../../Troubleshooting%20and%20FAQ.md).
+<!-- WIKI-CONTEXT:END -->
+
 ## Table of Contents
 1. [Introduction](#introduction)
 2. [Project Structure](#project-structure)
@@ -217,7 +228,7 @@ The validation service provides centralized key verification with caching:
 Validation endpoints:
 - Music.ai key validation via POST to /api/validate-music-ai-key.
 - Gemini key validation via POST to /api/validate-gemini-key.
-- SongFormer access code validation via POST to /api/validate-songformer-access-code.
+- SongFormer access code validation via POST to /api/validate-SongFormer-access-code.
 
 **Section sources**
 - [apiKeyValidationService.ts:32-65](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/services/api/apiKeyValidationService.ts#L32-L65)
@@ -235,7 +246,7 @@ The storage service implements robust encryption and persistence:
 Storage keys:
 - Music.ai: chord_app_music_ai_key
 - Gemini: chord_app_gemini_key
-- SongFormer access: chord_app_songformer_access_code
+- SongFormer access: chord_app_SongFormer_access_code
 - Encryption salt: chord_app_key_salt_meta
 
 **Section sources**

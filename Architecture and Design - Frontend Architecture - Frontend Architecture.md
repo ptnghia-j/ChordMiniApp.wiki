@@ -1,5 +1,42 @@
 # Frontend Architecture
 
+<!-- WIKI-CONTEXT:START -->
+## Wiki context
+**Page role:** This is a section landing for Frontend Architecture. It maps the child pages and clarifies source-of-truth boundaries.
+
+**Use this page when:** Use it first when entering this folder. It tells you which child page to read next and how this section avoids overlap with nearby sections.
+
+**Keep in sync with:** `docs/architecture/system-overview.md`, `docs/architecture/runtime-and-deployment.md`, `src/app/api/`, `python_backend/app_factory.py`, `src/components/`, `src/hooks/`, `src/stores/`.
+**Boundary note:** Use this section for explanations and design tradeoffs. Use API Reference for exact endpoints and Frontend Application or Backend Services for implementation ownership.
+
+**Related pages:** [Wiki Home](../../Getting%20Started.md), [Architecture and Design home](../Architecture%20and%20Design.md), [App Router Configuration](App%20Router%20Configuration.md), [Component Architecture](Component%20Architecture.md), [Performance Optimization](Performance%20Optimization.md), [State Management](State%20Management.md), [TypeScript Configuration](TypeScript%20Configuration.md), [API Reference](../../API%20Reference/API%20Reference.md), [Troubleshooting](../../Troubleshooting%20and%20FAQ.md).
+<!-- WIKI-CONTEXT:END -->
+
+<!-- SECTION-GUIDE:START -->
+## Section guide
+This page is the map for the **Frontend Architecture** section. Start here when you are not sure which deeper page owns the detail you need.
+
+### Pages in this section
+| Page | Use it for |
+| --- | --- |
+| [App Router Configuration](App%20Router%20Configuration.md) | Understand ownership boundaries, dependencies, and design choices before changing implementation |
+| [Component Architecture](Component%20Architecture.md) | Understand ownership boundaries, dependencies, and design choices before changing implementation |
+| [Performance Optimization](Performance%20Optimization.md) | Understand ownership boundaries, dependencies, and design choices before changing implementation |
+| [State Management](State%20Management.md) | Understand ownership boundaries, dependencies, and design choices before changing implementation |
+| [TypeScript Configuration](TypeScript%20Configuration.md) | Understand ownership boundaries, dependencies, and design choices before changing implementation |
+
+### Reading paths
+- New contributor: start with this section guide, then read the highest-level overview page before opening implementation-specific pages.
+- Feature work: find the page that names the feature or subsystem, then follow its source references into `src/`, `python_backend/`, `SongFormer/`, or `sheetsage/`.
+- Debugging: pair the topic page with [Troubleshooting](../../Troubleshooting%20and%20FAQ.md) and the relevant API or service page.
+
+### Scope boundary
+Use this section for explanations and design tradeoffs. Use API Reference for exact endpoints and Frontend Application or Backend Services for implementation ownership.
+
+### Source-of-truth anchors
+Keep this section aligned with `docs/architecture/system-overview.md`, `docs/architecture/runtime-and-deployment.md`, `src/app/api/`, `python_backend/app_factory.py`, `src/components/`, `src/hooks/`, `src/stores/`.
+<!-- SECTION-GUIDE:END -->
+
 ## Table of Contents
 1. [Introduction](#introduction)
 2. [Project Structure](#project-structure)
@@ -122,7 +159,7 @@ FS --> FC
 - [ProcessingContext.tsx:44-184](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/contexts/ProcessingContext.tsx#L44-L184)
 - [ThemeContext.tsx:44-70](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/contexts/ThemeContext.tsx#L44-L70)
 - [firebaseService.ts:34-153](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/services/firebase/firebaseService.ts#L34-L153)
-- [firebase.ts:43-115](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/config/firebase.ts#L43-L115)
+- [Firebase.ts:43-115](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/config/firebase.ts#L43-L115)
 
 ## Detailed Component Analysis
 
@@ -283,7 +320,7 @@ class UIStore {
 sequenceDiagram
 participant Client as "Client Component"
 participant Init as "FirebaseInitializer<br/>FirebaseInitializer.tsx"
-participant Config as "Firebase Config<br/>firebase.ts"
+participant Config as "Firebase Config<br/>Firebase.ts"
 participant Service as "Firebase Service<br/>firebaseService.ts"
 Client->>Init : Mount component
 Init->>Config : preloadFirebase()
@@ -298,12 +335,12 @@ Service-->>Client : Download URL / Data
 
 **Diagram sources**
 - [FirebaseInitializer.tsx:12-61](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/components/layout/FirebaseInitializer.tsx#L12-L61)
-- [firebase.ts:43-115](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/config/firebase.ts#L43-L115)
+- [Firebase.ts:43-115](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/config/firebase.ts#L43-L115)
 - [firebaseService.ts:132-153](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/services/firebase/firebaseService.ts#L132-L153)
 
 **Section sources**
-- [firebase.ts:43-115](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/config/firebase.ts#L43-L115)
-- [firebase.ts:336-358](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/config/firebase.ts#L336-L358)
+- [Firebase.ts:43-115](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/config/firebase.ts#L43-L115)
+- [Firebase.ts:336-358](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/config/firebase.ts#L336-L358)
 - [firebaseService.ts:34-153](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/services/firebase/firebaseService.ts#L34-L153)
 - [FirebaseInitializer.tsx:12-61](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/components/layout/FirebaseInitializer.tsx#L12-L61)
 
@@ -387,8 +424,8 @@ F --> I["Styles"]
 - Error boundaries: ClientErrorBoundary ensures error handling runs on the client; verify that child components are marked as client components.
 
 **Section sources**
-- [firebase.ts:61-72](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/config/firebase.ts#L61-L72)
-- [firebase.ts:200-252](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/config/firebase.ts#L200-L252)
+- [Firebase.ts:61-72](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/config/firebase.ts#L61-L72)
+- [Firebase.ts:200-252](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/config/firebase.ts#L200-L252)
 - [ServiceWorkerRegistration.tsx:23-68](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/components/layout/ServiceWorkerRegistration.tsx#L23-L68)
 - [ClientErrorBoundary.tsx:10-12](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/components/common/ClientErrorBoundary.tsx#L10-L12)
 

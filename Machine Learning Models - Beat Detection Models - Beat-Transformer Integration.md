@@ -1,5 +1,16 @@
 # Beat-Transformer Integration
 
+<!-- WIKI-CONTEXT:START -->
+## Wiki context
+**Page role:** This is a topic guide for working with model selection, loading, inference, training, or detector behavior.
+
+**Use this page when:** Use it when you need to work with model selection, loading, inference, training, or detector behavior.
+
+**Keep in sync with:** `python_backend/models/`, `python_backend/services/detectors/`, `docs/models/ml-models-and-persistence.md`, `python_backend/services/audio/beat_detection_service.py`, `python_backend/blueprints/beats/routes.py`.
+
+**Related pages:** [Wiki Home](../../Getting%20Started.md), [Beat Detection Models home](Beat%20Detection%20Models.md), [Audio Preprocessing Pipeline](Audio%20Preprocessing%20Pipeline.md), [Beat Detection Models](Beat%20Detection%20Models.md), [Beat-Transformer Architecture](Beat-Transformer%20Architecture.md), [Training and Evaluation](Training%20and%20Evaluation.md), [API Reference](../../API%20Reference/API%20Reference.md), [Troubleshooting](../../Troubleshooting%20and%20FAQ.md).
+<!-- WIKI-CONTEXT:END -->
+
 ## Table of Contents
 1. [Introduction](#introduction)
 2. [Project Structure](#project-structure)
@@ -271,7 +282,7 @@ BeatTransformerDetector --> Demixed_DilatedTransformerModel : "uses"
 ### API Endpoints and Request/Response Formats
 Endpoints:
 - POST /api/detect-beats: Detect beats from uploaded file or server-side path.
-- POST /api/detect-beats-firebase: Detect beats from Firebase Storage URL.
+- POST /api/detect-beats-Firebase: Detect beats from Firebase Storage URL.
 - GET /api/model-info: Information about available beat detection models.
 - GET /api/test-beat-transformer: Test Beat-Transformer availability.
 - GET /api/test-madmom: Test Madmom availability.
@@ -285,8 +296,8 @@ Request parameters:
   - audio_path: path to existing audio file on server
   - detector: 'beat-transformer', 'madmom', 'librosa', or 'auto'
   - force: 'true' to bypass size limits for requested detector
-- detect-beats-firebase:
-  - firebase_url: Firebase Storage URL
+- detect-beats-Firebase:
+  - Firebase_url: Firebase Storage URL
   - detector: 'beat-transformer', 'madmom', 'librosa', or 'auto'
 
 Response format (normalized):
@@ -342,7 +353,7 @@ REQ --> LIBROSA["librosa"]
 REQ --> SF["soundfile"]
 REQ --> SPLEETER["spleeter"]
 REQ --> MADMOM["madmom"]
-REQ --> FLASK["flask/flask-cors/flask-limiter"]
+REQ --> FLASK["flask/flask-CORS/flask-limiter"]
 BT["models/beat_transformer.py"] --> TORCH
 BT --> LIBROSA
 BT --> SPLEETER

@@ -1,332 +1,214 @@
-# Getting Started
+# ChordMini Wiki Home
 
-## Table of Contents
-1. [Introduction](#introduction)
-2. [Project Structure](#project-structure)
-3. [Core Components](#core-components)
-4. [Architecture Overview](#architecture-overview)
-5. [Detailed Component Analysis](#detailed-component-analysis)
-6. [Dependency Analysis](#dependency-analysis)
-7. [Performance Considerations](#performance-considerations)
-8. [Troubleshooting Guide](#troubleshooting-guide)
-9. [Conclusion](#conclusion)
-10. [Appendices](#appendices)
+<!-- WIKI-CONTEXT:START -->
+## Wiki context
+**Page role:** This is the front door for the published wiki. It gives readers the reading paths, section map, and complete page index before they dive into setup or implementation details.
 
-## Introduction
-This guide helps you install and run ChordMiniApp locally and in production. It covers prerequisites, step-by-step setup for development and production, verification steps, optional components (SongFormer segmentation and Sheet Sage melody), and Docker deployment with platform-specific notes for Windows/x86_64 hosts.
+**Use this page when:** Start here to choose the right section, find a feature owner, or confirm where a page belongs in the wiki.
 
-## Project Structure
-ChordMiniApp consists of:
-- Frontend: Next.js application
-- Backend: Python Flask service with ML models for beat detection, chord recognition, and lyrics
-- Optional backends: SongFormer (segmentation) and Sheet Sage (melody)
-- Docker Compose configurations for local and production deployment
+**Keep in sync with:** `README.md`, `docs/README.md`, the `.qoder/repowiki/en/content` page tree, and the maintained source-of-truth docs listed in `docs/README.md`.
 
-```mermaid
-graph TB
-subgraph "Frontend"
-FE["Next.js App<br/>Port 3000"]
-end
-subgraph "Backend"
-PY["Python Flask Backend<br/>Port 5001 (dev) or 8080 (prod)"]
-BT["Beat-Transformer Models"]
-CC["Chord-CNN-LSTM Models"]
-BTC["BTC Models"]
-end
-subgraph "Optional Backends"
-SF["SongFormer Segmentation<br/>Port 8080"]
-SS["Sheet Sage Melody<br/>Port 8082"]
-end
-FE --> PY
-PY --> BT
-PY --> CC
-PY --> BTC
-FE -. optional .-> SF
-FE -. optional .-> SS
-```
+**Related pages:** [Project Overview](Project%20Overview/Project%20Overview.md), [Getting Started](Project%20Overview/Getting%20Started.md), [Architecture and Design](Architecture%20and%20Design/Architecture%20and%20Design.md), [API Reference](API%20Reference/API%20Reference.md), [Troubleshooting and FAQ](Troubleshooting%20and%20FAQ.md).
+<!-- WIKI-CONTEXT:END -->
 
-**Diagram sources**
-- [python_backend/app.py:180-186](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/app.py#L180-L186)
-- [docker/docker-compose.yml:11-60](https://github.com/ptnghia-j/ChordMiniApp/blob/main/docker/docker-compose.yml#L11-L60)
-- [docker/docker-compose.dev.yml:7-40](https://github.com/ptnghia-j/ChordMiniApp/blob/main/docker/docker-compose.dev.yml#L7-L40)
-- [docker-compose.prod.yml:15-64](https://github.com/ptnghia-j/ChordMiniApp/blob/main/docker-compose.prod.yml#L15-L64)
-- [SongFormer/Dockerfile:1-25](https://github.com/ptnghia-j/ChordMiniApp/blob/main/SongFormer/Dockerfile#L1-L25)
-- [sheetsage/Dockerfile:1-55](https://github.com/ptnghia-j/ChordMiniApp/blob/main/sheetsage/Dockerfile#L1-L55)
+Welcome to the published ChordMini wiki. This page is the directory, reading guide, and maintenance contract for the full `.qoder/repowiki/en/content` documentation set.
 
-**Section sources**
-- [README.md:45-189](https://github.com/ptnghia-j/ChordMiniApp/blob/main/README.md#L45-L189)
-- [docker/docker-compose.yml:10-115](https://github.com/ptnghia-j/ChordMiniApp/blob/main/docker/docker-compose.yml#L10-L115)
-- [docker/docker-compose.dev.yml:6-116](https://github.com/ptnghia-j/ChordMiniApp/blob/main/docker/docker-compose.dev.yml#L6-L116)
-- [docker-compose.prod.yml:12-102](https://github.com/ptnghia-j/ChordMiniApp/blob/main/docker-compose.prod.yml#L12-L102)
+ChordMini is a split-runtime music analysis application. It combines a Next.js UI and backend-for-frontend layer, a Flask ML backend, Firebase-backed persistence, provider integrations, and optional SongFormer and Sheet Sage services.
 
-## Core Components
-- Frontend (Next.js): Runs on port 3000 and communicates with the Python backend via environment-configured URLs.
-- Python Backend: Flask app exposing ML endpoints for beats, chords, lyrics, and YouTube integration. It runs on port 5001 in development and 8080 in production.
-- Optional Backends:
-  - SongFormer: Standalone Flask service for song segmentation.
-  - Sheet Sage: Standalone Flask service for experimental melody transcription.
+## How to use this wiki
+- New contributors should read [Project Overview](Project%20Overview/Project%20Overview.md), then [Getting Started](Project%20Overview/Getting%20Started.md), then [Architecture and Design](Architecture%20and%20Design/Architecture%20and%20Design.md).
+- Frontend contributors should start with [Frontend Application](Frontend%20Application/Frontend%20Application.md), then jump to [Visualization and User Interface](Visualization%20and%20User%20Interface/Visualization%20and%20User%20Interface.md) for analysis surfaces.
+- Backend contributors should start with [Backend Services](Backend%20Services/Backend%20Services.md), then use [API Reference](API%20Reference/API%20Reference.md) to trace route contracts.
+- Model and audio contributors should pair [Machine Learning Models](Machine%20Learning%20Models/Machine%20Learning%20Models.md) with [Audio Processing and Analysis](Audio%20Processing%20and%20Analysis/Audio%20Processing%20and%20Analysis.md).
+- Debugging work should start with [Troubleshooting and FAQ](Troubleshooting%20and%20FAQ.md), then follow the specific feature page named in the issue.
 
-Prerequisites:
-- Node.js 20.9+ and npm 10+
-- Python 3.10.x (3.10.16 recommended)
-- Docker (recommended for optional backends)
-- Git LFS (for SongFormer checkpoints)
-- Firebase account and keys
-- Gemini API key
+## Documentation principles
+This overhaul follows three external documentation practices:
 
-**Section sources**
-- [README.md:47-54](https://github.com/ptnghia-j/ChordMiniApp/blob/main/README.md#L47-L54)
-- [package.json:33-36](https://github.com/ptnghia-j/ChordMiniApp/blob/main/package.json#L33-L36)
-- [python_backend/requirements.txt:1-131](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/requirements.txt#L1-L131)
-- [SongFormer/requirements.txt:1-26](https://github.com/ptnghia-j/ChordMiniApp/blob/main/SongFormer/requirements.txt#L1-L26)
+- [Divio's documentation system](https://docs.divio.com/documentation-system/) separates tutorials, how-to guides, reference, and explanation so pages do not all try to do the same job.
+- [Google's developer documentation style guide](https://developers.google.cn/style/highlights) emphasizes active voice, second person, descriptive links, code formatting, and accessible organization.
+- [Microsoft's writing style guidance](https://learn.microsoft.com/en-us/windows/apps/design/style/writing-style) favors friendly, helpful, concise, action-first text.
 
-## Architecture Overview
-High-level flow:
-- Frontend requests analysis (beats, chords, lyrics).
-- Backend performs ML inference and returns results.
-- Optional backends handle specialized tasks (segmentation, melody).
+For this wiki, that means each page now has a role, a use case, source-of-truth anchors, and related pages before the generated detail begins.
 
-```mermaid
-sequenceDiagram
-participant U as "User Browser"
-participant FE as "Next.js Frontend"
-participant BE as "Python Backend"
-participant SF as "SongFormer"
-participant SS as "Sheet Sage"
-U->>FE : "Open app"
-FE->>BE : "GET /api/config"
-BE-->>FE : "Environment config"
-U->>FE : "Submit video/audio"
-FE->>BE : "POST /detect-beats /recognize-chords"
-BE-->>FE : "Results"
-FE->>SF : "POST /segment (optional)"
-SF-->>FE : "Segmentation"
-FE->>SS : "POST /melody (optional)"
-SS-->>FE : "Melody transcription"
-FE-->>U : "Render analysis UI"
-```
+## Directory guide
+| Section | What it owns | Entry page |
+| --- | --- | --- |
+| [API Reference](API%20Reference/API%20Reference.md) | Browser-facing and Flask-facing HTTP contracts, route ownership, request formats, and integration flow | [Start here](API%20Reference/API%20Reference.md) |
+| [Architecture and Design](Architecture%20and%20Design/Architecture%20and%20Design.md) | Cross-system design decisions, runtime boundaries, frontend/backend architecture, and deployment topology | [Start here](Architecture%20and%20Design/Architecture%20and%20Design.md) |
+| [Audio Processing and Analysis](Audio%20Processing%20and%20Analysis/Audio%20Processing%20and%20Analysis.md) | Audio ingestion, extraction, timing, beat/chord processing, playback, and YouTube-oriented analysis flow | [Start here](Audio%20Processing%20and%20Analysis/Audio%20Processing%20and%20Analysis.md) |
+| [Backend Services](Backend%20Services/Backend%20Services.md) | Flask blueprints, Python service containers, detector services, lyrics providers, and backend runtime behavior | [Start here](Backend%20Services/Backend%20Services.md) |
+| [Database and Storage](Database%20and%20Storage/Database%20and%20Storage.md) | Firebase, Firestore collections, Storage reuse paths, cache keys, data ownership, and cache failure behavior | [Start here](Database%20and%20Storage/Database%20and%20Storage.md) |
+| [Deployment and Operations](Deployment%20and%20Operations/Deployment%20and%20Operations.md) | Docker, production deployment, environment variables, service health, and operational procedures | [Start here](Deployment%20and%20Operations/Deployment%20and%20Operations.md) |
+| [Development Guidelines](Development%20Guidelines.md) | Contributor workflow, debugging strategy, test commands, and validation expectations | [Start here](Development%20Guidelines.md) |
+| [Experimental Features](Experimental%20Features/Experimental%20Features.md) | Optional and evolving capabilities such as SongFormer segmentation and Sheet Sage melody transcription | [Start here](Experimental%20Features/Experimental%20Features.md) |
+| [Frontend Application](Frontend%20Application/Frontend%20Application.md) | Next.js app router surfaces, React components, hooks, Zustand stores, and frontend service boundaries | [Start here](Frontend%20Application/Frontend%20Application.md) |
+| [Lyrics and Text Processing](Lyrics%20and%20Text%20Processing/Lyrics%20and%20Text%20Processing.md) | Lyrics retrieval, transcription, synchronization, translation, and chatbot context handling | [Start here](Lyrics%20and%20Text%20Processing/Lyrics%20and%20Text%20Processing.md) |
+| [Machine Learning Models](Machine%20Learning%20Models/Machine%20Learning%20Models.md) | Beat, chord, key, segmentation, and melody model families plus model loading and evaluation notes | [Start here](Machine%20Learning%20Models/Machine%20Learning%20Models.md) |
+| [Project Overview](Project%20Overview/Project%20Overview.md) | Product purpose, feature tour, technology stack, architecture summary, and contributor quick start | [Start here](Project%20Overview/Project%20Overview.md) |
+| [Security and Privacy](Security%20and%20Privacy.md) | API keys, App Check, Firebase access, CORS, rate limits, and privacy boundaries | [Start here](Security%20and%20Privacy.md) |
+| [Troubleshooting and FAQ](Troubleshooting%20and%20FAQ.md) | Common failure modes, cache confusion, service availability, and debugging order | [Start here](Troubleshooting%20and%20FAQ.md) |
+| [Visualization and User Interface](Visualization%20and%20User%20Interface/Visualization%20and%20User%20Interface.md) | Analysis UI, chord grid, playback controls, guitar diagrams, piano visualizer, and sheet music surfaces | [Start here](Visualization%20and%20User%20Interface/Visualization%20and%20User%20Interface.md) |
 
-**Diagram sources**
-- [python_backend/app.py:180-186](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/app.py#L180-L186)
-- [docker/docker-compose.yml:11-60](https://github.com/ptnghia-j/ChordMiniApp/blob/main/docker/docker-compose.yml#L11-L60)
-- [SongFormer/Dockerfile:1-25](https://github.com/ptnghia-j/ChordMiniApp/blob/main/SongFormer/Dockerfile#L1-L25)
-- [sheetsage/Dockerfile:1-55](https://github.com/ptnghia-j/ChordMiniApp/blob/main/sheetsage/Dockerfile#L1-L55)
+## Source-of-truth order
+When docs disagree, resolve conflicts in this order:
 
-## Detailed Component Analysis
+1. Live source code and configuration.
+2. Maintained repository docs listed in [docs/README.md](https://github.com/ptnghia-j/ChordMiniApp/blob/main/docs/README.md).
+3. This `.qoder` wiki.
+4. Older docs under archival folders in `docs/`.
 
-### Prerequisites and Environment Setup
-- Node.js and npm versions are enforced by the project.
-- Python 3.10.x is required for the backend and optional services.
-- Git LFS is required to fetch large SongFormer model files.
-- Firebase configuration is mandatory for database and storage.
-- Optional API keys: YouTube, Music.AI, Gemini, Genius.
+## Maintenance checklist
+When a feature changes, update the page that owns the feature and the section landing page if navigation changed. Also update this home page if you add, remove, or rename wiki pages.
 
-Verification:
-- Confirm Node.js and npm versions meet requirements.
-- Ensure Firebase project settings and keys are configured in environment files.
+Before publishing, scan for:
 
-**Section sources**
-- [package.json:33-36](https://github.com/ptnghia-j/ChordMiniApp/blob/main/package.json#L33-L36)
-- [README.md:47-54](https://github.com/ptnghia-j/ChordMiniApp/blob/main/README.md#L47-L54)
-- [README.md:265-318](https://github.com/ptnghia-j/ChordMiniApp/blob/main/README.md#L265-L318)
-- [.env.example:1-100](https://github.com/ptnghia-j/ChordMiniApp/blob/main/.env.example#L1-L100)
+- stale route names or endpoint ownership
+- duplicated setup instructions that should point to Project Overview -> Getting Started
+- pages that summarize a feature but do not link to its implementation files
+- cache, model, or environment behavior that changed but was not reflected in troubleshooting notes
 
-### Step-by-Step Installation
-
-#### Development Environment (Local)
-1. Clone with submodules and initialize Git LFS:
-   - git lfs install
-   - git clone --recursive https://github.com/ptnghia-j/ChordMiniApp.git
-   - git lfs pull
-   - npm install
-
-2. Configure environment:
-   - Copy .env.example to .env.local and edit required Firebase and API keys.
-
-3. Start Python backend (Terminal 1):
-   - cd python_backend
-   - Create and activate a virtual environment
-   - Upgrade pip and install Cython and NumPy pinned versions
-   - Install madmom from a specific source
-   - Install requirements.txt
-   - Run the Flask app
-
-4. Start frontend (Terminal 2):
-   - npm run dev
-
-5. Optional: Start SongFormer segmentation backend (Terminal 3):
-   - cd SongFormer
-   - docker build -t songformer-backend:local .
-   - docker run --rm -p 8080:8080 songformer-backend:local
-
-6. Optional: Start Sheet Sage melody backend (Terminal 4):
-   - cd sheetsage
-   - docker build --platform=linux/amd64 -t sheetsage-backend:local .
-   - docker run --rm --platform=linux/amd64 -p 8082:8082 -v "$(pwd)/cache:/app/cache" sheetsage-backend:local
-
-7. Open the app:
-   - Visit http://localhost:3000
-
-**Section sources**
-- [README.md:55-189](https://github.com/ptnghia-j/ChordMiniApp/blob/main/README.md#L55-L189)
-- [.env.example:22-50](https://github.com/ptnghia-j/ChordMiniApp/blob/main/.env.example#L22-L50)
-
-### Production Environment (Docker)
-1. Download configuration files:
-   - curl -O https://raw.githubusercontent.com/ptnghia-j/ChordMiniApp/main/docker-compose.prod.yml
-   - curl -O https://raw.githubusercontent.com/ptnghia-j/ChordMiniApp/main/.env.docker.example
-
-2. Configure environment:
-   - cp .env.docker.example .env.docker
-   - Edit .env.docker with your API keys and settings
-
-3. Start the application:
-   - docker compose -f docker-compose.prod.yml --env-file .env.docker up -d
-
-4. Access the application:
-   - Visit http://localhost:3000
-
-5. Stop the application:
-   - docker compose -f docker-compose.prod.yml down
-
-Platform-specific notes for Windows/x86_64 hosts:
-- The published images are linux/arm64. On Windows/x86_64, build local linux/amd64 images and update docker-compose.prod.yml to use them.
-
-**Section sources**
-- [README.md:192-238](https://github.com/ptnghia-j/ChordMiniApp/blob/main/README.md#L192-L238)
-- [docker-compose.prod.yml:12-102](https://github.com/ptnghia-j/ChordMiniApp/blob/main/docker-compose.prod.yml#L12-L102)
-- [.env.docker.example:1-119](https://github.com/ptnghia-j/ChordMiniApp/blob/main/.env.docker.example#L1-L119)
-
-### Optional Components
-
-#### SongFormer Segmentation Backend
-- Purpose: Provides song segmentation results for structural sections.
-- Run:
-  - docker build -t songformer-backend:local .
-  - docker run --rm -p 8080:8080 songformer-backend:local
-- Integration: Configure LOCAL_SONGFORMER_API_URL or SONGFORMER_API_URL in environment files.
-
-**Section sources**
-- [README.md:170-177](https://github.com/ptnghia-j/ChordMiniApp/blob/main/README.md#L170-L177)
-- [SongFormer/requirements.txt:1-26](https://github.com/ptnghia-j/ChordMiniApp/blob/main/SongFormer/requirements.txt#L1-L26)
-- [SongFormer/Dockerfile:1-25](https://github.com/ptnghia-j/ChordMiniApp/blob/main/SongFormer/Dockerfile#L1-L25)
-- [.env.example:37-48](https://github.com/ptnghia-j/ChordMiniApp/blob/main/.env.example#L37-L48)
-
-#### Sheet Sage Melody Backend
-- Purpose: Experimental melody transcription.
-- Run:
-  - docker build --platform=linux/amd64 -t sheetsage-backend:local .
-  - docker run --rm --platform=linux/amd64 -p 8082:8082 -v "$(pwd)/cache:/app/cache" sheetsage-backend:local
-- Integration: Configure LOCAL_SHEETSAGE_API_URL or SHEETSAGE_API_URL in environment files.
-
-**Section sources**
-- [README.md:178-184](https://github.com/ptnghia-j/ChordMiniApp/blob/main/README.md#L178-L184)
-- [sheetsage/Dockerfile:1-55](https://github.com/ptnghia-j/ChordMiniApp/blob/main/sheetsage/Dockerfile#L1-L55)
-- [.env.example:46-49](https://github.com/ptnghia-j/ChordMiniApp/blob/main/.env.example#L46-L49)
-
-## Dependency Analysis
-- Frontend depends on Next.js and environment variables for backend URLs and Firebase configuration.
-- Python backend depends on Flask, ML frameworks, and audio processing libraries. It lazily loads heavy modules and checks availability at runtime.
-- Docker Compose defines services for frontend, backend, and optional Redis for rate limiting.
-
-```mermaid
-graph LR
-FE["Frontend (Next.js)"] --> ENV[".env.local/.env.docker"]
-ENV --> BE["Python Backend"]
-BE --> BT["Beat-Transformer Models"]
-BE --> CC["Chord-CNN-LSTM Models"]
-BE --> BTC["BTC Models"]
-FE -. optional .-> SF["SongFormer"]
-FE -. optional .-> SS["Sheet Sage"]
-```
-
-**Diagram sources**
-- [python_backend/app.py:180-186](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/app.py#L180-L186)
-- [python_backend/config.py:16-103](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/config.py#L16-L103)
-- [docker/docker-compose.yml:10-115](https://github.com/ptnghia-j/ChordMiniApp/blob/main/docker/docker-compose.yml#L10-L115)
-
-**Section sources**
-- [python_backend/requirements.txt:1-131](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/requirements.txt#L1-L131)
-- [python_backend/utils/model_utils.py:12-139](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/utils/model_utils.py#L12-L139)
-- [docker/docker-compose.yml:10-115](https://github.com/ptnghia-j/ChordMiniApp/blob/main/docker/docker-compose.yml#L10-L115)
-
-## Performance Considerations
-- Use Docker Compose for production to ensure consistent resource allocation and model caching.
-- Prefer linux/amd64 images on Windows/x86_64 hosts to avoid pulling incompatible linux/arm64 images.
-- Enable Redis for rate limiting in production environments.
-- Keep audio file sizes within limits to prevent timeouts.
-
-[No sources needed since this section provides general guidance]
-
-## Troubleshooting Guide
-
-Common issues and resolutions:
-- Backend connectivity:
-  - Verify backend is running on port 5001 (dev) or 8080 (prod).
-  - Check port conflicts (avoid macOS AirPlay/AirTunes on port 5000).
-  - Confirm PYTHON_API_URL in .env.local points to the correct backend URL.
-
-- Frontend connection errors:
-  - Ensure backend is reachable from the frontend.
-  - Restart both frontend and backend if needed.
-
-- Native Windows backend installation:
-  - The native install path for spleeter and madmom dependencies is unreliable on Windows.
-  - Use WSL2/Ubuntu or Docker for the backend instead of continuing with a native Windows environment.
-  - If you must skip spleeter for Beat-Transformer testing, remove spleeter and typer from requirements before installing.
-
-- Git LFS and submodules:
-  - Ensure git lfs pull completes successfully.
-  - Verify submodule directories exist for Beat-Transformer, Chord-CNN-LSTM, and ChordMini models.
-
-- FluidSynth MIDI synthesis:
-  - Install FluidSynth for MIDI playback if chord recognition encounters FluidSynth-related issues.
-
-Verification steps:
-- Health checks:
-  - curl http://localhost:5001/health (dev) or curl http://localhost:8080/ (prod)
-- Environment variables:
-  - Confirm PYTHON_API_URL and Firebase keys are set correctly.
-- Optional services:
-  - Verify SongFormer and Sheet Sage endpoints respond when started.
-
-**Section sources**
-- [README.md:132-164](https://github.com/ptnghia-j/ChordMiniApp/blob/main/README.md#L132-L164)
-- [README.md:447-490](https://github.com/ptnghia-j/ChordMiniApp/blob/main/README.md#L447-L490)
-- [README.md:73-82](https://github.com/ptnghia-j/ChordMiniApp/blob/main/README.md#L73-L82)
-- [python_backend/app.py:180-186](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/app.py#L180-L186)
-- [python_backend/config.py:22-46](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/config.py#L22-L46)
-- [scripts/start-local-backend.sh:1-136](https://github.com/ptnghia-j/ChordMiniApp/blob/main/scripts/start-local-backend.sh#L1-L136)
-
-## Conclusion
-You now have the essentials to install ChordMiniApp locally and in production, configure optional backends, and troubleshoot common issues. Start with the development setup, then move to Docker-based production deployment while following platform-specific notes for Windows/x86_64 hosts.
-
-[No sources needed since this section summarizes without analyzing specific files]
-
-## Appendices
-
-### A. Environment Variables Reference
-- Firebase: NEXT_PUBLIC_FIREBASE_* and related keys
-- YouTube: NEXT_PUBLIC_YOUTUBE_API_KEY
-- Music.AI: MUSIC_AI_API_KEY
-- Gemini: GEMINI_API_KEY
-- Genius: GENIUS_API_KEY
-- Backend URLs: PYTHON_API_URL, SONGFORMER_API_URL, SHEETSAGE_API_URL
-- Audio strategy: NEXT_PUBLIC_AUDIO_STRATEGY
-- Feature flags: NEXT_PUBLIC_ENABLE_TRUE_STREAMING, AUDIO_PROXY_FIREBASE_REDIRECT_ENABLED
-
-**Section sources**
-- [.env.example:1-100](https://github.com/ptnghia-j/ChordMiniApp/blob/main/.env.example#L1-L100)
-- [.env.docker.example:1-119](https://github.com/ptnghia-j/ChordMiniApp/blob/main/.env.docker.example#L1-L119)
-
-### B. Backend Ports and Services
-- Frontend: Port 3000
-- Python Backend: Port 5001 (dev), Port 8080 (prod)
-- SongFormer: Port 8080
-- Sheet Sage: Port 8082
-
-**Section sources**
-- [python_backend/app.py:180-186](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/app.py#L180-L186)
-- [docker/docker-compose.yml:11-60](https://github.com/ptnghia-j/ChordMiniApp/blob/main/docker/docker-compose.yml#L11-L60)
-- [docker/docker-compose.dev.yml:7-40](https://github.com/ptnghia-j/ChordMiniApp/blob/main/docker/docker-compose.dev.yml#L7-L40)
-- [docker-compose.prod.yml:15-64](https://github.com/ptnghia-j/ChordMiniApp/blob/main/docker-compose.prod.yml#L15-L64)
+## Complete page index
+### API Reference
+- [API Reference/API Integration Guide.md](API%20Reference/API%20Integration%20Guide.md) - Trace a request or response contract across the frontend BFF, Flask backend, or optional services.
+- [API Reference/API Reference.md](API%20Reference/API%20Reference.md) - Section map for API Reference, with links to deeper pages and source-of-truth boundaries.
+- [API Reference/Backend API.md](API%20Reference/Backend%20API.md) - Trace a request or response contract across the frontend BFF, Flask backend, or optional services.
+- [API Reference/Frontend API.md](API%20Reference/Frontend%20API.md) - Trace a request or response contract across the frontend BFF, Flask backend, or optional services.
+### Architecture and Design
+- [Architecture and Design/Architecture and Design.md](Architecture%20and%20Design/Architecture%20and%20Design.md) - Section map for architecture and design, with links to deeper pages and source-of-truth boundaries.
+- [Architecture and Design/Backend Architecture/Backend Architecture.md](Architecture%20and%20Design/Backend%20Architecture/Backend%20Architecture.md) - Section map for backend architecture, with links to deeper pages and source-of-truth boundaries.
+- [Architecture and Design/Backend Architecture/Blueprint Organization/Audio Blueprint.md](Architecture%20and%20Design/Backend%20Architecture/Blueprint%20Organization/Audio%20Blueprint.md) - Understand route ownership, validators, request handling, and service handoff for this backend blueprint.
+- [Architecture and Design/Backend Architecture/Blueprint Organization/Beats Blueprint.md](Architecture%20and%20Design/Backend%20Architecture/Blueprint%20Organization/Beats%20Blueprint.md) - Understand route ownership, validators, request handling, and service handoff for this backend blueprint.
+- [Architecture and Design/Backend Architecture/Blueprint Organization/Blueprint Organization.md](Architecture%20and%20Design/Backend%20Architecture/Blueprint%20Organization/Blueprint%20Organization.md) - Section map for blueprint organization, with links to deeper pages and source-of-truth boundaries.
+- [Architecture and Design/Backend Architecture/Blueprint Organization/Chords Blueprint.md](Architecture%20and%20Design/Backend%20Architecture/Blueprint%20Organization/Chords%20Blueprint.md) - Understand route ownership, validators, request handling, and service handoff for this backend blueprint.
+- [Architecture and Design/Backend Architecture/Blueprint Organization/Docs Blueprint.md](Architecture%20and%20Design/Backend%20Architecture/Blueprint%20Organization/Docs%20Blueprint.md) - Understand route ownership, validators, request handling, and service handoff for this backend blueprint.
+- [Architecture and Design/Backend Architecture/Blueprint Organization/Health Blueprint.md](Architecture%20and%20Design/Backend%20Architecture/Blueprint%20Organization/Health%20Blueprint.md) - Understand route ownership, validators, request handling, and service handoff for this backend blueprint.
+- [Architecture and Design/Backend Architecture/Blueprint Organization/Lyrics Blueprint.md](Architecture%20and%20Design/Backend%20Architecture/Blueprint%20Organization/Lyrics%20Blueprint.md) - Understand route ownership, validators, request handling, and service handoff for this backend blueprint.
+- [Architecture and Design/Backend Architecture/Blueprint Organization/YouTube Blueprint.md](Architecture%20and%20Design/Backend%20Architecture/Blueprint%20Organization/YouTube%20Blueprint.md) - Understand route ownership, validators, request handling, and service handoff for this backend blueprint.
+- [Architecture and Design/Backend Architecture/Error Handling and Logging.md](Architecture%20and%20Design/Backend%20Architecture/Error%20Handling%20and%20Logging.md) - Understand ownership boundaries, dependencies, and design choices before changing implementation.
+- [Architecture and Design/Backend Architecture/Flask Application Factory.md](Architecture%20and%20Design/Backend%20Architecture/Flask%20Application%20Factory.md) - Understand ownership boundaries, dependencies, and design choices before changing implementation.
+- [Architecture and Design/Backend Architecture/Machine Learning Integration/BTC Model Variants.md](Architecture%20and%20Design/Backend%20Architecture/Machine%20Learning%20Integration/BTC%20Model%20Variants.md) - Understand ownership boundaries, dependencies, and design choices before changing implementation.
+- [Architecture and Design/Backend Architecture/Machine Learning Integration/Beat-Transformer Model.md](Architecture%20and%20Design/Backend%20Architecture/Machine%20Learning%20Integration/Beat-Transformer%20Model.md) - Understand ownership boundaries, dependencies, and design choices before changing implementation.
+- [Architecture and Design/Backend Architecture/Machine Learning Integration/Chord-CNN-LSTM Model.md](Architecture%20and%20Design/Backend%20Architecture/Machine%20Learning%20Integration/Chord-CNN-LSTM%20Model.md) - Understand ownership boundaries, dependencies, and design choices before changing implementation.
+- [Architecture and Design/Backend Architecture/Machine Learning Integration/Machine Learning Integration.md](Architecture%20and%20Design/Backend%20Architecture/Machine%20Learning%20Integration/Machine%20Learning%20Integration.md) - Section map for machine learning integration, with links to deeper pages and source-of-truth boundaries.
+- [Architecture and Design/Backend Architecture/Machine Learning Integration/Model Loading and Initialization.md](Architecture%20and%20Design/Backend%20Architecture/Machine%20Learning%20Integration/Model%20Loading%20and%20Initialization.md) - Understand ownership boundaries, dependencies, and design choices before changing implementation.
+- [Architecture and Design/Backend Architecture/Service Layer Architecture/Audio Processing Services.md](Architecture%20and%20Design/Backend%20Architecture/Service%20Layer%20Architecture/Audio%20Processing%20Services.md) - Understand ownership boundaries, dependencies, and design choices before changing implementation.
+- [Architecture and Design/Backend Architecture/Service Layer Architecture/Detector Services.md](Architecture%20and%20Design/Backend%20Architecture/Service%20Layer%20Architecture/Detector%20Services.md) - Understand ownership boundaries, dependencies, and design choices before changing implementation.
+- [Architecture and Design/Backend Architecture/Service Layer Architecture/Lyrics Synchronization Services.md](Architecture%20and%20Design/Backend%20Architecture/Service%20Layer%20Architecture/Lyrics%20Synchronization%20Services.md) - Understand ownership boundaries, dependencies, and design choices before changing implementation.
+- [Architecture and Design/Backend Architecture/Service Layer Architecture/Service Layer Architecture.md](Architecture%20and%20Design/Backend%20Architecture/Service%20Layer%20Architecture/Service%20Layer%20Architecture.md) - Section map for service layer architecture, with links to deeper pages and source-of-truth boundaries.
+- [Architecture and Design/Backend Architecture/Service Layer Architecture/YouTube Integration Services.md](Architecture%20and%20Design/Backend%20Architecture/Service%20Layer%20Architecture/YouTube%20Integration%20Services.md) - Understand ownership boundaries, dependencies, and design choices before changing implementation.
+- [Architecture and Design/Deployment Architecture.md](Architecture%20and%20Design/Deployment%20Architecture.md) - Understand ownership boundaries, dependencies, and design choices before changing implementation.
+- [Architecture and Design/Frontend Architecture/App Router Configuration.md](Architecture%20and%20Design/Frontend%20Architecture/App%20Router%20Configuration.md) - Understand ownership boundaries, dependencies, and design choices before changing implementation.
+- [Architecture and Design/Frontend Architecture/Component Architecture.md](Architecture%20and%20Design/Frontend%20Architecture/Component%20Architecture.md) - Understand ownership boundaries, dependencies, and design choices before changing implementation.
+- [Architecture and Design/Frontend Architecture/Frontend Architecture.md](Architecture%20and%20Design/Frontend%20Architecture/Frontend%20Architecture.md) - Section map for frontend architecture, with links to deeper pages and source-of-truth boundaries.
+- [Architecture and Design/Frontend Architecture/Performance Optimization.md](Architecture%20and%20Design/Frontend%20Architecture/Performance%20Optimization.md) - Understand ownership boundaries, dependencies, and design choices before changing implementation.
+- [Architecture and Design/Frontend Architecture/State Management.md](Architecture%20and%20Design/Frontend%20Architecture/State%20Management.md) - Understand ownership boundaries, dependencies, and design choices before changing implementation.
+- [Architecture and Design/Frontend Architecture/TypeScript Configuration.md](Architecture%20and%20Design/Frontend%20Architecture/TypeScript%20Configuration.md) - Understand ownership boundaries, dependencies, and design choices before changing implementation.
+### Audio Processing and Analysis
+- [Audio Processing and Analysis/Audio Pipeline.md](Audio%20Processing%20and%20Analysis/Audio%20Pipeline.md) - Understand the audio processing and analysis area: audio ingestion, extraction, timing, beat/chord processing, playback, and YouTube-oriented analysis flow.
+- [Audio Processing and Analysis/Audio Playback System.md](Audio%20Processing%20and%20Analysis/Audio%20Playback%20System.md) - Change audio playback, chord playback, metronome, pitch shift, or timing behavior.
+- [Audio Processing and Analysis/Audio Processing and Analysis.md](Audio%20Processing%20and%20Analysis/Audio%20Processing%20and%20Analysis.md) - Section map for audio processing and analysis, with links to deeper pages and source-of-truth boundaries.
+- [Audio Processing and Analysis/Real-time Audio Analysis.md](Audio%20Processing%20and%20Analysis/Real-time%20Audio%20Analysis.md) - Understand the audio processing and analysis area: audio ingestion, extraction, timing, beat/chord processing, playback, and YouTube-oriented analysis flow.
+- [Audio Processing and Analysis/YouTube Integration.md](Audio%20Processing%20and%20Analysis/YouTube%20Integration.md) - Understand the audio processing and analysis area: audio ingestion, extraction, timing, beat/chord processing, playback, and YouTube-oriented analysis flow.
+### Backend Services
+- [Backend Services/Backend Services.md](Backend%20Services/Backend%20Services.md) - Section map for backend services, with links to deeper pages and source-of-truth boundaries.
+- [Backend Services/Blueprint Services/Audio Blueprint.md](Backend%20Services/Blueprint%20Services/Audio%20Blueprint.md) - Understand route ownership, validators, request handling, and service handoff for this backend blueprint.
+- [Backend Services/Blueprint Services/Beats Blueprint.md](Backend%20Services/Blueprint%20Services/Beats%20Blueprint.md) - Understand route ownership, validators, request handling, and service handoff for this backend blueprint.
+- [Backend Services/Blueprint Services/Blueprint Services.md](Backend%20Services/Blueprint%20Services/Blueprint%20Services.md) - Section map for blueprint services, with links to deeper pages and source-of-truth boundaries.
+- [Backend Services/Blueprint Services/Chords Blueprint.md](Backend%20Services/Blueprint%20Services/Chords%20Blueprint.md) - Understand route ownership, validators, request handling, and service handoff for this backend blueprint.
+- [Backend Services/Blueprint Services/Docs Blueprint.md](Backend%20Services/Blueprint%20Services/Docs%20Blueprint.md) - Understand route ownership, validators, request handling, and service handoff for this backend blueprint.
+- [Backend Services/Blueprint Services/Health Blueprint.md](Backend%20Services/Blueprint%20Services/Health%20Blueprint.md) - Understand route ownership, validators, request handling, and service handoff for this backend blueprint.
+- [Backend Services/Blueprint Services/Lyrics Blueprint.md](Backend%20Services/Blueprint%20Services/Lyrics%20Blueprint.md) - Understand route ownership, validators, request handling, and service handoff for this backend blueprint.
+- [Backend Services/Blueprint Services/SongFormer Blueprint.md](Backend%20Services/Blueprint%20Services/SongFormer%20Blueprint.md) - Understand route ownership, validators, request handling, and service handoff for this backend blueprint.
+- [Backend Services/Blueprint Services/YouTube Blueprint.md](Backend%20Services/Blueprint%20Services/YouTube%20Blueprint.md) - Understand route ownership, validators, request handling, and service handoff for this backend blueprint.
+- [Backend Services/External Integrations.md](Backend%20Services/External%20Integrations.md) - Change service-layer orchestration, external calls, or cross-module behavior.
+- [Backend Services/Flask Application Architecture.md](Backend%20Services/Flask%20Application%20Architecture.md) - Understand ownership boundaries, dependencies, and design choices before changing implementation.
+- [Backend Services/Machine Learning Services/Audio Processing Services.md](Backend%20Services/Machine%20Learning%20Services/Audio%20Processing%20Services.md) - Change service-layer orchestration, external calls, or cross-module behavior.
+- [Backend Services/Machine Learning Services/Detector Implementations.md](Backend%20Services/Machine%20Learning%20Services/Detector%20Implementations.md) - Change service-layer orchestration, external calls, or cross-module behavior.
+- [Backend Services/Machine Learning Services/Machine Learning Services.md](Backend%20Services/Machine%20Learning%20Services/Machine%20Learning%20Services.md) - Section map for machine learning services, with links to deeper pages and source-of-truth boundaries.
+- [Backend Services/Machine Learning Services/Model Management.md](Backend%20Services/Machine%20Learning%20Services/Model%20Management.md) - Change service-layer orchestration, external calls, or cross-module behavior.
+- [Backend Services/Machine Learning Services/Performance Optimization.md](Backend%20Services/Machine%20Learning%20Services/Performance%20Optimization.md) - Change service-layer orchestration, external calls, or cross-module behavior.
+### Database and Storage
+- [Database and Storage/Data Models and Collections.md](Database%20and%20Storage/Data%20Models%20and%20Collections.md) - Work with model selection, loading, inference, training, or detector behavior.
+- [Database and Storage/Database and Storage.md](Database%20and%20Storage/Database%20and%20Storage.md) - Section map for database and storage, with links to deeper pages and source-of-truth boundaries.
+- [Database and Storage/Firebase Integration.md](Database%20and%20Storage/Firebase%20Integration.md) - Change cache keys, Firestore/storage behavior, or cache-backed feature flow.
+- [Database and Storage/Storage Management.md](Database%20and%20Storage/Storage%20Management.md) - Debug cached audio, Firestore documents, Firebase storage, or temporary offload behavior.
+### Deployment and Operations
+- [Deployment and Operations/Deployment and Operations.md](Deployment%20and%20Operations/Deployment%20and%20Operations.md) - Section map for deployment and operations, with links to deeper pages and source-of-truth boundaries.
+- [Deployment and Operations/Docker Configuration.md](Deployment%20and%20Operations/Docker%20Configuration.md) - Configure runtime environments, containers, ports, service URLs, or production operations.
+- [Deployment and Operations/Operational Procedures.md](Deployment%20and%20Operations/Operational%20Procedures.md) - Configure runtime environments, containers, ports, service URLs, or production operations.
+- [Deployment and Operations/Production Deployment.md](Deployment%20and%20Operations/Production%20Deployment.md) - Configure runtime environments, containers, ports, service URLs, or production operations.
+### Development Guidelines
+- [Development Guidelines](Development%20Guidelines.md) - Contributor workflow, debugging strategy, test commands, and validation expectations.
+### Experimental Features
+- [Experimental Features/Experimental Feature Management.md](Experimental%20Features/Experimental%20Feature%20Management.md) - Understand the experimental features area: optional and evolving capabilities such as SongFormer segmentation and Sheet Sage melody transcription.
+- [Experimental Features/Experimental Features.md](Experimental%20Features/Experimental%20Features.md) - Section map for experimental features, with links to deeper pages and source-of-truth boundaries.
+- [Experimental Features/Melody Transcription/API Integration.md](Experimental%20Features/Melody%20Transcription/API%20Integration.md) - Trace a request or response contract across the frontend BFF, Flask backend, or optional services.
+- [Experimental Features/Melody Transcription/Deployment Configuration.md](Experimental%20Features/Melody%20Transcription/Deployment%20Configuration.md) - Configure runtime environments, containers, ports, service URLs, or production operations.
+- [Experimental Features/Melody Transcription/Melody Transcription.md](Experimental%20Features/Melody%20Transcription/Melody%20Transcription.md) - Section map for melody transcription, with links to deeper pages and source-of-truth boundaries.
+- [Experimental Features/Melody Transcription/Sheet Sage Algorithm.md](Experimental%20Features/Melody%20Transcription/Sheet%20Sage%20Algorithm.md) - Understand the experimental features area: optional and evolving capabilities such as SongFormer segmentation and Sheet Sage melody transcription.
+- [Experimental Features/Song Segmentation/Job Management.md](Experimental%20Features/Song%20Segmentation/Job%20Management.md) - Understand the experimental features area: optional and evolving capabilities such as SongFormer segmentation and Sheet Sage melody transcription.
+- [Experimental Features/Song Segmentation/Segmentation Algorithm.md](Experimental%20Features/Song%20Segmentation/Segmentation%20Algorithm.md) - Understand the experimental features area: optional and evolving capabilities such as SongFormer segmentation and Sheet Sage melody transcription.
+- [Experimental Features/Song Segmentation/Song Segmentation.md](Experimental%20Features/Song%20Segmentation/Song%20Segmentation.md) - Section map for song segmentation, with links to deeper pages and source-of-truth boundaries.
+- [Experimental Features/Song Segmentation/SongFormer Integration.md](Experimental%20Features/Song%20Segmentation/SongFormer%20Integration.md) - Understand the experimental features area: optional and evolving capabilities such as SongFormer segmentation and Sheet Sage melody transcription.
+### Frontend Application
+- [Frontend Application/API Integration and Service Layer/API Integration and Service Layer.md](Frontend%20Application/API%20Integration%20and%20Service%20Layer/API%20Integration%20and%20Service%20Layer.md) - Section map for API integration and service layer, with links to deeper pages and source-of-truth boundaries.
+- [Frontend Application/API Integration and Service Layer/Audio Processing Service.md](Frontend%20Application/API%20Integration%20and%20Service%20Layer/Audio%20Processing%20Service.md) - Trace a request or response contract across the frontend BFF, Flask backend, or optional services.
+- [Frontend Application/API Integration and Service Layer/Chord Analysis Service.md](Frontend%20Application/API%20Integration%20and%20Service%20Layer/Chord%20Analysis%20Service.md) - Trace a request or response contract across the frontend BFF, Flask backend, or optional services.
+- [Frontend Application/API Integration and Service Layer/Chord Playback Service.md](Frontend%20Application/API%20Integration%20and%20Service%20Layer/Chord%20Playback%20Service.md) - Trace a request or response contract across the frontend BFF, Flask backend, or optional services.
+- [Frontend Application/API Integration and Service Layer/Core API Service.md](Frontend%20Application/API%20Integration%20and%20Service%20Layer/Core%20API%20Service.md) - Trace a request or response contract across the frontend BFF, Flask backend, or optional services.
+- [Frontend Application/API Integration and Service Layer/Firebase Service.md](Frontend%20Application/API%20Integration%20and%20Service%20Layer/Firebase%20Service.md) - Trace a request or response contract across the frontend BFF, Flask backend, or optional services.
+- [Frontend Application/API Integration and Service Layer/Lyrics Service.md](Frontend%20Application/API%20Integration%20and%20Service%20Layer/Lyrics%20Service.md) - Trace a request or response contract across the frontend BFF, Flask backend, or optional services.
+- [Frontend Application/API Integration and Service Layer/Parallel Pipeline Service.md](Frontend%20Application/API%20Integration%20and%20Service%20Layer/Parallel%20Pipeline%20Service.md) - Trace a request or response contract across the frontend BFF, Flask backend, or optional services.
+- [Frontend Application/Component Library and UI System/Analysis Interface Components.md](Frontend%20Application/Component%20Library%20and%20UI%20System/Analysis%20Interface%20Components.md) - Modify React components or understand how a visible UI surface is assembled.
+- [Frontend Application/Component Library and UI System/Chatbot Interface Component.md](Frontend%20Application/Component%20Library%20and%20UI%20System/Chatbot%20Interface%20Component.md) - Modify React components or understand how a visible UI surface is assembled.
+- [Frontend Application/Component Library and UI System/Chord Analysis Components.md](Frontend%20Application/Component%20Library%20and%20UI%20System/Chord%20Analysis%20Components.md) - Modify React components or understand how a visible UI surface is assembled.
+- [Frontend Application/Component Library and UI System/Chord Playback Components.md](Frontend%20Application/Component%20Library%20and%20UI%20System/Chord%20Playback%20Components.md) - Modify React components or understand how a visible UI surface is assembled.
+- [Frontend Application/Component Library and UI System/Common Components.md](Frontend%20Application/Component%20Library%20and%20UI%20System/Common%20Components.md) - Modify React components or understand how a visible UI surface is assembled.
+- [Frontend Application/Component Library and UI System/Component Library and UI System.md](Frontend%20Application/Component%20Library%20and%20UI%20System/Component%20Library%20and%20UI%20System.md) - Section map for component library and UI system, with links to deeper pages and source-of-truth boundaries.
+- [Frontend Application/Component Library and UI System/Homepage and Landing Components.md](Frontend%20Application/Component%20Library%20and%20UI%20System/Homepage%20and%20Landing%20Components.md) - Modify React components or understand how a visible UI surface is assembled.
+- [Frontend Application/Component Library and UI System/Layout and Utility Components.md](Frontend%20Application/Component%20Library%20and%20UI%20System/Layout%20and%20Utility%20Components.md) - Modify React components or understand how a visible UI surface is assembled.
+- [Frontend Application/Component Library and UI System/Lyrics Display Components.md](Frontend%20Application/Component%20Library%20and%20UI%20System/Lyrics%20Display%20Components.md) - Modify React components or understand how a visible UI surface is assembled.
+- [Frontend Application/Component Library and UI System/Piano Visualizer Components.md](Frontend%20Application/Component%20Library%20and%20UI%20System/Piano%20Visualizer%20Components.md) - Modify React components or understand how a visible UI surface is assembled.
+- [Frontend Application/Component Library and UI System/Settings and Configuration Components.md](Frontend%20Application/Component%20Library%20and%20UI%20System/Settings%20and%20Configuration%20Components.md) - Modify React components or understand how a visible UI surface is assembled.
+- [Frontend Application/Frontend Application.md](Frontend%20Application/Frontend%20Application.md) - Section map for frontend application, with links to deeper pages and source-of-truth boundaries.
+- [Frontend Application/Next.js Application Architecture.md](Frontend%20Application/Next.js%20Application%20Architecture.md) - Understand ownership boundaries, dependencies, and design choices before changing implementation.
+- [Frontend Application/State Management and Data Flow/Context Providers and React Hooks.md](Frontend%20Application/State%20Management%20and%20Data%20Flow/Context%20Providers%20and%20React%20Hooks.md) - Change state ownership, derived data, or synchronization behavior in the analysis experience.
+- [Frontend Application/State Management and Data Flow/Data Flow and State Synchronization.md](Frontend%20Application/State%20Management%20and%20Data%20Flow/Data%20Flow%20and%20State%20Synchronization.md) - Change state ownership, derived data, or synchronization behavior in the analysis experience.
+- [Frontend Application/State Management and Data Flow/Global State Stores.md](Frontend%20Application/State%20Management%20and%20Data%20Flow/Global%20State%20Stores.md) - Change state ownership, derived data, or synchronization behavior in the analysis experience.
+- [Frontend Application/State Management and Data Flow/State Management and Data Flow.md](Frontend%20Application/State%20Management%20and%20Data%20Flow/State%20Management%20and%20Data%20Flow.md) - Section map for state management and data flow, with links to deeper pages and source-of-truth boundaries.
+### Lyrics and Text Processing
+- [Lyrics and Text Processing/Chatbot Integration.md](Lyrics%20and%20Text%20Processing/Chatbot%20Integration.md) - Debug lyric lookup, transcription, synchronization, translation, or chatbot context.
+- [Lyrics and Text Processing/Lyrics Services.md](Lyrics%20and%20Text%20Processing/Lyrics%20Services.md) - Change service-layer orchestration, external calls, or cross-module behavior.
+- [Lyrics and Text Processing/Lyrics and Text Processing.md](Lyrics%20and%20Text%20Processing/Lyrics%20and%20Text%20Processing.md) - Section map for lyrics and text processing, with links to deeper pages and source-of-truth boundaries.
+- [Lyrics and Text Processing/Text Processing Pipeline.md](Lyrics%20and%20Text%20Processing/Text%20Processing%20Pipeline.md) - Debug lyric lookup, transcription, synchronization, translation, or chatbot context.
+### Machine Learning Models
+- [Machine Learning Models/Adding New Models.md](Machine%20Learning%20Models/Adding%20New%20Models.md) - Work with model selection, loading, inference, training, or detector behavior.
+- [Machine Learning Models/Beat Detection Models/Audio Preprocessing Pipeline.md](Machine%20Learning%20Models/Beat%20Detection%20Models/Audio%20Preprocessing%20Pipeline.md) - Work with model selection, loading, inference, training, or detector behavior.
+- [Machine Learning Models/Beat Detection Models/Beat Detection Models.md](Machine%20Learning%20Models/Beat%20Detection%20Models/Beat%20Detection%20Models.md) - Section map for beat detection models, with links to deeper pages and source-of-truth boundaries.
+- [Machine Learning Models/Beat Detection Models/Beat-Transformer Architecture.md](Machine%20Learning%20Models/Beat%20Detection%20Models/Beat-Transformer%20Architecture.md) - Understand ownership boundaries, dependencies, and design choices before changing implementation.
+- [Machine Learning Models/Beat Detection Models/Beat-Transformer Integration.md](Machine%20Learning%20Models/Beat%20Detection%20Models/Beat-Transformer%20Integration.md) - Work with model selection, loading, inference, training, or detector behavior.
+- [Machine Learning Models/Beat Detection Models/Training and Evaluation.md](Machine%20Learning%20Models/Beat%20Detection%20Models/Training%20and%20Evaluation.md) - Work with model selection, loading, inference, training, or detector behavior.
+- [Machine Learning Models/Chord Recognition Models/BTC Model Training and Distillation.md](Machine%20Learning%20Models/Chord%20Recognition%20Models/BTC%20Model%20Training%20and%20Distillation.md) - Work with model selection, loading, inference, training, or detector behavior.
+- [Machine Learning Models/Chord Recognition Models/Chord Recognition Models.md](Machine%20Learning%20Models/Chord%20Recognition%20Models/Chord%20Recognition%20Models.md) - Section map for chord recognition models, with links to deeper pages and source-of-truth boundaries.
+- [Machine Learning Models/Chord Recognition Models/Chord-CNN-LSTM Architecture.md](Machine%20Learning%20Models/Chord%20Recognition%20Models/Chord-CNN-LSTM%20Architecture.md) - Understand ownership boundaries, dependencies, and design choices before changing implementation.
+- [Machine Learning Models/Chord Recognition Models/Model Comparison and Evaluation.md](Machine%20Learning%20Models/Chord%20Recognition%20Models/Model%20Comparison%20and%20Evaluation.md) - Work with model selection, loading, inference, training, or detector behavior.
+- [Machine Learning Models/Machine Learning Models.md](Machine%20Learning%20Models/Machine%20Learning%20Models.md) - Section map for machine learning models, with links to deeper pages and source-of-truth boundaries.
+- [Machine Learning Models/Model Management.md](Machine%20Learning%20Models/Model%20Management.md) - Work with model selection, loading, inference, training, or detector behavior.
+- [Machine Learning Models/Model Training and Evaluation.md](Machine%20Learning%20Models/Model%20Training%20and%20Evaluation.md) - Work with model selection, loading, inference, training, or detector behavior.
+### Project Overview
+- [Project Overview/Architecture Overview.md](Project%20Overview/Architecture%20Overview.md) - Understand ownership boundaries, dependencies, and design choices before changing implementation.
+- [Project Overview/Feature Showcase.md](Project%20Overview/Feature%20Showcase.md) - Understand the project overview area: product purpose, feature tour, technology stack, architecture summary, and contributor quick start.
+- [Project Overview/Getting Started.md](Project%20Overview/Getting%20Started.md) - Understand the project overview area: product purpose, feature tour, technology stack, architecture summary, and contributor quick start.
+- [Project Overview/Project Overview.md](Project%20Overview/Project%20Overview.md) - Section map for project overview, with links to deeper pages and source-of-truth boundaries.
+- [Project Overview/Technology Stack.md](Project%20Overview/Technology%20Stack.md) - Understand the project overview area: product purpose, feature tour, technology stack, architecture summary, and contributor quick start.
+### Security and Privacy
+- [Security and Privacy](Security%20and%20Privacy.md) - API keys, App Check, Firebase access, CORS, rate limits, and privacy boundaries.
+### Troubleshooting and FAQ
+- [Troubleshooting and FAQ](Troubleshooting%20and%20FAQ.md) - Common failure modes, cache confusion, service availability, and debugging order.
+### Visualization and User Interface
+- [Visualization and User Interface/Chord Analysis Interface.md](Visualization%20and%20User%20Interface/Chord%20Analysis%20Interface.md) - Understand the visualization and user interface area: analysis UI, chord grid, playback controls, guitar diagrams, piano visualizer, and sheet music surfaces.
+- [Visualization and User Interface/Chord Playback Controls.md](Visualization%20and%20User%20Interface/Chord%20Playback%20Controls.md) - Change audio playback, chord playback, metronome, pitch shift, or timing behavior.
+- [Visualization and User Interface/Piano Visualizer.md](Visualization%20and%20User%20Interface/Piano%20Visualizer.md) - Understand the visualization and user interface area: analysis UI, chord grid, playback controls, guitar diagrams, piano visualizer, and sheet music surfaces.
+- [Visualization and User Interface/Sheet Music Display.md](Visualization%20and%20User%20Interface/Sheet%20Music%20Display.md) - Understand the visualization and user interface area: analysis UI, chord grid, playback controls, guitar diagrams, piano visualizer, and sheet music surfaces.
+- [Visualization and User Interface/Visualization and User Interface.md](Visualization%20and%20User%20Interface/Visualization%20and%20User%20Interface.md) - Section map for visualization and user interface, with links to deeper pages and source-of-truth boundaries.

@@ -1,5 +1,40 @@
 # Chord Recognition Models
 
+<!-- WIKI-CONTEXT:START -->
+## Wiki context
+**Page role:** This is a section landing for Chord Recognition Models. It maps the child pages and clarifies source-of-truth boundaries.
+
+**Use this page when:** Use it first when entering this folder. It tells you which child page to read next and how this section avoids overlap with nearby sections.
+
+**Keep in sync with:** `python_backend/models/`, `python_backend/services/detectors/`, `docs/models/ml-models-and-persistence.md`, `python_backend/services/audio/chord_recognition_service.py`, `src/services/chord-analysis/`.
+**Boundary note:** Use this section for model families and training/evaluation context. Audio Processing pages explain how model output becomes product behavior.
+
+**Related pages:** [Wiki Home](../../Getting%20Started.md), [Machine Learning Models home](../Machine%20Learning%20Models.md), [BTC Model Training and Distillation](BTC%20Model%20Training%20and%20Distillation.md), [Chord-CNN-LSTM Architecture](Chord-CNN-LSTM%20Architecture.md), [Model Comparison and Evaluation](Model%20Comparison%20and%20Evaluation.md), [API Reference](../../API%20Reference/API%20Reference.md), [Troubleshooting](../../Troubleshooting%20and%20FAQ.md).
+<!-- WIKI-CONTEXT:END -->
+
+<!-- SECTION-GUIDE:START -->
+## Section guide
+This page is the map for the **Chord Recognition Models** section. Start here when you are not sure which deeper page owns the detail you need.
+
+### Pages in this section
+| Page | Use it for |
+| --- | --- |
+| [BTC Model Training and Distillation](BTC%20Model%20Training%20and%20Distillation.md) | Work with model selection, loading, inference, training, or detector behavior |
+| [Chord-CNN-LSTM Architecture](Chord-CNN-LSTM%20Architecture.md) | Understand ownership boundaries, dependencies, and design choices before changing implementation |
+| [Model Comparison and Evaluation](Model%20Comparison%20and%20Evaluation.md) | Work with model selection, loading, inference, training, or detector behavior |
+
+### Reading paths
+- New contributor: start with this section guide, then read the highest-level overview page before opening implementation-specific pages.
+- Feature work: find the page that names the feature or subsystem, then follow its source references into `src/`, `python_backend/`, `SongFormer/`, or `sheetsage/`.
+- Debugging: pair the topic page with [Troubleshooting](../../Troubleshooting%20and%20FAQ.md) and the relevant API or service page.
+
+### Scope boundary
+Use this section for model families and training/evaluation context. Audio Processing pages explain how model output becomes product behavior.
+
+### Source-of-truth anchors
+Keep this section aligned with `python_backend/models/`, `python_backend/services/detectors/`, `docs/models/ml-models-and-persistence.md`, `python_backend/services/audio/chord_recognition_service.py`, `src/services/chord-analysis/`.
+<!-- SECTION-GUIDE:END -->
+
 ## Table of Contents
 1. [Introduction](#introduction)
 2. [Project Structure](#project-structure)

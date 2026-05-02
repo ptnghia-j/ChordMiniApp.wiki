@@ -1,5 +1,17 @@
 # Backend API
 
+<!-- WIKI-CONTEXT:START -->
+## Wiki context
+**Page role:** This is a topic guide for tracing a request or response contract across the frontend BFF, Flask backend, or optional services.
+
+**Use this page when:** Use it when you need to trace a request or response contract across the frontend BFF, Flask backend, or optional services.
+
+**Keep in sync with:** `src/app/api/`, `python_backend/blueprints/`, `docs/api/flask-backend.md`, `docs/api/nextjs-route-handlers.md`, `python_backend/app_factory.py`, `python_backend/services/`.
+**Boundary note:** Use this section for route-level contracts. Use Architecture and Design for why the boundaries exist and Backend Services for Python implementation details.
+
+**Related pages:** [Wiki Home](../Getting%20Started.md), [API Reference home](API%20Reference.md), [API Integration Guide](API%20Integration%20Guide.md), [API Reference](API%20Reference.md), [Frontend API](Frontend%20API.md), [Troubleshooting](../Troubleshooting%20and%20FAQ.md).
+<!-- WIKI-CONTEXT:END -->
+
 ## Table of Contents
 1. [Introduction](#introduction)
 2. [Project Structure](#project-structure)
@@ -49,7 +61,7 @@ A --> J
 
 ## Core Components
 - Application Factory: Creates and configures the Flask app, initializes extensions, registers blueprints, and sets up a service container.
-- Blueprints: Modular route groups for health, docs, beats, chords, lyrics, songformer, and debug.
+- Blueprints: Modular route groups for health, docs, beats, chords, lyrics, SongFormer, and debug.
 - Configuration: Centralizes CORS origins, rate limits, timeouts, and feature flags.
 - Error Handlers: Provides standardized JSON responses for HTTP errors and custom exceptions.
 
@@ -149,14 +161,14 @@ end
       -F detector=madmom
     ```
 
-- Endpoint: POST /api/detect-beats-firebase
+- Endpoint: POST /api/detect-beats-Firebase
   - Method: POST
   - Content-Type: application/x-www-form-urlencoded
   - Parameters:
-    - firebase_url: Firebase Storage URL of audio file
+    - Firebase_url: Firebase Storage URL of audio file
     - detector: One of beat-transformer, madmom, librosa, auto
   - Validation:
-    - firebase_url required and must contain a valid Firebase Storage domain.
+    - Firebase_url required and must contain a valid Firebase Storage domain.
     - detector must be one of the allowed values.
   - Responses:
     - Success: JSON result from beat detection service.
@@ -164,8 +176,8 @@ end
   - Rate limit: moderate-heavy.
   - Example:
     ```bash
-    curl -X POST https://backend.example.com/api/detect-beats-firebase \
-      -F firebase_url="https://firebasestorage.googleapis.com/..." \
+    curl -X POST https://backend.example.com/api/detect-beats-Firebase \
+      -F Firebase_url="https://Firebasestorage.googleapis.com/..." \
       -F detector=auto
     ```
 
@@ -272,15 +284,15 @@ end
       -d '{"audioUrl":"/audio/song.mp3","detector":"chord-cnn-lstm"}'
     ```
 
-- Endpoint: POST /api/recognize-chords-firebase
+- Endpoint: POST /api/recognize-chords-Firebase
   - Method: POST
   - Content-Type: application/x-www-form-urlencoded
   - Parameters:
-    - firebase_url: Firebase Storage URL of audio file
+    - Firebase_url: Firebase Storage URL of audio file
     - detector: One of chord-cnn-lstm, btc-sl, btc-pl, auto
     - chord_dict: Optional chord dictionary name
   - Validation:
-    - firebase_url required and must contain a valid Firebase Storage domain.
+    - Firebase_url required and must contain a valid Firebase Storage domain.
     - detector and chord_dict validated similarly to POST /api/recognize-chords.
   - Responses:
     - Success: JSON result from chord recognition service.
@@ -288,8 +300,8 @@ end
   - Rate limit: moderate-heavy.
   - Example:
     ```bash
-    curl -X POST https://backend.example.com/api/recognize-chords-firebase \
-      -F firebase_url="https://firebasestorage.googleapis.com/..." \
+    curl -X POST https://backend.example.com/api/recognize-chords-Firebase \
+      -F Firebase_url="https://Firebasestorage.googleapis.com/..." \
       -F detector=btc-pl
     ```
 

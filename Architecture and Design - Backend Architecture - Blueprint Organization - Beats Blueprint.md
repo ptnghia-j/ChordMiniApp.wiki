@@ -1,5 +1,16 @@
 # Beats Blueprint
 
+<!-- WIKI-CONTEXT:START -->
+## Wiki context
+**Page role:** This is a topic guide for understanding route ownership, validators, request handling, and service handoff for this backend blueprint.
+
+**Use this page when:** Use it when you need to understand route ownership, validators, request handling, and service handoff for this backend blueprint.
+
+**Keep in sync with:** `docs/architecture/system-overview.md`, `docs/architecture/runtime-and-deployment.md`, `src/app/api/`, `python_backend/app_factory.py`, `python_backend/services/audio/beat_detection_service.py`, `python_backend/blueprints/beats/routes.py`, `python_backend/blueprints/`, `python_backend/services/`.
+
+**Related pages:** [Wiki Home](../../../Getting%20Started.md), [Blueprint Organization home](Blueprint%20Organization.md), [Audio Blueprint](Audio%20Blueprint.md), [Blueprint Organization](Blueprint%20Organization.md), [Chords Blueprint](Chords%20Blueprint.md), [Docs Blueprint](Docs%20Blueprint.md), [Health Blueprint](Health%20Blueprint.md), [Lyrics Blueprint](Lyrics%20Blueprint.md), [API Reference](../../../API%20Reference/API%20Reference.md), [Troubleshooting](../../../Troubleshooting%20and%20FAQ.md).
+<!-- WIKI-CONTEXT:END -->
+
 ## Table of Contents
 1. [Introduction](#introduction)
 2. [Project Structure](#project-structure)
@@ -75,7 +86,7 @@ BP --> ERR
 ## Core Components
 - Endpoints:
   - POST /api/detect-beats: Analyze uploaded or local audio files.
-  - POST /api/detect-beats-firebase: Analyze audio referenced by a Firebase Storage URL.
+  - POST /api/detect-beats-Firebase: Analyze audio referenced by a Firebase Storage URL.
   - GET /api/model-info: Retrieve model availability and configuration.
   - GET /api/test-beat-transformer, GET /api/test-madmom, GET /api/test-librosa, GET /api/test-all-models, GET /api/test-dbn-isolation: Health and capability checks for detectors.
 - Detector Services:
@@ -190,10 +201,10 @@ Result -- No --> Err500["Return 500 Internal Server Error"]
 - [tempfiles.py:15-51](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/services/audio/tempfiles.py#L15-L51)
 - [beat_detection_service.py:163-311](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/services/audio/beat_detection_service.py#L163-L311)
 
-### Endpoint: POST /api/detect-beats-firebase
+### Endpoint: POST /api/detect-beats-Firebase
 - Purpose: Download audio from a Firebase Storage URL and analyze it.
 - Request:
-  - firebase_url and detector.
+  - Firebase_url and detector.
 - Processing:
   - Streams download to a temporary file.
   - Runs BeatDetectionService.detect_beats with force disabled (auto size handling).
@@ -204,12 +215,12 @@ Result -- No --> Err500["Return 500 Internal Server Error"]
 ```mermaid
 sequenceDiagram
 participant FE as "Frontend Next.js"
-participant API as "Flask /api/detect-beats-firebase"
+participant API as "Flask /api/detect-beats-Firebase"
 participant VAL as "Validators"
 participant TMP as "TempFiles"
 participant SVC as "BeatDetectionService"
-FE->>API : POST firebase_url, detector
-API->>VAL : validate_firebase_beat_detection_request()
+FE->>API : POST Firebase_url, detector
+API->>VAL : validate_Firebase_beat_detection_request()
 VAL-->>API : {valid,params}
 API->>TMP : temporary_file(.mp3)
 API->>API : _download_remote_audio_to_temp_path()
@@ -341,8 +352,8 @@ BeatDetectionService --> LibrosaDetectorService : "uses"
 - validate_beat_detection_request:
   - Accepts file or audio_path.
   - Validates detector and force parameters.
-- validate_firebase_beat_detection_request:
-  - Requires firebase_url and validates detector.
+- validate_Firebase_beat_detection_request:
+  - Requires Firebase_url and validates detector.
 - validate_file_size:
   - Enforces per-detector size limits.
   - Allows force=true to bypass limits for the requested detector.
@@ -533,12 +544,12 @@ The beats detection blueprint provides a robust, modular system for beat and dow
         "total_processing_time": 5.1
       }
 
-- POST /api/detect-beats-firebase
+- POST /api/detect-beats-Firebase
   - Body: form-data
-    - firebase_url: Firebase Storage URL
+    - Firebase_url: Firebase Storage URL
     - detector: 'beat-transformer' | 'madmom' | 'librosa' | 'auto'
   - Example request:
-    - curl -X POST -F "firebase_url=https://firebasestorage.googleapis.com/..." -F "detector=madmom" http://localhost:5000/api/detect-beats-firebase
+    - curl -X POST -F "Firebase_url=https://Firebasestorage.googleapis.com/..." -F "detector=madmom" http://localhost:5000/api/detect-beats-Firebase
 
 - GET /api/model-info
   - Response includes:

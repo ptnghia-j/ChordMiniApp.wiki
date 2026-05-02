@@ -1,5 +1,40 @@
 # State Management and Data Flow
 
+<!-- WIKI-CONTEXT:START -->
+## Wiki context
+**Page role:** This is a section landing for State Management and Data Flow. It maps the child pages and clarifies source-of-truth boundaries.
+
+**Use this page when:** Use it first when entering this folder. It tells you which child page to read next and how this section avoids overlap with nearby sections.
+
+**Keep in sync with:** `src/app/`, `src/components/`, `src/hooks/`, `src/stores/`, `src/services/`.
+**Boundary note:** Use this section for React, App Router, hooks, stores, and browser/BFF service composition. Visualization and UI pages focus on user-facing analysis surfaces.
+
+**Related pages:** [Wiki Home](../../Getting%20Started.md), [Frontend Application home](../Frontend%20Application.md), [Context Providers and React Hooks](Context%20Providers%20and%20React%20Hooks.md), [Data Flow and State Synchronization](Data%20Flow%20and%20State%20Synchronization.md), [Global State Stores](Global%20State%20Stores.md), [API Reference](../../API%20Reference/API%20Reference.md), [Troubleshooting](../../Troubleshooting%20and%20FAQ.md).
+<!-- WIKI-CONTEXT:END -->
+
+<!-- SECTION-GUIDE:START -->
+## Section guide
+This page is the map for the **State Management and Data Flow** section. Start here when you are not sure which deeper page owns the detail you need.
+
+### Pages in this section
+| Page | Use it for |
+| --- | --- |
+| [Context Providers and React Hooks](Context%20Providers%20and%20React%20Hooks.md) | Change state ownership, derived data, or synchronization behavior in the analysis experience |
+| [Data Flow and State Synchronization](Data%20Flow%20and%20State%20Synchronization.md) | Change state ownership, derived data, or synchronization behavior in the analysis experience |
+| [Global State Stores](Global%20State%20Stores.md) | Change state ownership, derived data, or synchronization behavior in the analysis experience |
+
+### Reading paths
+- New contributor: start with this section guide, then read the highest-level overview page before opening implementation-specific pages.
+- Feature work: find the page that names the feature or subsystem, then follow its source references into `src/`, `python_backend/`, `SongFormer/`, or `sheetsage/`.
+- Debugging: pair the topic page with [Troubleshooting](../../Troubleshooting%20and%20FAQ.md) and the relevant API or service page.
+
+### Scope boundary
+Use this section for React, App Router, hooks, stores, and browser/BFF service composition. Visualization and UI pages focus on user-facing analysis surfaces.
+
+### Source-of-truth anchors
+Keep this section aligned with `src/app/`, `src/components/`, `src/hooks/`, `src/stores/`, `src/services/`.
+<!-- SECTION-GUIDE:END -->
+
 ## Table of Contents
 1. [Introduction](#introduction)
 2. [Project Structure](#project-structure)

@@ -1,5 +1,16 @@
 # Real-time Audio Analysis
 
+<!-- WIKI-CONTEXT:START -->
+## Wiki context
+**Page role:** This is a topic guide for understanding the Audio Processing and Analysis area: audio ingestion, extraction, timing, beat/chord processing, playback, and YouTube-oriented analysis flow.
+
+**Use this page when:** Use it when you need to understand the Audio Processing and Analysis area: audio ingestion, extraction, timing, beat/chord processing, playback, and YouTube-oriented analysis flow.
+
+**Keep in sync with:** `src/services/audio/`, `src/hooks/audio/`, `python_backend/services/audio/`, `src/utils/chordSynchronization.ts`.
+
+**Related pages:** [Wiki Home](../Getting%20Started.md), [Audio Processing and Analysis home](Audio%20Processing%20and%20Analysis.md), [Audio Pipeline](Audio%20Pipeline.md), [Audio Playback System](Audio%20Playback%20System.md), [Audio Processing and Analysis](Audio%20Processing%20and%20Analysis.md), [YouTube Integration](YouTube%20Integration.md), [API Reference](../API%20Reference/API%20Reference.md), [Troubleshooting](../Troubleshooting%20and%20FAQ.md).
+<!-- WIKI-CONTEXT:END -->
+
 ## Table of Contents
 1. [Introduction](#introduction)
 2. [Project Structure](#project-structure)

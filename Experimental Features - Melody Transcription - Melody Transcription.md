@@ -1,5 +1,40 @@
 # Melody Transcription
 
+<!-- WIKI-CONTEXT:START -->
+## Wiki context
+**Page role:** This is a section landing for Melody Transcription. It maps the child pages and clarifies source-of-truth boundaries.
+
+**Use this page when:** Use it first when entering this folder. It tells you which child page to read next and how this section avoids overlap with nearby sections.
+
+**Keep in sync with:** `SongFormer/`, `sheetsage/`, `src/app/api/segmentation/`, `src/app/api/transcribe-sheetsage/route.ts`, `src/services/sheetsage/`.
+**Boundary note:** Use this section for optional or evolving systems. Production-critical setup still belongs in Deployment and Operations.
+
+**Related pages:** [Wiki Home](../../Getting%20Started.md), [Experimental Features home](../Experimental%20Features.md), [API Integration](API%20Integration.md), [Deployment Configuration](Deployment%20Configuration.md), [Sheet Sage Algorithm](Sheet%20Sage%20Algorithm.md), [API Reference](../../API%20Reference/API%20Reference.md), [Troubleshooting](../../Troubleshooting%20and%20FAQ.md).
+<!-- WIKI-CONTEXT:END -->
+
+<!-- SECTION-GUIDE:START -->
+## Section guide
+This page is the map for the **Melody Transcription** section. Start here when you are not sure which deeper page owns the detail you need.
+
+### Pages in this section
+| Page | Use it for |
+| --- | --- |
+| [API Integration](API%20Integration.md) | Trace a request or response contract across the frontend BFF, Flask backend, or optional services |
+| [Deployment Configuration](Deployment%20Configuration.md) | Configure runtime environments, containers, ports, service URLs, or production operations |
+| [Sheet Sage Algorithm](Sheet%20Sage%20Algorithm.md) | Understand the experimental features area: optional and evolving capabilities such as SongFormer segmentation and Sheet Sage melody transcription |
+
+### Reading paths
+- New contributor: start with this section guide, then read the highest-level overview page before opening implementation-specific pages.
+- Feature work: find the page that names the feature or subsystem, then follow its source references into `src/`, `python_backend/`, `SongFormer/`, or `sheetsage/`.
+- Debugging: pair the topic page with [Troubleshooting](../../Troubleshooting%20and%20FAQ.md) and the relevant API or service page.
+
+### Scope boundary
+Use this section for optional or evolving systems. Production-critical setup still belongs in Deployment and Operations.
+
+### Source-of-truth anchors
+Keep this section aligned with `SongFormer/`, `sheetsage/`, `src/app/api/segmentation/`, `src/app/api/transcribe-sheetsage/route.ts`, `src/services/sheetsage/`.
+<!-- SECTION-GUIDE:END -->
+
 ## Table of Contents
 1. [Introduction](#introduction)
 2. [Project Structure](#project-structure)
@@ -70,10 +105,10 @@ SRV --> ASSETS
 - [service.py:163-194](https://github.com/ptnghia-j/ChordMiniApp/blob/main/sheetsage/service.py#L163-L194)
 
 ## Core Components
-- Sheet Sage Flask API: Provides GET /health, GET /info, and POST /transcribe endpoints. Accepts multipart audio uploads and returns noteEvents in a standardized format.
+- Sheet Sage Flask API: Provides GET /health, GET /info, and POST /transcribe endpoints. Accepts multipart audio uploads and Firebase Storage URLs and returns noteEvents in a standardized format.
 - Sheet Sage Runtime: Initializes and manages required assets, performs transcription, and reports runtime status.
-- ChordMiniApp SheetsageTranscriptionClient: Resolves audio sources (file or URL), optionally uses offload upload for large files, and posts to /transcribe-sheetsage.
-- OffloadUploadService: Handles large audio uploads via an offload mechanism and polls for results.
+- ChordMiniApp SheetsageTranscriptionClient: Prioritizes direct Firebase Storage URL requests in production, falls back to local/blob multipart behavior, and posts to /transcribe-sheetsage.
+- OffloadUploadService: Handles browser-side temporary Firebase uploads for file inputs that need the offload path.
 - SheetSageCacheClient: Retrieves cached melody transcription results keyed by videoId.
 - Firestore Service: Stores melody transcription data under a dedicated collection and model identifier.
 - Upstream Sheet Sage Components: Handcrafted mel-spectrogram representation, transformer encoder/decoder modules, theory utilities, and asset manager.
@@ -104,12 +139,16 @@ participant SA as "Sheet Sage Backend"
 participant RT as "SheetSage Runtime"
 participant UP as "Upstream Components"
 UI->>STC : Request transcription (audioFile or audioUrl, optional videoId)
-STC->>OUS : If file too large, use offload upload
-alt Offload Upload
-OUS->>SA : POST /transcribe-sheetsage (offload URL)
-else Direct Upload
+alt Production Firebase URL
+STC->>API : POST /transcribe-sheetsage (JSON audioUrl)
+API->>SA : POST /transcribe (JSON audioUrl)
+else Browser File Offload
+STC->>OUS : If browser file should offload, upload to Firebase temp storage
+OUS->>API : POST /transcribe-sheetsage (offload URL)
+API->>SA : POST /transcribe (JSON audioUrl)
+else Direct Multipart or Local/Blob Source
 STC->>API : POST /transcribe-sheetsage (multipart/form-data)
-API->>SA : Forward request
+API->>SA : POST /transcribe (multipart file)
 end
 SA->>RT : transcribe_file(audio_path)
 RT->>UP : Decode audio, extract features, run melody transformer
@@ -134,7 +173,7 @@ STC-->>UI : SheetSageResult (noteEvents, etc.)
 - Endpoints:
   - GET /health: Returns service status and initialization details; supports warmup flag.
   - GET /info: Returns endpoint details, accepted formats, and example noteEvents structure.
-  - POST /transcribe: Accepts multipart file uploads and returns a structured transcription result.
+  - POST /transcribe: Accepts multipart file uploads or JSON/form Firebase Storage URLs and returns a structured transcription result.
 - Response format includes:
   - success: boolean
   - data: object containing source, noteEvents, noteEventCount, beatTimes, beatsPerMeasure, tempoBpm
@@ -223,8 +262,8 @@ PitchClass <.. TransformerDecoder : "used in theory"
 
 ### ChordMiniApp Integration
 - SheetsageTranscriptionClient:
-  - Resolves audio file from File or URL, optionally proxies via audio proxy.
-  - Uses offload upload when file exceeds threshold; otherwise posts to /transcribe-sheetsage.
+  - In production, sends Firebase Storage audioUrl values directly to the Next.js route so the BFF does not download and re-upload the full audio.
+  - Keeps local/blob/file behavior unchanged by resolving sources to File objects and using multipart upload or the existing offload path.
   - Parses JSON response and throws on failure.
 - OffloadUploadService:
   - Uploads audio to offload storage, then posts to /transcribe-sheetsage with delete-after-processing option.
@@ -243,8 +282,10 @@ participant API as "Next.js /transcribe-sheetsage"
 participant SCC as "SheetSageCacheClient"
 participant FS as "Firestore Service"
 UI->>STC : requestSheetSageTranscription(audioFile?, audioUrl?, videoId?)
+alt Production Firebase audioUrl
+STC->>API : POST JSON {audioUrl, videoId}
+else Use Offload
 STC->>OUS : shouldUseOffloadUpload(fileSize)
-alt Use Offload
 OUS->>API : POST with offload URL
 else Direct Upload
 STC->>API : POST multipart/form-data
@@ -281,7 +322,7 @@ SCC-->>UI : SheetSageResult or null
 
 ### API Endpoints for Transcription
 - POST /transcribe (Sheet Sage backend):
-  - Accepts multipart form data with field file.
+  - Accepts multipart form data with field file, or JSON/form data with audioUrl pointing to Firebase Storage.
   - Returns JSON with success and data fields.
   - Example noteEvents include onset, offset, pitch, velocity.
 - GET /info (Sheet Sage backend):
@@ -309,7 +350,8 @@ SCC-->>UI : SheetSageResult or null
 ## Dependency Analysis
 - Frontend to Backend:
   - SheetsageTranscriptionClient posts to Next.js /transcribe-sheetsage endpoint.
-  - OffloadUploadService posts to the same endpoint with an offload URL.
+  - Firebase Storage audioUrl requests are prioritized in production and forwarded as URLs to the Sheet Sage backend.
+  - OffloadUploadService posts to the same endpoint with an offload URL for temporary browser file uploads.
 - Backend to Upstream:
   - Sheet Sage Backend delegates transcription to SheetSage Runtime.
   - Runtime uses handcrafted mel-spectrogram representation and transformer modules.
@@ -350,9 +392,9 @@ RT --> THEO["Theory Utilities"]
 
 ## Performance Considerations
 - CPU and Memory:
-  - Cloud Run deployment specifies 6 vCPUs and 4Gi memory for Sheet Sage backend.
+  - Cloud Run deployment specifies 4 vCPUs and 8Gi memory for Sheet Sage backend.
 - Timeout:
-  - Backend timeout configured to 900 seconds; frontend timeout configurable via environment variable.
+  - Cloud Run request timeout is configured to 300 seconds; the Next.js proxy timeout is configurable via SHEETSAGE_BACKEND_TIMEOUT_MS.
 - Concurrency:
   - Cloud Run concurrency set to 1 for deterministic resource usage.
 - Docker:
@@ -376,7 +418,7 @@ RT --> THEO["Theory Utilities"]
   - Resolution: Ensure uploaded audio matches accepted formats (.wav, .mp3, .flac, .ogg, .m4a).
 - Large File Uploads:
   - Symptoms: Upload failures or timeouts.
-  - Resolution: Use OffloadUploadService to upload to offload storage and post the offload URL to /transcribe-sheetsage.
+  - Resolution: Prefer production Firebase Storage audioUrl processing when available. For browser File inputs, use OffloadUploadService to upload to temporary Firebase storage and post the offload URL to /transcribe-sheetsage.
 
 **Section sources**
 - [app.py:37-89](https://github.com/ptnghia-j/ChordMiniApp/blob/main/sheetsage/app.py#L37-L89)
@@ -393,7 +435,7 @@ The melody transcription feature leverages Sheet Sage’s non-Jukebox handcrafte
 - Local Development:
   - Docker Compose configurations define frontend, backend, and optional Redis services with health checks and environment variables for API endpoints and model toggles.
 - Cloud Run Production:
-  - Build and push the Sheet Sage backend image to Artifact Registry, then deploy with 6 vCPUs, 4Gi memory, 900s timeout, and concurrency 1.
+  - Build and push the Sheet Sage backend image to Artifact Registry, then deploy on gen2 Cloud Run with 4 vCPUs, 8Gi memory, 300s timeout, and concurrency 1.
 
 **Section sources**
 - [docker-compose.yml:10-115](https://github.com/ptnghia-j/ChordMiniApp/blob/main/docker/docker-compose.yml#L10-L115)

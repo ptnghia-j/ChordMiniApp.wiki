@@ -1,5 +1,47 @@
 # Component Library and UI System
 
+<!-- WIKI-CONTEXT:START -->
+## Wiki context
+**Page role:** This is a section landing for Component Library and UI System. It maps the child pages and clarifies source-of-truth boundaries.
+
+**Use this page when:** Use it first when entering this folder. It tells you which child page to read next and how this section avoids overlap with nearby sections.
+
+**Keep in sync with:** `src/app/`, `src/components/`, `src/hooks/`, `src/stores/`, `src/services/`.
+**Boundary note:** Use this section for React, App Router, hooks, stores, and browser/BFF service composition. Visualization and UI pages focus on user-facing analysis surfaces.
+
+**Related pages:** [Wiki Home](../../Getting%20Started.md), [Frontend Application home](../Frontend%20Application.md), [Analysis Interface Components](Analysis%20Interface%20Components.md), [Chatbot Interface Component](Chatbot%20Interface%20Component.md), [Chord Analysis Components](Chord%20Analysis%20Components.md), [Chord Playback Components](Chord%20Playback%20Components.md), [Common Components](Common%20Components.md), [Homepage and Landing Components](Homepage%20and%20Landing%20Components.md), [API Reference](../../API%20Reference/API%20Reference.md), [Troubleshooting](../../Troubleshooting%20and%20FAQ.md).
+<!-- WIKI-CONTEXT:END -->
+
+<!-- SECTION-GUIDE:START -->
+## Section guide
+This page is the map for the **Component Library and UI System** section. Start here when you are not sure which deeper page owns the detail you need.
+
+### Pages in this section
+| Page | Use it for |
+| --- | --- |
+| [Analysis Interface Components](Analysis%20Interface%20Components.md) | Modify React components or understand how a visible UI surface is assembled |
+| [Chatbot Interface Component](Chatbot%20Interface%20Component.md) | Modify React components or understand how a visible UI surface is assembled |
+| [Chord Analysis Components](Chord%20Analysis%20Components.md) | Modify React components or understand how a visible UI surface is assembled |
+| [Chord Playback Components](Chord%20Playback%20Components.md) | Modify React components or understand how a visible UI surface is assembled |
+| [Common Components](Common%20Components.md) | Modify React components or understand how a visible UI surface is assembled |
+| [Homepage and Landing Components](Homepage%20and%20Landing%20Components.md) | Modify React components or understand how a visible UI surface is assembled |
+| [Layout and Utility Components](Layout%20and%20Utility%20Components.md) | Modify React components or understand how a visible UI surface is assembled |
+| [Lyrics Display Components](Lyrics%20Display%20Components.md) | Modify React components or understand how a visible UI surface is assembled |
+| [Piano Visualizer Components](Piano%20Visualizer%20Components.md) | Modify React components or understand how a visible UI surface is assembled |
+| [Settings and Configuration Components](Settings%20and%20Configuration%20Components.md) | Modify React components or understand how a visible UI surface is assembled |
+
+### Reading paths
+- New contributor: start with this section guide, then read the highest-level overview page before opening implementation-specific pages.
+- Feature work: find the page that names the feature or subsystem, then follow its source references into `src/`, `python_backend/`, `SongFormer/`, or `sheetsage/`.
+- Debugging: pair the topic page with [Troubleshooting](../../Troubleshooting%20and%20FAQ.md) and the relevant API or service page.
+
+### Scope boundary
+Use this section for React, App Router, hooks, stores, and browser/BFF service composition. Visualization and UI pages focus on user-facing analysis surfaces.
+
+### Source-of-truth anchors
+Keep this section aligned with `src/app/`, `src/components/`, `src/hooks/`, `src/stores/`, `src/services/`.
+<!-- SECTION-GUIDE:END -->
+
 ## Table of Contents
 1. [Introduction](#introduction)
 2. [Project Structure](#project-structure)

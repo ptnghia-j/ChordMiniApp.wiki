@@ -1,5 +1,16 @@
 # Performance Optimization
 
+<!-- WIKI-CONTEXT:START -->
+## Wiki context
+**Page role:** This is a topic guide for changing service-layer orchestration, external calls, or cross-module behavior.
+
+**Use this page when:** Use it when you need to change service-layer orchestration, external calls, or cross-module behavior.
+
+**Keep in sync with:** `python_backend/app_factory.py`, `python_backend/blueprints/`, `python_backend/services/`, `docs/api/flask-backend.md`.
+
+**Related pages:** [Wiki Home](../../Getting%20Started.md), [Machine Learning Services home](Machine%20Learning%20Services.md), [Audio Processing Services](Audio%20Processing%20Services.md), [Detector Implementations](Detector%20Implementations.md), [Machine Learning Services](Machine%20Learning%20Services.md), [Model Management](Model%20Management.md), [API Reference](../../API%20Reference/API%20Reference.md), [Troubleshooting](../../Troubleshooting%20and%20FAQ.md).
+<!-- WIKI-CONTEXT:END -->
+
 ## Table of Contents
 1. [Introduction](#introduction)
 2. [Project Structure](#project-structure)
@@ -249,7 +260,7 @@ ModelUtils --> BTCConfig : "reads configuration"
 sequenceDiagram
 participant Caller as "Caller"
 participant SF as "SongFormerService"
-participant Mod as "songformer_runtime_app"
+participant Mod as "SongFormer_runtime_app"
 Caller->>SF : "segment_audio_url(url)"
 alt URL is local
 SF->>SF : "resolve path"

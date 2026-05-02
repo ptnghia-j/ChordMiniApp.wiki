@@ -1,5 +1,44 @@
 # Blueprint Organization
 
+<!-- WIKI-CONTEXT:START -->
+## Wiki context
+**Page role:** This is a section landing for Blueprint Organization. It maps the child pages and clarifies source-of-truth boundaries.
+
+**Use this page when:** Use it first when entering this folder. It tells you which child page to read next and how this section avoids overlap with nearby sections.
+
+**Keep in sync with:** `docs/architecture/system-overview.md`, `docs/architecture/runtime-and-deployment.md`, `src/app/api/`, `python_backend/app_factory.py`, `python_backend/blueprints/`, `python_backend/services/`.
+**Boundary note:** Use this section for explanations and design tradeoffs. Use API Reference for exact endpoints and Frontend Application or Backend Services for implementation ownership.
+
+**Related pages:** [Wiki Home](../../../Getting%20Started.md), [Backend Architecture home](../Backend%20Architecture.md), [Audio Blueprint](Audio%20Blueprint.md), [Beats Blueprint](Beats%20Blueprint.md), [Chords Blueprint](Chords%20Blueprint.md), [Docs Blueprint](Docs%20Blueprint.md), [Health Blueprint](Health%20Blueprint.md), [Lyrics Blueprint](Lyrics%20Blueprint.md), [API Reference](../../../API%20Reference/API%20Reference.md), [Troubleshooting](../../../Troubleshooting%20and%20FAQ.md).
+<!-- WIKI-CONTEXT:END -->
+
+<!-- SECTION-GUIDE:START -->
+## Section guide
+This page is the map for the **Blueprint Organization** section. Start here when you are not sure which deeper page owns the detail you need.
+
+### Pages in this section
+| Page | Use it for |
+| --- | --- |
+| [Audio Blueprint](Audio%20Blueprint.md) | Understand route ownership, validators, request handling, and service handoff for this backend blueprint |
+| [Beats Blueprint](Beats%20Blueprint.md) | Understand route ownership, validators, request handling, and service handoff for this backend blueprint |
+| [Chords Blueprint](Chords%20Blueprint.md) | Understand route ownership, validators, request handling, and service handoff for this backend blueprint |
+| [Docs Blueprint](Docs%20Blueprint.md) | Understand route ownership, validators, request handling, and service handoff for this backend blueprint |
+| [Health Blueprint](Health%20Blueprint.md) | Understand route ownership, validators, request handling, and service handoff for this backend blueprint |
+| [Lyrics Blueprint](Lyrics%20Blueprint.md) | Understand route ownership, validators, request handling, and service handoff for this backend blueprint |
+| [YouTube Blueprint](YouTube%20Blueprint.md) | Understand route ownership, validators, request handling, and service handoff for this backend blueprint |
+
+### Reading paths
+- New contributor: start with this section guide, then read the highest-level overview page before opening implementation-specific pages.
+- Feature work: find the page that names the feature or subsystem, then follow its source references into `src/`, `python_backend/`, `SongFormer/`, or `sheetsage/`.
+- Debugging: pair the topic page with [Troubleshooting](../../../Troubleshooting%20and%20FAQ.md) and the relevant API or service page.
+
+### Scope boundary
+Use this section for explanations and design tradeoffs. Use API Reference for exact endpoints and Frontend Application or Backend Services for implementation ownership.
+
+### Source-of-truth anchors
+Keep this section aligned with `docs/architecture/system-overview.md`, `docs/architecture/runtime-and-deployment.md`, `src/app/api/`, `python_backend/app_factory.py`, `python_backend/blueprints/`, `python_backend/services/`.
+<!-- SECTION-GUIDE:END -->
+
 ## Table of Contents
 1. [Introduction](#introduction)
 2. [Project Structure](#project-structure)
@@ -50,7 +89,7 @@ B --> K["blueprints/debug/__init__.py"]
 
 ## Core Components
 - Application Factory: Creates and configures the Flask app, initializes extensions, registers blueprints, and sets up a service container with dependency injection.
-- Blueprints: Modular route groups for each domain (health, docs, beats, chords, lyrics, audio, youtube, songformer, debug).
+- Blueprints: Modular route groups for each domain (health, docs, beats, chords, lyrics, audio, youtube, SongFormer, debug).
 - Services Container: Holds initialized services (beat detection, chord recognition, lyrics orchestrator, SongFormer) attached to app.extensions for inter-blueprint access.
 - Rate Limiting: Applied via Flask-Limiter decorators on routes to enforce usage policies.
 
@@ -171,7 +210,7 @@ DocsBP-->>Client : JSON docs
 Purpose: Beat detection and model testing.
 - Routes:
   - POST /api/detect-beats: Detect beats from uploaded or referenced audio; supports multiple detectors and optional Spleeter separation.
-  - POST /api/detect-beats-firebase: Detect beats from Firebase Storage URLs.
+  - POST /api/detect-beats-Firebase: Detect beats from Firebase Storage URLs.
   - GET /api/model-info: Returns available detectors, defaults, and size limits.
   - GET /api/test-beat-transformer, /api/test-madmom, /api/test-librosa, /api/test-all-models, /api/test-dbn-isolation: Diagnostic endpoints for model availability and components.
 - Request validation: Uses validators to validate multipart/form-data and JSON payloads, file sizes, and detector selection.
@@ -214,7 +253,7 @@ BeatsBP-->>Client : JSON result or error
 Purpose: Chord recognition and model testing.
 - Routes:
   - POST /api/recognize-chords: Recognize chords from uploaded or referenced audio; supports multiple detectors and optional Spleeter separation.
-  - POST /api/recognize-chords-firebase: Recognize chords from Firebase Storage URLs.
+  - POST /api/recognize-chords-Firebase: Recognize chords from Firebase Storage URLs.
   - GET /api/chord-model-info: Returns Flask chord detector availability, dictionaries, and size limits.
   - GET /api/test-chord-cnn-lstm, /api/test-btc-sl, /api/test-btc-pl, /api/test-all-chord-models: Model availability and info.
 - Request validation: Validates inputs, enforces size limits, and normalizes audio URLs.

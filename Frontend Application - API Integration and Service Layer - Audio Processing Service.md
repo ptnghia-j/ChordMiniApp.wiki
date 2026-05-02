@@ -1,5 +1,16 @@
 # Audio Processing Service
 
+<!-- WIKI-CONTEXT:START -->
+## Wiki context
+**Page role:** This is a topic guide for tracing a request or response contract across the frontend BFF, Flask backend, or optional services.
+
+**Use this page when:** Use it when you need to trace a request or response contract across the frontend BFF, Flask backend, or optional services.
+
+**Keep in sync with:** `src/app/`, `src/components/`, `src/hooks/`, `src/stores/`, `src/services/`.
+
+**Related pages:** [Wiki Home](../../Getting%20Started.md), [API Integration and Service Layer home](API%20Integration%20and%20Service%20Layer.md), [API Integration and Service Layer](API%20Integration%20and%20Service%20Layer.md), [Chord Analysis Service](Chord%20Analysis%20Service.md), [Chord Playback Service](Chord%20Playback%20Service.md), [Core API Service](Core%20API%20Service.md), [Firebase Service](Firebase%20Service.md), [Lyrics Service](Lyrics%20Service.md), [API Reference](../../API%20Reference/API%20Reference.md), [Troubleshooting](../../Troubleshooting%20and%20FAQ.md).
+<!-- WIKI-CONTEXT:END -->
+
 ## Update Summary
 **Changes Made**
 - Enhanced error handling and validation logic in audio processing service with comprehensive input validation

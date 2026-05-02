@@ -1,5 +1,16 @@
 # Error Handling and Logging
 
+<!-- WIKI-CONTEXT:START -->
+## Wiki context
+**Page role:** This is a topic guide for understanding ownership boundaries, dependencies, and design choices before changing implementation.
+
+**Use this page when:** Use it when you need to understand ownership boundaries, dependencies, and design choices before changing implementation.
+
+**Keep in sync with:** `docs/architecture/system-overview.md`, `docs/architecture/runtime-and-deployment.md`, `src/app/api/`, `python_backend/app_factory.py`, `python_backend/blueprints/`, `python_backend/services/`.
+
+**Related pages:** [Wiki Home](../../Getting%20Started.md), [Backend Architecture home](Backend%20Architecture.md), [Backend Architecture](Backend%20Architecture.md), [Flask Application Factory](Flask%20Application%20Factory.md), [API Reference](../../API%20Reference/API%20Reference.md), [Troubleshooting](../../Troubleshooting%20and%20FAQ.md).
+<!-- WIKI-CONTEXT:END -->
+
 ## Table of Contents
 1. [Introduction](#introduction)
 2. [Project Structure](#project-structure)
@@ -35,7 +46,7 @@ subgraph "Frontend"
 H["Global Error Boundary<br/>GlobalErrorBoundary.tsx"]
 I["Client Wrapper<br/>ClientErrorBoundary.tsx"]
 J["User-Friendly Display<br/>UserFriendlyErrorDisplay.tsx"]
-K["CORS Error Suppression<br/>corsErrorSuppression.ts"]
+K["CORS Error Suppression<br/>CORSErrorSuppression.ts"]
 end
 A --> B
 A --> C
@@ -59,7 +70,7 @@ K --> H
 - [GlobalErrorBoundary.tsx:1-88](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/components/common/GlobalErrorBoundary.tsx#L1-L88)
 - [ClientErrorBoundary.tsx:1-13](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/components/common/ClientErrorBoundary.tsx#L1-L13)
 - [UserFriendlyErrorDisplay.tsx:1-70](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/components/common/UserFriendlyErrorDisplay.tsx#L1-L70)
-- [corsErrorSuppression.ts:74-177](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/utils/corsErrorSuppression.ts#L74-L177)
+- [CORSErrorSuppression.ts:74-177](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/utils/corsErrorSuppression.ts#L74-L177)
 
 **Section sources**
 - [app_factory.py:27-65](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/app_factory.py#L27-L65)
@@ -72,7 +83,7 @@ K --> H
 - [GlobalErrorBoundary.tsx:1-88](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/components/common/GlobalErrorBoundary.tsx#L1-L88)
 - [ClientErrorBoundary.tsx:1-13](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/components/common/ClientErrorBoundary.tsx#L1-L13)
 - [UserFriendlyErrorDisplay.tsx:1-70](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/components/common/UserFriendlyErrorDisplay.tsx#L1-L70)
-- [corsErrorSuppression.ts:74-177](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/utils/corsErrorSuppression.ts#L74-L177)
+- [CORSErrorSuppression.ts:74-177](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/utils/corsErrorSuppression.ts#L74-L177)
 
 ## Core Components
 - Centralized Flask error handlers: provide consistent JSON error responses for HTTP exceptions, generic exceptions, rate limit violations, and application-specific exceptions.
@@ -89,7 +100,7 @@ K --> H
 - [config.py:90-151](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/config.py#L90-L151)
 - [GlobalErrorBoundary.tsx:19-84](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/components/common/GlobalErrorBoundary.tsx#L19-L84)
 - [UserFriendlyErrorDisplay.tsx:15-66](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/components/common/UserFriendlyErrorDisplay.tsx#L15-L66)
-- [corsErrorSuppression.ts:74-177](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/utils/corsErrorSuppression.ts#L74-L177)
+- [CORSErrorSuppression.ts:74-177](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/utils/corsErrorSuppression.ts#L74-L177)
 - [firestore.rules:255-264](https://github.com/ptnghia-j/ChordMiniApp/blob/main/firebase/firestore.rules#L255-L264)
 
 ## Architecture Overview
@@ -289,7 +300,7 @@ UX-->>FE : Render actionable UI
 
 **Section sources**
 - [extensions.py:41-58](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/extensions.py#L41-L58)
-- [corsErrorSuppression.ts:108-137](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/utils/corsErrorSuppression.ts#L108-L137)
+- [CORSErrorSuppression.ts:108-137](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/utils/corsErrorSuppression.ts#L108-L137)
 
 ### Log Aggregation Strategies
 - Centralized logging configuration allows uniform formatting and level control across services.
@@ -325,7 +336,7 @@ APP["app.py"] --> CF
 SRV["chord_recognition_service.py"] --> LOGU
 FE1["GlobalErrorBoundary.tsx"] --> FE2["ClientErrorBoundary.tsx"]
 FE2 --> FE3["UserFriendlyErrorDisplay.tsx"]
-FE1 --> FE4["corsErrorSuppression.ts"]
+FE1 --> FE4["CORSErrorSuppression.ts"]
 ```
 
 **Diagram sources**
@@ -339,7 +350,7 @@ FE1 --> FE4["corsErrorSuppression.ts"]
 - [GlobalErrorBoundary.tsx:1-88](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/components/common/GlobalErrorBoundary.tsx#L1-L88)
 - [ClientErrorBoundary.tsx:1-13](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/components/common/ClientErrorBoundary.tsx#L1-L13)
 - [UserFriendlyErrorDisplay.tsx:1-70](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/components/common/UserFriendlyErrorDisplay.tsx#L1-L70)
-- [corsErrorSuppression.ts:74-177](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/utils/corsErrorSuppression.ts#L74-L177)
+- [CORSErrorSuppression.ts:74-177](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/utils/corsErrorSuppression.ts#L74-L177)
 
 **Section sources**
 - [app_factory.py:27-65](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/app_factory.py#L27-L65)
@@ -352,7 +363,7 @@ FE1 --> FE4["corsErrorSuppression.ts"]
 - [GlobalErrorBoundary.tsx:1-88](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/components/common/GlobalErrorBoundary.tsx#L1-L88)
 - [ClientErrorBoundary.tsx:1-13](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/components/common/ClientErrorBoundary.tsx#L1-L13)
 - [UserFriendlyErrorDisplay.tsx:1-70](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/components/common/UserFriendlyErrorDisplay.tsx#L1-L70)
-- [corsErrorSuppression.ts:74-177](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/utils/corsErrorSuppression.ts#L74-L177)
+- [CORSErrorSuppression.ts:74-177](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/utils/corsErrorSuppression.ts#L74-L177)
 
 ## Performance Considerations
 - Logging: Use INFO in production; DEBUG only when diagnosing issues. Avoid excessive string interpolation in hot paths.
@@ -372,7 +383,7 @@ FE1 --> FE4["corsErrorSuppression.ts"]
 - [logging.py:58-66](https://github.com/ptnghia-j/ChordMiniApp/blob/main/python_backend/utils/logging.py#L58-L66)
 - [GlobalErrorBoundary.tsx:38-47](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/components/common/GlobalErrorBoundary.tsx#L38-L47)
 - [UserFriendlyErrorDisplay.tsx:22-40](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/components/common/UserFriendlyErrorDisplay.tsx#L22-L40)
-- [corsErrorSuppression.ts:108-137](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/utils/corsErrorSuppression.ts#L108-L137)
+- [CORSErrorSuppression.ts:108-137](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/utils/corsErrorSuppression.ts#L108-L137)
 - [firestore.rules:255-264](https://github.com/ptnghia-j/ChordMiniApp/blob/main/firebase/firestore.rules#L255-L264)
 
 ## Conclusion

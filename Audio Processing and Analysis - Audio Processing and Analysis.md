@@ -1,5 +1,40 @@
 # Audio Processing and Analysis
 
+<!-- WIKI-CONTEXT:START -->
+## Wiki context
+**Page role:** This is a section landing for Audio Processing and Analysis. It maps the child pages and clarifies source-of-truth boundaries.
+
+**Use this page when:** Use it first when entering this folder. It tells you which child page to read next and how this section avoids overlap with nearby sections.
+
+**Keep in sync with:** `src/services/audio/`, `src/hooks/audio/`, `python_backend/services/audio/`, `src/utils/chordSynchronization.ts`.
+
+**Related pages:** [Wiki Home](../Getting%20Started.md), [Audio Pipeline](Audio%20Pipeline.md), [Audio Playback System](Audio%20Playback%20System.md), [Real-time Audio Analysis](Real-time%20Audio%20Analysis.md), [YouTube Integration](YouTube%20Integration.md), [API Reference](../API%20Reference/API%20Reference.md), [Troubleshooting](../Troubleshooting%20and%20FAQ.md).
+<!-- WIKI-CONTEXT:END -->
+
+<!-- SECTION-GUIDE:START -->
+## Section guide
+This page is the map for the **Audio Processing and Analysis** section. Start here when you are not sure which deeper page owns the detail you need.
+
+### Pages in this section
+| Page | Use it for |
+| --- | --- |
+| [Audio Pipeline](Audio%20Pipeline.md) | Understand the audio processing and analysis area: audio ingestion, extraction, timing, beat/chord processing, playback, and youtube-oriented analysis flow |
+| [Audio Playback System](Audio%20Playback%20System.md) | Change audio playback, chord playback, metronome, pitch shift, or timing behavior |
+| [Real-time Audio Analysis](Real-time%20Audio%20Analysis.md) | Understand the audio processing and analysis area: audio ingestion, extraction, timing, beat/chord processing, playback, and youtube-oriented analysis flow |
+| [YouTube Integration](YouTube%20Integration.md) | Understand the audio processing and analysis area: audio ingestion, extraction, timing, beat/chord processing, playback, and youtube-oriented analysis flow |
+
+### Reading paths
+- New contributor: start with this section guide, then read the highest-level overview page before opening implementation-specific pages.
+- Feature work: find the page that names the feature or subsystem, then follow its source references into `src/`, `python_backend/`, `SongFormer/`, or `sheetsage/`.
+- Debugging: pair the topic page with [Troubleshooting](../Troubleshooting%20and%20FAQ.md) and the relevant API or service page.
+
+### Scope boundary
+Keep this section focused on its named responsibility and link to nearby sections rather than duplicating their details.
+
+### Source-of-truth anchors
+Keep this section aligned with `src/services/audio/`, `src/hooks/audio/`, `python_backend/services/audio/`, `src/utils/chordSynchronization.ts`.
+<!-- SECTION-GUIDE:END -->
+
 ## Table of Contents
 1. [Introduction](#introduction)
 2. [Project Structure](#project-structure)

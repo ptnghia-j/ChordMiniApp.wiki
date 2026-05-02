@@ -1,5 +1,17 @@
 # Frontend API
 
+<!-- WIKI-CONTEXT:START -->
+## Wiki context
+**Page role:** This is a topic guide for tracing a request or response contract across the frontend BFF, Flask backend, or optional services.
+
+**Use this page when:** Use it when you need to trace a request or response contract across the frontend BFF, Flask backend, or optional services.
+
+**Keep in sync with:** `src/app/api/`, `python_backend/blueprints/`, `docs/api/flask-backend.md`, `docs/api/nextjs-route-handlers.md`, `src/components/`, `src/hooks/`, `src/stores/`.
+**Boundary note:** Use this section for route-level contracts. Use Architecture and Design for why the boundaries exist and Backend Services for Python implementation details.
+
+**Related pages:** [Wiki Home](../Getting%20Started.md), [API Reference home](API%20Reference.md), [API Integration Guide](API%20Integration%20Guide.md), [API Reference](API%20Reference.md), [Backend API](Backend%20API.md), [Troubleshooting](../Troubleshooting%20and%20FAQ.md).
+<!-- WIKI-CONTEXT:END -->
+
 ## Table of Contents
 1. [Introduction](#introduction)
 2. [Project Structure](#project-structure)
@@ -16,7 +28,7 @@
 This document provides comprehensive frontend API documentation for ChordMiniApp’s React services and client interfaces. It covers the service layer architecture, including ApiService for generic HTTP requests, AsyncJobService for long-running operations, SegmentationAsyncService for batch processing, and specialized services such as ChatbotService and CustomMusicAiClient. It also documents TypeScript interfaces, request/response types, error handling patterns, hook-based consumption patterns, caching strategies, and state management integration. Practical examples illustrate how components interact with services, handle loading states, and manage errors. The API client configuration, authentication token handling, and rate limiting implementation are explained, along with the parallel pipeline service for concurrent operations and the segmentation access service for job tracking.
 
 ## Project Structure
-The frontend API layer is organized around cohesive service modules under src/services/api, supporting utilities in src/utils, configuration in src/config, and state management via zustand stores. Components consume these services through React hooks and store selectors.
+The frontend API layer is organized around cohesive service modules under src/services/api, supporting utilities in src/utils, configuration in src/config, and state management via Zustand stores. Components consume these services through React hooks and store selectors.
 
 ```mermaid
 graph TB

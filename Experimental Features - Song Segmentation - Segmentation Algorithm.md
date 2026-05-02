@@ -1,5 +1,16 @@
 # Segmentation Algorithm
 
+<!-- WIKI-CONTEXT:START -->
+## Wiki context
+**Page role:** This is a topic guide for understanding the Experimental Features area: optional and evolving capabilities such as SongFormer segmentation and Sheet Sage melody transcription.
+
+**Use this page when:** Use it when you need to understand the Experimental Features area: optional and evolving capabilities such as SongFormer segmentation and Sheet Sage melody transcription.
+
+**Keep in sync with:** `SongFormer/`, `sheetsage/`, `src/app/api/segmentation/`, `src/app/api/transcribe-sheetsage/route.ts`, `python_backend/blueprints/songformer/`.
+
+**Related pages:** [Wiki Home](../../Getting%20Started.md), [Song Segmentation home](Song%20Segmentation.md), [Job Management](Job%20Management.md), [Song Segmentation](Song%20Segmentation.md), [SongFormer Integration](SongFormer%20Integration.md), [API Reference](../../API%20Reference/API%20Reference.md), [Troubleshooting](../../Troubleshooting%20and%20FAQ.md).
+<!-- WIKI-CONTEXT:END -->
+
 ## Table of Contents
 1. [Introduction](#introduction)
 2. [Project Structure](#project-structure)
