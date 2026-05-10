@@ -29,7 +29,7 @@ The analysis interface is composed of several focused UI components and supporti
 - Control panels: AnalysisControls, AnalysisHeader, AudioPlaybackDock
 - Visualization: BeatTimeline
 - Model selection: HeroUIBeatModelSelector, HeroUIChordModelSelector
-- Processing feedback: ProcessingBanners, ProcessingStatusBanner, DownloadingIndicator, ExtractionNotification
+- Processing feedback: ProcessingBanners, ProcessingStatusBanner, PlaybackPromptToast, DownloadingIndicator, ExtractionNotification
 - State management: useModelState hook, analysisStore store
 - Orchestration: useAnalyzePageOrchestrator hook with enhanced cache pipeline
 - Services: audioAnalysisService, chordRecognitionService
@@ -47,8 +47,10 @@ HBMS["HeroUIBeatModelSelector"]
 HCMS["HeroUIChordModelSelector"]
 PB["ProcessingBanners"]
 PSB["ProcessingStatusBanner"]
+PPT["PlaybackPromptToast"]
 DI["DownloadingIndicator"]
 EN["ExtractionNotification"]
+APC["AnalyzePageChrome"]
 end
 subgraph "State Management"
 UMS["useModelState"]
@@ -73,6 +75,7 @@ AH --> AS
 APD --> AS
 BT --> AS
 PB --> PSB
+APC --> PPT
 PB --> DI
 PB --> EN
 UMS --> AS
@@ -95,6 +98,8 @@ HBMS --> MF
 - [HeroUIChordModelSelector.tsx:1-234](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/components/analysis/HeroUIChordModelSelector.tsx#L1-L234)
 - [ProcessingBanners.tsx:1-104](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/components/analysis/ProcessingBanners.tsx#L1-L104)
 - [ProcessingStatusBanner.tsx:1-234](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/components/analysis/ProcessingStatusBanner.tsx#L1-L234)
+- [PlaybackPromptToast.tsx:1-105](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/components/analysis/PlaybackPromptToast.tsx#L1-L105)
+- [AnalyzePageChrome.tsx:1-31](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/app/analyze/[videoId]/_components/AnalyzePageChrome.tsx#L1-L31)
 - [DownloadingIndicator.tsx:1-56](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/components/analysis/DownloadingIndicator.tsx#L1-L56)
 - [ExtractionNotification.tsx:1-46](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/components/analysis/ExtractionNotification.tsx#L1-L46)
 - [useModelState.ts:1-147](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/hooks/chord-analysis/useModelState.ts#L1-L147)
@@ -112,6 +117,8 @@ HBMS --> MF
 - [HeroUIBeatModelSelector.tsx:1-209](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/components/analysis/HeroUIBeatModelSelector.tsx#L1-L209)
 - [HeroUIChordModelSelector.tsx:1-234](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/components/analysis/HeroUIChordModelSelector.tsx#L1-L234)
 - [ProcessingBanners.tsx:1-104](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/components/analysis/ProcessingBanners.tsx#L1-L104)
+- [PlaybackPromptToast.tsx:1-105](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/components/analysis/PlaybackPromptToast.tsx#L1-L105)
+- [AnalyzePageChrome.tsx:1-31](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/app/analyze/[videoId]/_components/AnalyzePageChrome.tsx#L1-L31)
 - [useModelState.ts:1-147](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/hooks/chord-analysis/useModelState.ts#L1-L147)
 - [analysisStore.ts:1-367](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/stores/analysisStore.ts#L1-L367)
 - [useAnalyzePageOrchestrator.ts:622-720](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/hooks/analyze/useAnalyzePageOrchestrator.ts#L622-L720)
@@ -130,6 +137,7 @@ This section examines the primary components that form the analysis interface an
 - AudioPlaybackDock: Offers playback controls with seek, play/pause, and tempo adjustment, integrating with audio duration and BPM display.
 - BeatTimeline: Visualizes beat events and downbeats with automatic scrolling to the current beat and measure markers.
 - ProcessingBanners: Aggregates downloading, extraction, processing status, and error banners for cohesive user feedback with cache-aware notifications.
+- PlaybackPromptToast: Renderless prompt mounted by AnalyzePageChrome. It waits 5 seconds after analysis is ready, prompts the user to start YouTube playback if needed, and consumes the prompt once per analysis prompt ID so it does not reappear after pauses or song end.
 - Model Selection Interfaces: HeroUIBeatModelSelector and HeroUIChordModelSelector provide environment-aware model selection with dynamic descriptions and availability filtering.
 
 **Updated** Enhanced cache pipeline integration allows immediate access to cached results even when audio extraction is in progress, significantly improving user experience.
@@ -140,6 +148,8 @@ This section examines the primary components that form the analysis interface an
 - [AudioPlaybackDock.tsx:1-145](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/components/analysis/AudioPlaybackDock.tsx#L1-L145)
 - [BeatTimeline.tsx:1-228](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/components/analysis/BeatTimeline.tsx#L1-L228)
 - [ProcessingBanners.tsx:1-104](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/components/analysis/ProcessingBanners.tsx#L1-L104)
+- [PlaybackPromptToast.tsx:1-105](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/components/analysis/PlaybackPromptToast.tsx#L1-L105)
+- [AnalyzePageChrome.tsx:21-28](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/app/analyze/[videoId]/_components/AnalyzePageChrome.tsx#L21-L28)
 - [HeroUIBeatModelSelector.tsx:1-209](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/components/analysis/HeroUIBeatModelSelector.tsx#L1-L209)
 - [HeroUIChordModelSelector.tsx:1-234](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/components/analysis/HeroUIChordModelSelector.tsx#L1-L234)
 
