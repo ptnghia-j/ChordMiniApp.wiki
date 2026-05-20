@@ -63,7 +63,7 @@ Worker->>Worker : Pyodide 0.26.2 + yt-dlp 2026.3.17
 Worker->>Proxy : YouTube metadata/player/media requests
 alt Browser yt-dlp access challenge or proxy failure
 Worker-->>Browser : sign-in/bot/403 extraction error
-Browser-->>UI : Extraction error; ask user to try another video
+Browser-->>UI : Extraction error, prompt user to try another video
 else Browser extraction succeeds
 Worker-->>Browser : source media URL + metadata
 Browser->>Proxy : Download source bytes
