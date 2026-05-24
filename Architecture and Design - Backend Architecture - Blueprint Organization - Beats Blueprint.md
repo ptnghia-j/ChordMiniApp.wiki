@@ -426,7 +426,7 @@ end
 - [route.ts (detect-beats):1-235](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/app/api/detect-beats/route.ts#L1-L235)
 - [route.ts (model-info):1-127](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/app/api/model-info/route.ts#L1-L127)
 - [HeroUIBeatModelSelector.tsx:1-209](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/components/analysis/HeroUIBeatModelSelector.tsx#L1-L209)
-- [asyncJobService.ts:1-211](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/services/api/asyncJobService.ts#L1-L211)
+- [segmentationAsyncService.ts:1-211](https://github.com/ptnghia-j/ChordMiniApp/blob/main/src/services/api/segmentationAsyncService.ts#L1-L211)
 
 ## Dependency Analysis
 - Coupling:
